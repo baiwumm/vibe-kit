@@ -21,7 +21,8 @@ Closes #
 
 ## Item details
 
-<!-- New or changed item only. -->
+<!-- New or changed item only. An item built from an agent-proposed topic (coarse-directive mode) opens as a draft
+     and is finalized after the maintainer accepts it: keep the human-review boxes unchecked until then. -->
 
 - **Type (`templates` / `components` / `motion` / `styles`):**
 - **Slug:**
@@ -29,7 +30,7 @@ Closes #
 - **Style (`meta.style`):**
 - **Demo after merge:** `https://vibe.baiwumm.com/<type>/<slug>/`
 - **Source type:** `original` / `inspired-by` (<url>) / `adapted` (<url>, <license>)
-- **Prompt source:** self-written / no prompt (reconstructed after acceptance) / third-party prompt (`inspired-by`) / adapted prompt (<url>, <license>)
+- **Prompt source:** self-written / no prompt (reconstructed after acceptance) / agent-proposed topic (selected by the maintainer, or unconfirmed) / third-party prompt (`inspired-by`) / adapted prompt (<url>, <license>)
 - **Initial build models (`meta.models`):**
 
 - [ ] Lives at `collections/<type>/<slug>/` with `meta.type` matching `<type>` and globally unique `slug`
@@ -92,6 +93,7 @@ $ npm run screenshot -- --slug <type>/<slug>
 <!-- Required when an agent helped. Tools used, and what you reviewed yourself. -->
 
 - Tools / models:
+- Topic selected by: the maintainer's brief / an agent proposal the maintainer selected / an agent without confirmation
 - Reviewed by:
 
 ## Checklist

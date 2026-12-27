@@ -44,6 +44,7 @@
 | 提示词来源 | `source.type` | 处理方式 |
 | --- | --- | --- |
 | 没有现成提示词，自己直接设计/编写（或与 Agent 直接迭代） | `original` | 不填 `source.url`。验收完成后按最终实现和验收标准补写一份可复现的 `prompt.md`，并在模板 `README.md` 的 Build history 中注明「无原始提示词，构建后补写」 |
+| 只有方向没有 brief：选题由 Agent 提案、维护者选定（粗指令选题模式，含免确认变体，见 [agent-workflow.md](agent-workflow.md)） | `original` | 不填 `source.url`。Agent 不得联网找参考，也不得把第三方模板站、prompt、截图作为生成输入；验收后按最终成品和验收标准重写 `prompt.md`，并在 `README.md` 的 `Build history` 注明「选题由 Agent 提案、维护者选定，brief 构建后按成品校准」（免确认时如实注明未经确认） |
 | 自己在其他平台（AI 工具、笔记、对话等）写下的提示词 | `original` | 不填 `source.url`。把实际使用的提示词整理进 `prompt.md` 并按最终验收结果校准；工具或平台写在 PR 的 AI 说明中，必要时记入模板 README |
 | 许可允许再分发的第三方 prompt（如 MIT、CC0、CC-BY 或明确允许衍生代码分发的授权），仅取其方向生成初稿、代码独立实现 | `inspired-by` + 来源 URL | 原 prompt、翻译与改写稿不得进入仓库；验收后从最终成品和验收标准出发用自己的话重写 `prompt.md`；在 `README.md` `Build history` 如实记录初稿 prompt 来源 |
 | 明确允许再分发和修改的第三方提示词（如 MIT、CC0、CC-BY），保留原文或在其基础上改编 | `adapted` + 来源 URL + 来源许可证 | 来源许可证必须在允许列表中，并提供 `CREDITS.md`；`prompt.md` 同样按最终验收结果校准。不能确认授权时按下一行处理 |

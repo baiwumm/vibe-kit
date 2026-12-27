@@ -2,6 +2,8 @@
 
 本文件给要把一个条目（模板 / 组件 / 动效 / 风格）交给编码 Agent 的人使用。核心原则：**一次只做一个条目、一条分支、一个 PR**。不要让 Agent 在一次任务里批量生成多个条目。
 
+条目有两种起点：你给出完整 brief（下面的任务提示词与三个阶段），或者只给一条粗指令、由 Agent 提案选题、你选定后再构建（「粗指令选题模式」）。两种起点共用同一套实现、自检与合并规则。
+
 ## 开始前
 
 Agent 必须阅读：
@@ -15,8 +17,9 @@ Agent 必须阅读：
 
 人需要先确认：
 
-- `type`、`slug`、`category`（`styles` 可省）和 `style` 已确定，`slug` 全站唯一
+- `type`、`slug`、`category`（`styles` 可省）和 `style` 已确定，`slug` 全站唯一（完整 brief 由你直接给出；粗指令选题模式下由你选定候选卡即视为确认）
 - 如果 brief / 提示词没有写明分类：先按 `docs/workflow.md` 第 1 节的分类判定规则确定 `type`、`category`、`style`；仍不明确时向提出者确认，不要把 `npm run add` 的默认值当成分类结论
+- 只有方向、没有现成 brief：走「粗指令选题模式」，由 Agent 提出候选卡、你来完成这次确认
 - 条目范围清晰，第一版不会无限膨胀
 - 参考来源合法，没有要求复制付费 prompt、DESIGN.md 或源码
 - 素材来源可用，或允许 Agent 生成原创素材
@@ -65,11 +68,112 @@ Final report (match the pull request template):
 - Known limitations or follow-up work
 ```
 
+粗指令选题模式下，把选中的候选卡原文填入 `Brief` 一栏，作为冻结后的需求。
+
+## 粗指令选题模式（Agent 提案，你选定）
+
+只有方向而没有现成 brief 时（「做一个 templates 模板」），不必先写完整提示词：Agent 盘点现有目录后给出 3 张候选卡，你选定一张再开始构建。出卡发生在写任何文件之前，所以换一批或全部否决都没有清理成本；选中的卡就是冻结后的需求，也是验收时的对照物。
+
+**什么时候走这个模式**
+
+- 指令点名了 `type`，可附带 `category`、`style` 或一句方向，但没有给出具体概念。
+- 指令已经写出具体概念（「做一个虚构陶艺工作室的店铺页」）时按完整 brief 处理，不出卡。
+- 只说「做一个条目」而没点名 `type` 时，候选卡可以跨类型，但每张卡必须写明 `type` 与 `category`。
+
+**流程**
+
+1. **盘点（只读）。** 读取 `collections/` 下全部 `meta.json`，列出：该类型已填与空闲的 `category`、每个子类已用过的 `style`、每个现有条目的核心用途与交互。不联网找参考，不把任何第三方模板站、prompt、截图当作输入。
+2. **提案并停下。** 给出 3 张候选卡，等待你的回复；此时不创建目录、分支或文件。
+3. **选定。** 回复编号即确认该卡的 `type`、`slug`、`category`、`style`。其他回复：
+   - 「换一批」：换 3 张新的；连续两批都不合适时，建议改用完整 brief，或换一个模型出题。
+   - 「1，但风格换成 X」：Agent 用一段话复述调整后的卡，然后直接构建。
+   - 「你定」：Agent 在已给出的 3 张卡里选第一张（优先填空闲子类）并构建。
+   - 「都不对，我想要的是……」：转为完整 brief 模式。
+4. **构建。** 在干净的 `main` 上写全 `meta.json`（`source.type` 为 `original`，`models` 填本次会话的 `host:model`），运行 `npm run add -- <type>/<slug> --scaffold-only` 生成骨架并切到条目分支，然后按阶段二实现源码与文档。
+5. **Draft PR。** 按阶段三自检，再按下面的「提交与 Draft PR」提交并打开 **Draft PR**。条目此时尚未验收，PR 正文里的人工审查项保持未勾选。
+6. **验收与定稿。** 你对照选中的卡验收演示；需要修改时在同一分支返工。验收通过后，Agent 按最终成品和验收标准重写 `prompt.md`，视觉有变化就重新截图，在条目 `README.md` 的 `Build history` 记录「选题由 Agent 提案、维护者选定；验收后按成品校准 `prompt.md`」，推送并把 Draft 转为正式 PR。合并始终由维护者完成；否决时关闭 PR 并删除分支。
+
+**候选卡格式**
+
+每张卡四行，放在一个代码块里：
+
+```text
+1. <slug> · <type>/<category> · style <style>
+   概念：<一句话，写明虚构主体与受众>
+   最接近：<全库中最接近的现有条目 slug>；差异：<一句话>
+   范围：<区块 / 交互 / 机制清单，不超过该类型的范围上限>
+```
+
+示例（对应指令「做一个 templates 模板」，内容为示意）：
+
+```text
+1. clay-studio-shopfront · templates/ecommerce · style warm-paper
+   概念：虚构独立陶艺工作室的店铺页，面向直接售卖手作器物的小工作室
+   最接近：无（ecommerce 子类为空）
+   范围：商品网格、详情抽屉、购物车侧栏
+2. water-plant-qa-dashboard · templates/dashboard · style blueprint
+   概念：虚构小型水厂的日检看板，面向值班工程师
+   最接近：kanban-project-board-app；差异：只读指标与异常时间线，没有拖拽看板
+   范围：指标总览、异常时间线、班次交接备注
+3. offline-notes-launch · templates/landing-page · style editorial
+   概念：虚构离线笔记应用的发布页，面向注重隐私的写作者
+   最接近：aurora-coming-soon；差异：完整功能叙事，不是倒计时预告页
+   范围：首屏、三个功能区块、定价、页脚
+```
+
+**提案约束**
+
+- **填空优先。** 指令没点名 `category` 时优先选空闲子类；没有空闲子类时选条目最少的子类。
+- **不撞车。** 概念必须在用途和核心交互上区别于同子类的每个现有条目，并写出全库中最接近的条目与差异；已有相同核心概念的题目不再提案。`slug` 全站唯一。
+- **风格只用现有标签。** 优先该子类还没用过的风格，且只用 `site/locales/zh.mjs` 与 `en.mjs` 的 `styleLabels` 里已有的标签。新标签要补双语展示名（共享文件），只有你在选卡时明确同意才可以用。
+- **范围取下限起步。** 模板 3～5 个核心 section；组件 1 个核心交互与状态；动效 1 个 60fps 视觉机制。
+- **默认不出的题。** `styles` 条目、3D / WebGL / 着色器、物理弹簧类交互最依赖审美判断与视觉自评，默认不进候选卡；需要时由你点名，或改用完整 brief。
+- **技术栈沿用现状。** 优先静态 HTML/CSS/JS；确需工程构建时只用现有条目已有的依赖，新依赖必须先征得同意。
+- **内容全部虚构。** 主体、人物、品牌、包名、链接均为虚构，外链只用 IANA 保留域名（如 `example.com`）；`source.type` 只能是 `original`。
+
+**免确认变体**
+
+只有指令明确写了「不用确认」「你定」，或任务本身无人值守时，Agent 才可以自己选定并直接构建，并且收紧为：只在空闲子类里选、范围取下限、只用现有风格标签、不引入新依赖。选中的卡原样写进 commit 正文与 PR 正文，并注明「选题未经确认」。其余步骤（Draft PR、验收后定稿、人工合并）不变。
+
+**你常用的指令**
+
+| 你想做的事 | 指令 |
+| --- | --- |
+| 日常：出卡后选一个 | `做一个 templates 模板` |
+| 收紧范围（换新模型或不确定能力时先这样写） | `做一个 components/forms 组件，风格 swiss` |
+| 给方向、不定概念 | `做一个暖色纸质的电商模板，产品是虚构的` |
+| 不被打扰 | `做一个 motion 动效，不用确认，你定` |
+| 只要选题、不要构建 | `给我 3 个 templates 的选题候选，先不构建` |
+| 换模型施工 | `按 issue #<n> 的选题卡实现` |
+
+出题与施工可以分开：把选中的卡用 Item idea 表单存成 issue，之后任何模型、任何会话都能按卡实现。
+
+**按模型放宽口径**
+
+指令越粗，Agent 需要自己补的越多。面对新模型或不确定能力的模型，先用点名子类与风格的窄口径；它在你的验收中连续几个条目首轮通过，再放开到只点名类型。首轮通过率与返工轮数不必另外记录：`meta.models` 标明了每个条目的模型，PR 中首次验收意见之后的提交数就是返工轮数。
+
+**提交与 Draft PR**
+
+`npm run add` 不带 `--no-pr` 时的三个确认只能由人来回答，而本模式的验收发生在 PR 之后，所以不要让 Agent 代答，改为手工完成：
+
+```bash
+npm run add -- <type>/<slug> --no-pr                                 # sync、build、screenshot、validate、test、渲染检查
+npm run screenshot -- --slug <type>/<slug> --check --verify-preview  # 已提交预览与当前构建一致
+npm run check:gallery                                                # 画廊页面与浏览器交互
+npm run build                                                        # 提交前的完整构建
+```
+
+1. 提交信息按 `AGENTS.md` 的规则写：`feat(<type>): add <slug>`，正文附上选中的卡原文与一行 `- Prompt source: agent-proposed topic, selected by the maintainer`，末尾带规范的 `Co-authored-by` 与 `Assisted-by`（模型名取自当前会话；拿不到就停下来问，不要猜）。
+2. 只暂存 `collections/<type>/<slug>/`、`README.md`、`README.en.md`、`.github/dependabot.yml`，通过 `normalize.mjs check --require-assisted-by` 后提交并推送。
+3. 用 `gh pr create --draft --base main` 打开 Draft PR，正文套用 PR 模板：Prompt source 选 agent-proposed topic，人工审查项保持未勾选，顶部注明「Awaiting maintainer acceptance」。
+4. 验收通过并定稿后执行 `gh pr ready`，合并交给维护者。
+
 ## 阶段一：冻结需求
 
 - 确认 `type`、`slug`、`category`、`style`、目标受众和核心体验；提示词未指定分类时先按 `docs/workflow.md` 第 1 节判定，仍不明确就问提出者。
 - 把参考网站当成灵感：记录 URL，但不要复制它的文案、DESIGN.md、布局或素材。
 - 控制第一版范围：模板写 3～5 个核心 section；组件聚焦 1 个核心交互与状态；动效聚焦 1 个 60fps 视觉机制；风格写清色板/字体/间距/圆角/动效体系。
+- 粗指令选题模式下，选中的候选卡就是冻结后的需求：实现与验收都以它为准；需要超出卡片范围时先说明，得到同意后再改。
 
 ## 安全边界
 
@@ -107,6 +211,8 @@ npm run preview
 
 （若新条目刚写完骨架还没有预览图，`npm run validate` 会提示缺预览；因此顺序必须是**先 build + screenshot 生成预览，再 validate**。）
 
+粗指令选题模式用 `npm run add -- <type>/<slug> --no-pr` 一次跑完 sync、build、screenshot、validate、test 与渲染检查，再补跑 `--check --verify-preview`、`check:gallery` 与完整 `npm run build`，然后按「提交与 Draft PR」手工提交。
+
 打开 `http://127.0.0.1:4173/<type>/<slug>/` 与对应分类列表页 `http://127.0.0.1:4173/<type>/` 检查：
 
 - 控制台无报错、网络面板无 404、三档宽度无横向滚动
@@ -129,7 +235,11 @@ npm run preview
 | 非 MIT 条目缺 LICENSE | 在条目目录放完整许可证正文文件 |
 | Agent 改了共享文件 | 说明原因，或拆成独立共享改动 PR |
 | `prompt.md` 仍是初稿 | 验收后按最终成品和验收标准重新生成 |
+| Agent 没出卡就建了目录或分支 | 停止并丢弃未提交的脚手架，按「粗指令选题模式」先出卡再动手 |
+| 候选卡与现有条目撞车 | 「换一批」，或改为完整 brief |
+| Draft PR 里的人工审查项被 Agent 勾选 | 取消勾选；验收之前这些项只能由维护者确认 |
+| 免确认模式的选题没有留痕 | 选中的卡必须原样写进 commit 正文与 PR 正文，并注明未经确认 |
 
 ## 批量构建原则
 
-不要告诉 Agent “一次生成 10 个条目”。批量推进时每个条目单独 issue、单独分支、单独 PR、独立通过校验与审查。
+不要告诉 Agent “一次生成 10 个条目”。批量推进时每个条目单独 issue、单独分支、单独 PR、独立通过校验与审查。粗指令选题模式同样是「一次一个条目」：需要连续产出时，完成一个条目的 Draft PR 后再为下一个出卡。

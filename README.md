@@ -132,3 +132,5 @@ npm run preview
 ## 参与贡献与许可
 
 先读 [`CONTRIBUTING.md`](CONTRIBUTING.md) 与 [`docs/workflow.md`](docs/workflow.md)。一个条目一条分支（`<type>/<slug>`）一个 PR。安全问题走[私密报告](https://github.com/baiwumm/vibe-kit/security/advisories/new)。仓库代码以 [MIT](LICENSE) 发布，条目另有声明时以条目目录内声明为准。
+
+只有方向而没有现成 brief 时，可以对编码 Agent 下粗指令（例如「做一个 templates 模板」）：Agent 盘点目录后给出 3 张选题卡，你选定后再构建；条目先以 Draft PR 提交，验收通过后定稿。流程见 [`docs/agent-workflow.md`](docs/agent-workflow.md)「粗指令选题模式」。

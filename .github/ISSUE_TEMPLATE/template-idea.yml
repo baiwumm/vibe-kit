@@ -16,6 +16,8 @@ body:
           A link is only a high-level reference; the implementation stays original
           ([licensing policy](https://github.com/baiwumm/vibe-kit/blob/main/docs/licensing.md)).
         - One idea per issue. A PR carries one entry.
+        - A topic card you selected in the repository's coarse-directive mode can be filed here so another session
+          or model can implement it: paste the card into **Concept and audience**.
 
   - type: input
     id: working-title
@@ -133,6 +135,7 @@ body:
       options:
         - I plan to build it myself
         - I plan to build it with a coding agent
+        - An agent proposed this topic card; I selected it and am handing it to another session or model
         - I am proposing the idea only
     validations:
       required: true

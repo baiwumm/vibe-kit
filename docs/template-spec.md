@@ -242,6 +242,8 @@ collections/<type>/<slug>/
 - `README.md` 至少说明：定位与适用范围、结构与关键交互、本地运行/构建方式、素材与字体/图标来源、已知限制。不能保留脚手架里的 `TODO` 占位小节（`validate` 会拒绝未替换的占位标记）。
 - `prompt.md` 描述**最终验收版本**的目标、受众、结构、视觉方向、关键交互、约束与验收标准；UI 或交互微调后必须按成品重新生成并在条目 README 记录。`prompt.md` 会被直接复制到仓库外的工具里使用，因此不要写 `../../docs/...` 这类仓库相对链接，改用完整 GitHub 链接或直接内联规则。`styles` 的 `prompt.md` 也应包含交付 `DESIGN.md` 与 `tokens.json` 的要求。
 
+粗指令选题（Agent 提案、维护者选定）的条目在验收后才定稿：`prompt.md` 按最终成品重写，`README.md` 的 `Build history` 说明选题来源，规则见 `docs/licensing.md` 第 4 节与 `docs/agent-workflow.md`「粗指令选题模式」。
+
 ## 生成文件
 
 `npm run build` 生成（全部在 `_site/`，不要手改或提交）：
