@@ -81,9 +81,12 @@ Live demo: `https://vibe.baiwumm.com/templates/shelfwick-pricing/`.
 
 ## Build history
 
-- **2026-12-27 — initial build.** Topic proposed by the agent and selected by the maintainer in
-  coarse-directive mode (`templates` requested with no brief; card
+- **2026-12-27 — initial build, accepted same day.** Topic proposed by the agent and selected by the
+  maintainer in coarse-directive mode (`templates` requested with no brief; card
   `shelfwick-pricing · templates/saas · style swiss` chosen from three candidates). Built from scratch as a
   static pricing page with the estimator, plan cards, comparison table, FAQ and demo trial dialog described
-  above. `prompt.md` describes this initial build and is scheduled to be recalibrated against the accepted
-  version after maintainer acceptance. No third-party prompt, template, screenshot or asset was used.
+  above. No third-party prompt, template, screenshot or asset was used.
+- **2026-12-27 — post-acceptance calibration.** 选题由 Agent 提案、维护者选定；验收后按成品校准 `prompt.md`。
+  After the maintainer accepted the demo on 2026-12-27 with no change requests, `prompt.md` was recalibrated
+  against the accepted build (responsive breakpoints, skip-link focus target and live-region scope). There
+  were no visual changes, so `preview.webp` stays fresh.

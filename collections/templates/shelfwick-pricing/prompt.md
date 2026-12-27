@@ -37,9 +37,11 @@ email uses the IANA-reserved `.example` TLD and no external request of any kind 
   mono labels are `10–11px` uppercase with `0.05em–0.08em` tracking.
 - Layout: 12-column grid inside `min(100% - 2 * clamp(16px, 3vw, 48px), 1360px)` with `24px` gutters. Hero is
   7 / 5 columns (copy / estimator); section heads are 7 / 5; FAQ is 5 / 7 with a sticky intro. Breakpoints:
-  hero stacks at ≤1040 px, plan cards stack at ≤980 px, masthead nav wraps into a scrollable second row and
-  section heads and FAQ stack at ≤860 px, estimator result stacks at ≤560 px, topline simplifies at ≤640 px
-  and ≤480 px.
+  hero stacks at ≤1040 px (the estimator is capped at 680 px), plan cards stack at ≤980 px, masthead becomes
+  static with its nav wrapping into a scrollable second row, the estimator widens to the full container, and
+  section heads and FAQ stack at ≤860 px, the estimator result stacks and the footer drops to one column at
+  ≤560 px, the topline hides its middle label at ≤640 px, and the topline centres while hiding its right label
+  at ≤480 px.
 - Motion: short linear colour swaps (`150ms`) on links and buttons, `cubic-bezier(0.22, 1, 0.36, 1)` for plan
   card colour transitions and the trial dialog entrance, and smooth anchor scrolling only under
   `prefers-reduced-motion: no-preference`. All animation and smooth scrolling are removed under reduced motion.
@@ -123,9 +125,9 @@ email uses the IANA-reserved `.example` TLD and no external request of any kind 
    remove the scroll lock.
 4. **FAQ and table accessibility** — native `<details>` toggles by click and keyboard; the comparison table
    wrapper is a focusable region with an accessible name; all marks have screen-reader text.
-5. **Keyboard and responsive behaviour** — skip link, visible focus rings (cobalt on light surfaces, paper on
-   ink surfaces), labelled sliders with outputs, fieldset/legend groups, `aria-live="polite"` estimate total,
-   no horizontal page scrolling at 1440 / 768 / 390 px.
+5. **Keyboard and responsive behaviour** — skip link targeting a focusable `main`, visible focus rings
+   (cobalt on light surfaces, paper on ink surfaces), labelled sliders with outputs, fieldset/legend groups,
+   `aria-live="polite"` estimate total, no horizontal page scrolling at 1440 / 768 / 390 px.
 
 ## Constraints
 
