@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf1d9">
+  <title>Night Reel Cinema — Now Showing</title>
+  <link rel="icon" href="./reel.svg">
+  <link rel="stylesheet" href="./cinema.css">
+  <script src="./box-office.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ticket" viewBox="0 0 24 24">
+      <path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4Z"/><path d="M15 5v2m0 4v2m0 4v2"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 0Q13 11 23 12Q13 13 12 24Q11 13 1 12Q11 11 12 0Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a href="#movies" class="brand" aria-label="Night Reel Cinema — movies">
+        <img src="./reel.svg" alt="" width="58" height="51">
+        <span>Night Reel</span>
+      </a>
+      <nav aria-label="Cinema">
+        <a href="#movies" aria-current="page">Now Showing</a>
+        <button id="schedule-link">Showtimes</button>
+        <button id="about-link">Our Cinema</button>
+      </nav>
+      <button id="wallet-link" class="primary" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#ticket"/></svg>My Tickets
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap" id="movies">
+    <div class="marquee">
+      <img class="mascot" src="./popcorn.svg" alt="" width="230" height="192">
+      <h1>
+        <img src="./showing.svg" alt="Now Showing" width="952" height="188">
+        <span class="stars" aria-hidden="true">★<b>★</b>★</span>
+      </h1>
+      <img class="mascot" src="./soda.svg" alt="" width="230" height="192">
+    </div>
+
+    <section aria-label="Films and showtimes">
+      <div class="dateline">
+        <span class="rule" aria-hidden="true"><svg class="icon"><use href="#star"/></svg></span>
+        <button id="prev" class="round back" aria-label="Previous date"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div id="dates" class="dates" role="group" aria-label="Screening date"></div>
+        <button id="next" class="round" aria-label="Next date"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <span class="rule" aria-hidden="true"><svg class="icon"><use href="#star"/></svg></span>
+      </div>
+      <div id="films" class="wall"></div>
+      <noscript>Enable JavaScript to load the programme and choose seats.</noscript>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Night Reel Cinema &nbsp;★&nbsp; Summer Week 2027</span>
+    <span>Demo box office · No real bookings</span>
+  </footer>
+
+  <template id="film">
+    <article>
+      <h2><button class="film" aria-haspopup="dialog">
+        <img class="poster" width="720" height="1008" alt="">
+        <span class="film-name"><span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </button></h2>
+      <p class="details"><span></span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span></span></p>
+      <div class="times" role="group"></div>
+    </article>
+  </template>
+
+  <dialog id="programme" aria-labelledby="programme-title">
+    <div class="dialog-head">
+      <h2 id="programme-title">Showtimes</h2>
+      <button class="round dismiss" aria-label="Close showtimes"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="dialog-content">
+      <label class="field" for="day">Screening date <select id="day"></select></label>
+      <div id="list"></div>
+    </div>
+  </dialog>
+
+  <dialog id="cinema" aria-labelledby="cinema-title">
+    <div class="dialog-head">
+      <h2 id="cinema-title">Our Cinema</h2>
+      <button class="round dismiss" aria-label="Close cinema information"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="dialog-content story">
+      <img src="./reel.svg" width="94" height="82" alt="">
+      <h3>Night Reel Cinema</h3>
+      <p>It started with a projector and a bedsheet in the back of a soda shop. These days we have four little screens and 56 seats in each. We still make the soda.</p>
+      <h3>Summer Week · June 18–24, 2027</h3>
+      <p>Four films, seven days. All seats are $12. Doors open 20 minutes before the lights go down.</p>
+      <h3>Take a ticket home</h3>
+      <p>Pick a film and time, then choose up to six seats for a souvenir ticket. Night Reel is a fictional cinema. No money changes hands and no seats are reserved in a real theater.</p>
+    </div>
+  </dialog>
+
+  <dialog id="booking" aria-labelledby="booking-title">
+    <div class="dialog-head">
+      <h2 id="booking-title">Pick your seats</h2>
+      <button class="round dismiss" aria-label="Close seat picker"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="booking-grid">
+      <div class="movie-info">
+        <img id="small-poster" alt="" width="100" height="140">
+        <div><h3 id="name"></h3><p id="facts"></p></div>
+        <p id="plot"></p>
+        <label class="field" for="book-day">Screening date <select id="book-day"></select></label>
+        <div id="showtimes" class="times" role="group" aria-label="Screening time"></div>
+      </div>
+      <section class="theater" aria-label="Seat map">
+        <h3 id="screen"></h3>
+        <div id="seats" role="group" aria-label="Seats" aria-describedby="move-help"></div>
+        <p class="sr-only" id="move-help">Use the arrow keys to move between seats. Press Space to select or remove a seat.</p>
+        <div class="key"><span><i></i>Available</span><span><i class="picked"></i>Selected</span><span><i class="taken"></i>Taken</span></div>
+        <p class="notice" id="notice" role="status"></p>
+      </section>
+    </div>
+    <div class="checkout">
+      <div aria-live="polite"><strong id="total"></strong><span id="selected"></span></div>
+      <button class="primary" id="issue" disabled><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg>Get ticket</button>
+    </div>
+  </dialog>
+
+  <dialog id="wallet" aria-labelledby="wallet-title">
+    <div class="dialog-head">
+      <h2 id="wallet-title">My Tickets</h2>
+      <button class="round dismiss" aria-label="Close my tickets"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="dialog-content">
+      <div id="empty">
+        <img class="empty" src="./popcorn.svg" alt="" width="230" height="192">
+        <h3>No tickets yet</h3>
+      </div>
+      <div class="stub" id="collection">
+        <img id="stub" width="1200" height="520" alt="">
+        <div id="ticket-nav">
+          <button class="round back" id="newer" aria-label="Newer ticket"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span id="ticket-number" aria-live="polite"></span>
+          <button class="round" id="older" aria-label="Older ticket"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <a id="save" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Save ticket as PNG</a>
+      </div>
+      <p id="storage-note"></p>
+      <button class="primary dismiss" id="browse">Back to movies</button>
+    </div>
+  </dialog>
+</body>
+</html>

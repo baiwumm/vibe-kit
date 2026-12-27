@@ -66,6 +66,10 @@ test('brand matching keys on the model part and shortModelName keeps casing', ()
   assert.equal(resolveModelBrand('DeepSeek Harness:loomy/deepseek-v4.1-flash-1214')?.key, 'deepseek');
   assert.equal(resolveModelBrand('Kimi:kimi-k3.1-pro')?.key, 'kimi');
   assert.equal(resolveModelBrand('Doubao:Kimi K3.2 Flash')?.key, 'kimi');
+  assert.equal(resolveModelBrand('DeepSeek Harness:gpt-6.3-astra')?.key, 'openai');
+  assert.equal(resolveModelBrand('OtherHost:openai/GPT-4o')?.key, 'openai');
+  assert.equal(resolveModelBrand('ChatGPT:UnknownModel-1'), null);
+  assert.equal(resolveModelBrand('OtherHost:NotGPT-1'), null);
   assert.equal(resolveModelBrand('OtherHost:UnknownModel-1'), null);
 
   assert.deepEqual(splitModelEntry('DeepSeek Harness:vendor/model:v2'), {

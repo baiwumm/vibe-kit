@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "night-reel-seats",
+  "title": "Night Reel — Cinema Box Office",
+  "description": "An independent cinema box office with an illustrated movie poster wall, switchable screenings, an interactive seat map and souvenir ticket stubs you can save as PNGs.",
+  "i18n": {
+    "zh": {
+      "title": "夜幕放映社 · 复古影院选座",
+      "description": "从四张原创电影海报挑一部片，在夏日放映周切换场次、点选座位，最后把带有影片图案的纪念票根保存为 PNG 图片。"
+    }
+  },
+  "category": "ecommerce",
+  "style": "playful",
+  "tags": [
+    "cinema",
+    "ticketing",
+    "seat-picker",
+    "poster-art",
+    "retro",
+    "static-site"
+  ],
+  "createdAt": "2026-12-27",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg",
+    "canvas"
+  ],
+  "models": [
+    "DeepSeek Harness:gpt-6.3-astra"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}
