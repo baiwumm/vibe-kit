@@ -51,6 +51,8 @@ npm run preview      # serve _site/ at http://127.0.0.1:4173
 
 ## Adding an item
 
+Bring one of two things: a complete brief, or a coarse directive. With a coarse directive — for example “add a templates item”, optionally narrowed by category, style, or a one-line direction — the agent reads the catalog, proposes three topic cards, and waits for you to pick one before it writes anything; your pick confirms `type`, `slug`, `category`, and `style`. An item built this way opens as a **draft pull request** and is finalized (`prompt.md` rewritten from the accepted build, README `Build history` updated) only after you accept it. Procedure: [`docs/agent-workflow.md`](docs/agent-workflow.md) → “粗指令选题模式”.
+
 1. Branch: `git switch -c <type>/<slug>` (for example `git switch -c motion/liquid-ripple`).
 2. Folder: `collections/<type>/<slug>/` — never create new type folders at the repository root. Run `npm run add -- <type>/<slug>` for the guided pipeline, or scaffold by hand. If the brief or prompt does not name a `type` or `category`, apply the classification rules in `docs/workflow.md` §1 and ask the requester when still ambiguous — never rely on the CLI defaults.
 3. Required files: `meta.json` (`"$schema": "../../../schema/template.schema.json"`, `type` matching folder, `style`, `category` for non-styles), `README.md`, `prompt.md`, source, and `preview.<ext>`. For `styles` also include an original `DESIGN.md` and `tokens.json`.
@@ -128,3 +130,4 @@ AI assistance is expected and disclosed, not hidden. You are responsible for rea
 - `meta.type` 必须等于目录类型；`category` 按类型词表选（`styles` 可省）；`style` 是跨类型风格标签；`styles` 必须有原创 `DESIGN.md` 与 `tokens.json`。
 - 提交前跑通 `npm run sync`、`npm test`、`npm run validate`、完整 `npm run build`，并用 `npm run screenshot -- --slug <type>/<slug>` 生成 1440×900 预览图（目标 ≤1 MB，1–2 MB 警告，>2 MB 拒绝），通过 `--check --verify-preview` 检查；确保没有未填的脚手架 `TODO` 占位小节或 `prompt.md` 仓库相对死链。
 - AI 提交必须带规范 `Co-authored-by` 与 `Assisted-by: <host:model>` 并通过 `normalize.mjs check --require-assisted-by`；不得修改 `LICENSE`、`CODE_OF_CONDUCT.md` 或 `SECURITY.md` 政策正文（`SECURITY.md` 链接与联系方式仅维护者可更新）。
+- 只有方向没有 brief 时用粗指令选题模式：Agent 盘点目录后给出 3 张候选卡，你选定后再构建；条目先以 Draft PR 提交，验收通过后重写 `prompt.md` 并转正式 PR，合并仍由维护者完成（见 [`docs/agent-workflow.md`](docs/agent-workflow.md)）。

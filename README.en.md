@@ -143,6 +143,10 @@ Repository code is MIT; each entry declares its own `license` in `meta.json` (mo
 
 No. Static HTML/CSS/JS is preferred for components, motion, and styles; existing Vite templates keep their `package.json` build.
 
+### Can I just tell an agent which type I want?
+
+Yes. A coarse directive such as “add a templates item” — optionally narrowed by category, style, or a one-line direction — puts a coding agent in topic-selection mode: it reads the catalog, proposes three topic cards, and waits for you to pick one before writing anything. The item then opens as a draft pull request and is finalized (`prompt.md` rewritten, README `Build history` updated) only after you accept it. Procedure: [`docs/agent-workflow.md`](docs/agent-workflow.md) → “粗指令选题模式”.
+
 ### Where do I report a bug or propose an entry?
 
 Use the [Item idea](https://github.com/baiwumm/vibe-kit/issues/new?template=template-idea.yml) or [Bug report](https://github.com/baiwumm/vibe-kit/issues/new?template=bug-report.yml) forms. Security issues go through [private reporting](https://github.com/baiwumm/vibe-kit/security/advisories/new) — see [`SECURITY.md`](SECURITY.md).

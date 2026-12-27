@@ -6,7 +6,7 @@ Vibe Kit 收录四类条目：**`templates`（网站模板）、`components`（U
 
 ```mermaid
 flowchart LR
-  A["1. 提 Idea Issue"] --> B["2. 建分支 type/slug"]
+  A["1. 选题：Idea Issue / brief / 粗指令"] --> B["2. 建分支 type/slug"]
   B --> C["3. 构建条目"]
   C --> D["4. 本地自检"]
   D --> E["5. 提 PR"]
@@ -25,7 +25,7 @@ flowchart LR
 
 ## 1. 选题与分类
 
-1. 用 **Item idea** 表单（`template-idea.yml`）提想法，确定：
+1. 选题入口有三种：用 **Item idea** 表单（`template-idea.yml`）提想法、把完整 brief 交给 Agent，或只点类型的粗指令（见第 4 条）。无论哪种，构建前都要确定：
    - `type`：`templates` / `components` / `motion` / `styles`（决定目录与 URL 第一段）。
    - `slug`：小写 kebab-case，全站唯一，确定后不要随意改。
    - `category`：该类型下的子分类（见 `docs/template-spec.md`；`styles` 可不填）。
@@ -41,8 +41,9 @@ flowchart LR
    - 边界情况：单张卡片但可独立复用 → `components/cards`；整页式名片/简历站 → `templates/portfolio`；互动小游戏 → `templates/interactive`（条目多了再按第 6 节晋升为独立 `games` 类型）。
    - 仍不明确时，停在 Idea Issue / 冻结需求阶段向提出者确认，**不要自行猜，也不要把 `npm run add` 的默认值（`type` 默认 `templates`、`category` 默认词表第一项、`style` 默认 `minimal`）当作分类结论**。
    - `category` 只在对应 `type` 的词表里选最贴近的一项；都不贴合时选最近项并在 PR 说明，或另开共享 PR 扩充词表（每类上限 12 个）。
-   - `style` 是自由风格标签，可自行命名，无需审批；`styles` 条目的 `style` 省略时默认取 `slug`。
-4. 参考 VibeFather 等商业站时只记 URL 作高层灵感，**绝不复制**其 prompt、DESIGN.md 或源码；`source.type` 如实声明 `inspired-by`（带 URL）或原创 `original`。
+   - `style` 是自由风格标签，可自行命名，无需审批（粗指令选题模式下 Agent 默认只用已有标签，见第 4 条）；`styles` 条目的 `style` 省略时默认取 `slug`。
+4. **没有现成 brief 时用粗指令选题模式**：只对 Agent 说类型（可带子类、风格或一句方向），Agent 盘点目录后给出 3 张候选卡，你选定一张即视为 `type`、`slug`、`category`、`style` 已确认，然后才进入构建。条目先以 Draft PR 提交，验收通过后再定稿。完整流程、候选卡格式与免确认变体见 `docs/agent-workflow.md`「粗指令选题模式」。
+5. 参考 VibeFather 等商业站时只记 URL 作高层灵感，**绝不复制**其 prompt、DESIGN.md 或源码；`source.type` 如实声明 `inspired-by`（带 URL）或原创 `original`。
 
 ## 2. 分支和目录
 
@@ -82,7 +83,7 @@ npm run add -- <type>/<slug> --no-pr    # 跑完上述自动检查后立即结�
 
 它会：先校验当前分支只能是 `main` 或目标 `<type>/<slug>` 且**工作区没有无关未提交改动**（避免把私人修改卷进 PR），在 `main` 上先切好目标分支 → 补全 `meta.json`（或预填 `--title`、`--description`、`--category`、`--style`、`--models`；为 `styles` 生成 DTCG 骨架）→ 实现源码与文档齐全后运行 `npm run sync` → `npm run build -- --slug` → `npm run screenshot -- --slug`（截图同时更新 `_site` 封面，无需二次构建）→ `npm run validate` + `npm test` + 三档宽度渲染检查 → 确认浏览器三档宽度/键盘审查、`prompt.md` 定稿与真实的 Prompt 来源 → 按 `feat(<type>): add <slug>` 提交并开 PR。
 
-非交互/Agent 调用：管道 stdin 一旦耗尽会立即报错退出（绝不无限循环追问）；请通过命令行参数传值或显式管道提供每一行答案（空行表示采用默认值）。缺 AI 模型名或 skill 文件时会直接报错拒绝提交，不会静默漏掉 AI trailer。
+非交互/Agent 调用：管道 stdin 一旦耗尽会立即报错退出（绝不无限循环追问）；请通过命令行参数传值或显式管道提供每一行答案（空行表示采用默认值）。缺 AI 模型名或 skill 文件时会直接报错拒绝提交，不会静默漏掉 AI trailer。粗指令选题模式下验收发生在 PR 之后：Agent 用 `--no-pr` 跑完检查，再自行提交并打开 Draft PR（见 `docs/agent-workflow.md`「提交与 Draft PR」），不要代答这些人工确认。
 
 手工分步命令（`--slug` 可传 `<type>/<slug>` 或全局唯一的裸 `<slug>`，也可重复传多个；**顺序必须先 `sync` 再 build/screenshot，最后 `validate`**）：
 
@@ -156,5 +157,6 @@ npm run preview    # http://127.0.0.1:4173/<type>/<slug>/ 与 http://127.0.0.1:4
 - **合并后资源 404？** 演示现在在 `/<type>/<slug>/` 下，检查是否有 `/assets/...` 根绝对路径，Vite 改 `base: './'`。
 - **`validate` 报 dependabot 或 README 过期？** 跑 `npm run sync`，不要手改生成块。
 - **提示词没写分类？** 按第 1 节的分类判定规则补齐；仍不明确先问提出者，不要用 `npm run add` 的默认值代替决定。
+- **只有方向、没有 brief？** 用粗指令选题模式：让 Agent 盘点目录后给出 3 张候选卡，你选定再构建；不要让 Agent 不出卡就自行选题。
 - **跨类型 slug 重名？** `slug` 要求全站唯一，换一个或加前缀。
 - **预览图截不到？** 先 `npm run build -- --slug <type>/<slug>` 再 `npm run screenshot -- --slug <type>/<slug>`。
