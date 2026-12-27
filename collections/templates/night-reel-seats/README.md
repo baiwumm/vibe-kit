@@ -42,4 +42,5 @@ This is a fixed, simulated schedule with seeded occupied seats. There is no acco
 
 ## Build history
 
-The agent proposed the original cinema concept and the maintainer selected it. This first build and its reproducible brief are awaiting maintainer acceptance. No third-party prompt was used.
+- 2026-12-27 — Original topic proposed by the agent, selected by the maintainer. No third-party prompt was used.
+- 2026-12-27 — After the maintainer accepted the template, `prompt.md` was rewritten from the finished poster wall, screening schedule, seat picker and ticket wallet, including the responsive layouts and download checks.
