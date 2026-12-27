@@ -41,4 +41,5 @@ This is a five-stop layout, not a booking service or a CMS. A different number o
 
 ## Build history
 
-The agent proposed the topic and the maintainer selected it. The initial implementation frames one illustrated cover for wide and narrow screens and tells an original story in five parts. The accompanying build brief describes this review version; final calibration follows maintainer acceptance.
+- **2026-12-27 — Initial build:** topic proposed by the agent, selected by the maintainer. One illustrated cover frames the journey for wide and narrow screens; five original essays follow the timetable.
+- **2026-12-27 — Maintainer acceptance:** After acceptance, `prompt.md` was rewritten against the finished issue and its acceptance criteria, including responsive framing, keyboard navigation, station links and ticket persistence. The demo, artwork and preview are unchanged.
