@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "rasterwerk-design-shop",
+  "title": "Rasterwerk — Modular Desk-Object Shop",
+  "description": "A Swiss-grid ecommerce storefront for fictional Zürich desk-object brand Rasterwerk: filterable product catalogue, quick-view configurator, cart drawer with subtotal, and an ink system section.",
+  "i18n": {
+    "zh": {
+      "title": "Rasterwerk 模块化桌面器物商店",
+      "description": "虚构苏黎世设计品牌 Rasterwerk 的瑞士网格风电商模板：按系列筛选的八件商品目录、可配置饰面与模块并实时改价的快速查看面板、带小计与免邮门槛的购物车抽屉，以及墨色系统宣言区。"
+    }
+  },
+  "category": "ecommerce",
+  "style": "swiss",
+  "tags": [
+    "ecommerce",
+    "swiss",
+    "grid",
+    "desk-objects",
+    "product-catalogue",
+    "cart",
+    "static-site"
+  ],
+  "createdAt": "2026-12-27",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "inline-svg"
+  ],
+  "models": [
+    "WorkBuddy:DeepSeek-V4.1-Flash"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}
