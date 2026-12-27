@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="188" viewBox="-9 -7 952 188">
+  <title>Now showing</title>
+  <defs>
+    <path id="n" d="M0 0H31L55 65 53 0H84V120H54L29 55 31 120H0Z"/>
+    <path id="o" fill-rule="evenodd" d="M42-2Q84-2 84 37V84Q84 122 42 122T0 84V37Q0-2 42-2M42 24C34 24 33 29 33 38V82C33 91 34 96 42 96S51 91 51 82V38Q51 24 42 24Z"/>
+    <path id="w" d="M0 0H32L38 75 46 0H70L77 75 84 0H115L98 120H63L57 65 51 120H17Z"/>
+    <path id="letters-s" d="M48 39V32Q48 23 40 23Q32 23 32 31C32 39 39 42 54 50Q82 64 82 87Q82 122 41 122Q-1 122 0 90V79H33V89Q33 98 42 98Q50 98 50 90C50 81 43 78 28 70Q0 57 0 33Q0-2 41-2Q81-2 81 30V39Z"/>
+    <path id="h" d="M0 0H33V45H50V0H83V120H50V73H33V120H0Z"/>
+    <path id="g" d="M86 43H52V35Q52 24 43 24Q33 24 33 37V84Q33 97 43 97Q54 97 54 84V76H42V53H86V120H68L64 110Q56 122 35 122Q0 122 0 85V38Q0-2 43-2Q86-2 86 35Z"/>
+    <g id="sign">
+      <use href="#n" transform="translate(0 42) skewY(-9.5)"/>
+      <use href="#o" transform="translate(91 27) skewY(-7.4)"/>
+      <use href="#w" transform="translate(180 16) skewY(-5)"/>
+      <use href="#letters-s" transform="translate(328 4) skewY(-2.3)"/>
+      <use href="#h" transform="translate(417 .5) skewY(-.1)"/>
+      <use href="#o" transform="translate(507 .6) skewY(1.9)"/>
+      <use href="#w" transform="translate(596 4) skewY(4.3)"/>
+      <path d="M717 13L750 16V136L717 133Z"/>
+      <use href="#n" transform="translate(757 17) skewY(7.5)"/>
+      <use href="#g" transform="translate(848 29) skewY(9.6)"/>
+    </g>
+  </defs>
+  <g stroke-linejoin="round" fill="#251c19" stroke="#251c19">
+    <use href="#sign" transform="translate(5 9)" stroke-width="5"/>
+    <use href="#sign" transform="translate(2.5 4.5)" stroke-width="6"/>
+    <use href="#sign" stroke-width="6"/>
+    <use href="#sign" fill="#ee4527" stroke="#ffefca" stroke-width="2.6"/>
+  </g>
+</svg>
