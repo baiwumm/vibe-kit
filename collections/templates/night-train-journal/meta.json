@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "night-train-journal",
+  "title": "Night Train Journal — A Winter Journey in Five Stops",
+  "description": "A Chinese slow-travel journal with a woodcut-style night train cover, a station-by-station reading map, five illustrated essays and a locally remembered stop.",
+  "i18n": {
+    "zh": {
+      "title": "夜行慢车 · 北境冬季特刊",
+      "description": "一份木刻插画风的中文旅行刊物。沿北境线点亮五座车站，读一夜从雪谷到海港的随笔，下次凭车票从上次停靠的地方继续。"
+    }
+  },
+  "category": "blog",
+  "style": "editorial",
+  "tags": [
+    "travel",
+    "journal",
+    "railway",
+    "illustration",
+    "winter",
+    "longform"
+  ],
+  "createdAt": "2026-12-27",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "models": [
+    "DeepSeek Harness:gpt-6.3-astra"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

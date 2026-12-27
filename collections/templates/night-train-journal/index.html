@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3e6">
+  <meta name="description" content="夜行慢车冬季特刊。搭乘北境线 K517 次列车，从暮川到晨雾港，读五篇沿途随笔。">
+  <title>夜行慢车 · 北境线 | 冬季特刊</title>
+  <link rel="icon" href="art/emblem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="journal.css">
+  <script src="journal.js" defer></script>
+</head>
+<body id="cover">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 30 18">
+      <path d="M1 9h27m-8-7 8 7-8 7"/>
+    </symbol>
+    <symbol id="ticket" viewBox="0 0 26 22">
+      <g transform="rotate(-20 13 11)">
+        <path d="M2 4h22v4.5a2.5 2.5 0 0 0 0 5V18H2v-4.5a2.5 2.5 0 0 0 0-5Z"/>
+        <path d="M16.5 4v2m0 3.5v3m0 3.5v2M7 9h5m-5 4h3"/>
+      </g>
+    </symbol>
+    <symbol id="flake" viewBox="0 0 28 28">
+      <path id="axis" d="M14 1v26M10.7 3.8 14 7l3.3-3.2m-6.6 20.4L14 21l3.3 3.2"/>
+      <use href="#axis" transform="rotate(60 14 14)"/>
+      <use href="#axis" transform="rotate(-60 14 14)"/>
+    </symbol>
+    <symbol id="train" viewBox="0 0 42 46">
+      <path d="M6 32V11Q6 3 21 3t15 8v21q0 4-4 4H10q-4 0-4-4ZM1 44l10-8m30 8-10-8M7 41h28M15 7h12M6 23h30"/>
+      <path d="M10 20v-6q0-3 3-3h16q3 0 3 3v6ZM21 11v9"/>
+      <circle cx="13" cy="29.5" r="2"/><circle cx="29" cy="29.5" r="2"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 22 22"><path d="M4 4l14 14M4 18 18 4"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap">
+      <a class="wordmark" href="#cover">
+        <img src="art/emblem.svg" width="55" height="48" alt="">
+        <span>夜行慢车<small lang="en">NIGHT TRAIN JOURNAL</small></span>
+      </a>
+      <nav class="contents" aria-label="本期导览">
+        <a href="#cover" aria-current="location">本期封面</a>
+        <a href="#route">沿途随笔</a>
+        <button data-open="about" aria-haspopup="dialog">关于本刊</button>
+      </nav>
+      <button class="my-ticket" data-open="pass" aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="#ticket"/></svg>我的车票
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="jacket" aria-label="冬季特刊封面">
+      <img class="landscape" src="art/winter-express.webp" width="2304" height="1664" fetchpriority="high" alt="月光照亮雪谷，朱红色的夜车正从松林深处驶过石拱桥。">
+      <div class="wrap">
+        <div class="edition">
+          <svg aria-hidden="true"><use href="#flake"/></svg>冬季特刊<span></span><b lang="en">VOL. 01</b>
+        </div>
+        <h1>
+          <img src="art/nameplate.webp" alt="夜行慢车" width="1473" height="326">
+          <span class="seal">北境</span>
+        </h1>
+        <p>从暮川到晨雾港，一夜五站的北境漫游。</p>
+        <a class="board" href="#route"><span>开始阅读</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+
+    <nav class="timetable" id="route" aria-label="北境线沿途随笔">
+      <div class="wrap">
+        <div class="line-name">
+          <svg aria-hidden="true"><use href="#train"/></svg>
+          <span>北境线<small>K517 次</small></span>
+        </div>
+        <ol class="stops">
+          <li><a href="#muchuan" aria-current="step"><span>暮川站</span><time>17:40</time></a></li>
+          <li><a href="#songdeng"><span>松灯镇</span><time>20:16</time></a></li>
+          <li><a href="#jinghu"><span>镜湖桥</span><time>23:08</time></a></li>
+          <li><a href="#guanxing"><span>观星岭</span><time>02:34</time></a></li>
+          <li><a href="#chenwu"><span>晨雾港</span><time>06:12</time></a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <div class="journal wrap">
+      <article id="muchuan" aria-labelledby="title-1">
+        <header>
+          <p class="chapter"><span>第 01 站</span>暮川站</p>
+          <h2 id="title-1" tabindex="-1">雪从站台那头下起</h2>
+        </header>
+        <figure>
+          <img src="art/platform.webp" alt="暮川站廊檐下的大钟，提着皮箱的旅人走向亮起的站灯。" width="1280" height="928">
+          <figcaption>暮川站，发车前的最后一刻</figcaption>
+        </figure>
+        <div class="prose">
+          <p>暮川站有两座钟。一座挂在候车室里，一座悬在站台的雨棚下。两座钟差了四分钟，卖烤红薯的阿婆说，里面那座是给赶车的人看的。</p>
+          <p>我信了外面那座，又往炉子边上挪了挪。阿婆从铁桶里夹出一只小的，隔着纸袋捏开一道缝。白汽一下子涌到眼镜上。等我擦干镜片，站台那头已经在下雪了。</p>
+          <p>雪下得很有次序。先是扳道房，再是穿蓝棉衣的搬运工，再是离我最近的那盏灯。最后，一片落在摊开的车票上，在「晨雾港」三个字中间洇出一个小洞。</p>
+          <p>出门前，妹妹托我从海边带一件东西回来。贝壳，石头，还是一小瓶海水？她摇摇头，从书包里翻出一台旧录音机，说，想听听冬天的海。</p>
+          <p>上车以后，我试着按下红色的键。很久以后再听这盘带子，开头有一声很近的咳嗽，接着是两下汽笛。还有一个很轻的声音，隔着渐渐合拢的车门，嘱咐我趁热吃。</p>
+        </div>
+      </article>
+
+      <article id="songdeng" aria-labelledby="title-2">
+        <header>
+          <p class="chapter"><span>第 02 站</span>松灯镇</p>
+          <h2 id="title-2" tabindex="-1">松林里，有人留灯</h2>
+        </header>
+        <figure>
+          <img src="art/pinery.webp" loading="lazy" alt="满月下的松树林，一串脚印通向亮灯的红房子。" width="1280" height="928">
+          <figcaption>松灯镇，林场的旧值班室</figcaption>
+        </figure>
+        <div class="prose">
+          <p>睡在对铺的男人一上车就摘下手表，放在小桌上。八点一刻，表响了。他欠起身，越过我去擦窗玻璃上的雾气，一面道歉，一面往外找什么。</p>
+          <p>松林往后退，黑一阵，白一阵。忽然露出一幢红房子，斜斜地盖着一床厚雪，三扇窗里都亮着灯。他朝窗子扬了扬手。</p>
+          <p>那原本是林场的值班室。他在里面住到十二岁，小时候攀着窗台，看这趟车从一棵松树底下钻出来，再钻到另一棵底下去。一天里只这几秒钟，能看见那么多坐在一起吃晚饭的人。</p>
+          <p>「现在住的是谁？」我问。他想了一会儿，说，不知道，林场早就搬走啦。</p>
+          <p>松灯镇只停三分钟。他下去装了一杯开水，回来时用袖子把玻璃擦得更大了一些。车厢里开了饭，我和他把一只烤红薯掰成两半，坐在明亮的窗子里，等着下一片松林。</p>
+        </div>
+      </article>
+
+      <article id="jinghu" aria-labelledby="title-3">
+        <header>
+          <p class="chapter"><span>第 03 站</span>镜湖桥</p>
+          <h2 id="title-3" tabindex="-1">另一列车在水下</h2>
+        </header>
+        <figure>
+          <img src="art/river.webp" loading="lazy" alt="夜车经过镜湖上的高桥，村舍的灯火在水中铺开。" width="1280" height="928">
+          <figcaption>镜湖桥，桥孔里的渔村灯火</figcaption>
+        </figure>
+        <div class="prose">
+          <p>过桥以前，列车员来关走廊的灯。他把手指放在嘴边，又朝脚下指了指。我低头看了半天，只有一块磨得发白的地毯。</p>
+          <p>直到火车拐了个弯，贴着桥栏慢慢往前走，我才明白他的意思。湖面上也有一列车。车头先从我们脚下出来，拖着一长串橘黄色的窗子，弯向很远的地方。</p>
+          <p>我把录音机贴到玻璃上，想录下这座桥的声音。钢轨接缝比平地上密，轮子敲得急，每隔一小会儿，桥底下又把那阵响动送回来。听着倒像两列车一问一答。</p>
+          <p>快到对岸时，湖面有一段没有结冰。水里的火车散开了，一扇扇窗子漂到渔村的屋檐底下，和人家的灯火混在一处。</p>
+          <p>车停稳，列车员回来开灯。我问他桥有多长，他说一支烟的工夫，戒了以后就没再算过。我看了看带子上的计数器，在纸盒背面写下：镜湖桥，四十七秒。</p>
+        </div>
+      </article>
+
+      <article id="guanxing" aria-labelledby="title-4">
+        <header>
+          <p class="chapter"><span>第 04 站</span>观星岭</p>
+          <h2 id="title-4" tabindex="-1">等一颗迟到的星</h2>
+        </header>
+        <figure>
+          <img src="art/ridge.webp" loading="lazy" alt="群山间的观测小屋，红色风向标上方有一颗流星。" width="1280" height="928">
+          <figcaption>观星岭，山口的气象观测站</figcaption>
+        </figure>
+        <div class="prose">
+          <p>车停得太久，暖气片不响了。走廊尽头的窗开了一条缝，冷空气顺着地板爬过来。我披上大衣，跟着一双拖鞋走到门边。</p>
+          <p>观星岭没有站房，只有山口一座小小的气象站。风向标朝东，红布条冻得笔直。我们在这里等对面下山的货车，值夜班的姑娘准许我们站到车门口，脚不能落地。</p>
+          <p>穿拖鞋的是个小男孩。他父亲答应叫醒他看流星，结果两个人都睡过了头。他一边呵着手，一边小声问我，流星会不会也有晚点的时候。</p>
+          <p>我正盘算着怎么回答，左边山头上划过一根细白的线。短得很，来不及抬手指给谁看。男孩蹬掉一只拖鞋，光着脚跑回车厢去叫爸爸。</p>
+          <p>我弯腰替他捡起鞋。再抬头，远处多了两颗一动不动的星。它们慢慢变大，照亮了整片雪坡，接着响起货车沉沉的长笛。</p>
+        </div>
+      </article>
+
+      <article id="chenwu" aria-labelledby="title-5">
+        <header>
+          <p class="chapter"><span>第 05 站</span>晨雾港</p>
+          <h2 id="title-5" tabindex="-1">把冬天的海带回去</h2>
+        </header>
+        <figure>
+          <img src="art/harbour.webp" loading="lazy" alt="天色转暖，几只海鸟掠过晨雾港红白相间的灯塔。" width="1280" height="928">
+          <figcaption>晨雾港，防波堤尽头的日出</figcaption>
+        </figure>
+        <div class="prose">
+          <p>六点十二分，窗外的铁轨用完了。两条亮线收在一根刷了白漆的横木前面。横木外是一排平房，房顶上站满背朝大海的海鸥。</p>
+          <p>我提着箱子往灯塔走。雾还没散尽，海水和天一样灰，只有浪卷起来的时候，才露出一点很薄的绿。风太大，录音机里全是呼呼的响声。我只好解下围巾，把它和自己一起裹住。</p>
+          <p>退潮的水从石滩上撤下去，圆石头互相碰着，发出一阵细碎的响声，像一大把玻璃珠撒在木地板上。我蹲下来，把录音机伸到石头中间。第二个浪上来，打湿了半截袖口。</p>
+          <p>后来妹妹听完了整盘磁带。她喜欢镜湖桥，反复倒回去听了三遍。听到最后，她把耳朵贴到小喇叭上，很久都没说话。</p>
+          <p>「海水是凉的吧？」她问。我说是啊，你怎么知道？她笑起来，按了一下倒带键。石头响过，浪头扑来，紧接着，传出我倒吸一口冷气的声音。</p>
+        </div>
+      </article>
+
+      <nav class="turn-page" aria-label="切换随笔">
+        <a class="previous" href="#cover"><svg aria-hidden="true"><use href="#arrow"/></svg><span>本期封面</span></a>
+        <span class="folio" aria-live="polite"></span>
+        <a class="next" href="#songdeng"><span>下一站 · 松灯镇</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <small lang="en">NIGHT TRAIN JOURNAL &nbsp; / &nbsp; VOL. 01</small>
+    <a href="#cover">回到封面 ↑</a>
+  </footer>
+
+  <dialog id="pass" aria-labelledby="pass-title">
+    <form method="dialog"><button aria-label="关闭车票"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <div class="pass-body">
+      <p class="serial" lang="en">K517 &nbsp; / &nbsp; WINTER 01</p>
+      <h2 id="pass-title">北境线 · 阅读车票</h2>
+      <div class="destinations">暮川站<svg aria-hidden="true"><use href="#arrow"/></svg>晨雾港</div>
+      <div class="pass-details">
+        <span>当前站<b id="station"></b></span>
+        <span>到站时刻<b id="clock"></b></span>
+        <span>随笔<b id="number"></b></span>
+      </div>
+    </div>
+    <div class="stub">
+      <p id="memory">车票会在这台设备上记住你读到的站。</p>
+      <a href="#route" class="continue">从这里读起 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <form method="dialog"><button aria-label="关闭关于本刊"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <img src="art/emblem.svg" width="72" height="63" alt="">
+    <h2 id="about-title">关于《夜行慢车》</h2>
+    <p>我们把每一期旅行志，编成一趟慢车的时刻表。列车停一站，你就有时间读完一篇随笔。</p>
+    <p>冬季特刊沿着虚构的北境线，从暮川站开往晨雾港。随身行李是一台旧录音机，和一个答应替妹妹带回冬天海声的约定。</p>
+    <p>点亮任意一站就能读那里的故事。下次回来，打开「我的车票」，就能从上回停留的地方接着读。</p>
+    <span>夜行慢车编辑部　谨上</span>
+  </dialog>
+</body>
+</html>
