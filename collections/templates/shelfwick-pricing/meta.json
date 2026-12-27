@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "shelfwick-pricing",
+  "title": "Shelfwick — Bookshop Inventory Forecasting Pricing",
+  "description": "A Swiss-grid SaaS pricing page for fictional bookshop forecasting tool Shelfwick: live usage estimator, three plan cards, feature comparison table and FAQ.",
+  "i18n": {
+    "zh": {
+      "title": "Shelfwick 独立书店库存预测定价页",
+      "description": "虚构独立书店库存预测 SaaS「Shelfwick」的瑞士网格风定价页：按分店数、在售书目、计费周期与加购模块实时估算月费的用量计算器、三档方案卡、功能对比表与常见问题。"
+    }
+  },
+  "category": "saas",
+  "style": "swiss",
+  "tags": [
+    "saas",
+    "pricing",
+    "calculator",
+    "bookshop",
+    "swiss",
+    "static-site"
+  ],
+  "createdAt": "2026-12-27",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "inline-svg"
+  ],
+  "models": [
+    "StepCode:DeepSeek V4.1 Flash"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}
