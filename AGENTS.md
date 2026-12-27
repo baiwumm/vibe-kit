@@ -69,6 +69,12 @@ Items must never depend on root packages.
 - Tailwind: use the canonical utility when an exact one exists — numeric spacing (`max-w-52.5`, `h-1.75`, `-rotate-4`, `z-70`) and slash opacity (`bg-white/6`). `npm run validate` rejects bracket arbitrary values that have a canonical form; keep brackets for colors, shadows, grid templates, type sizes and other values without an exact utility.
 - Never commit `node_modules/`, `dist/`, `_site/`, `.env` files, or secrets.
 
+## Code standards
+
+- Generated code must follow the `vercel-react-best-practices` skill at `.agents/skills/vercel-react-best-practices/SKILL.md` whenever an item uses React or Next.js (components, hooks, state, data fetching, bundle or rendering work). Before writing, reviewing, or refactoring React code, read the skill's Quick Reference and then the matching `rules/<prefix>-*.md` file (or the compiled `REFERENCE.md`) for the full rule and its incorrect/correct examples.
+- Apply rules in impact order: `async-` (eliminating waterfalls) and `bundle-` (bundle size) are CRITICAL; `server-` HIGH; `client-` MEDIUM-HIGH; `rerender-` and `rendering-` MEDIUM; `js-` LOW-MEDIUM; `advanced-` LOW. Skip Next.js-only rules (such as `server-*` and `next/dynamic`) in client-only Vite items; the `js-` rules also apply to plain JavaScript code.
+- Update the skill as a whole from upstream (`.agents/skills/vercel-react-best-practices`), never hand-edit its files locally; `skills-lock.json` pins the installed commit and content hash.
+
 ## Source policy
 
 - Build from an original brief written in your own words.
@@ -90,5 +96,6 @@ Items must never depend on root packages.
 | Contribution rules | `CONTRIBUTING.md` |
 | PR checklist | `.github/PULL_REQUEST_TEMPLATE.md` |
 | Commit trailer skill | `.agents/skills/ai-commit-trailer/SKILL.md` |
+| React/Next.js code standards skill | `.agents/skills/vercel-react-best-practices/SKILL.md` |
 | Security reports | `SECURITY.md` |
 | Build logic | `scripts/build-site.mjs` |
