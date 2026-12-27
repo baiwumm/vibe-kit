@@ -6,6 +6,17 @@ and JavaScript with original copy and code-drawn SVG illustrations. Brand, produ
 address and email are fictional; the email uses the IANA-reserved `.example` TLD and no
 external request of any kind is allowed.
 
+## Deliverables
+
+- `index.html` — document shell, meta tags, inline data-URI favicon, eight hidden SVG product
+  symbols, hero system plate, ruler drawing, static page sections and both `<dialog>` shells.
+- `styles.css` — design tokens, layout, components, dialogs, responsive rules and
+  reduced-motion overrides.
+- `app.js` — product catalogue array, grid/filter rendering, quick-view configurator, cart
+  state and drawer rendering, event delegation and announcements.
+- `meta.json`, `README.md`, `prompt.md` and `preview.webp` (1440×900, captured from the built
+  page with the repository screenshot script).
+
 ## Goal and audience
 
 - Audience: design-conscious home-office shoppers and studio buyers looking for orderly
@@ -29,8 +40,9 @@ external request of any kind is allowed.
   `0.06em–0.08em` tracking.
 - Layout: 12-column grid inside `min(100% - 2 * clamp(16px, 3vw, 48px), 1320px)` with `24px`
   gutters. Breakpoints: 4-column product grid on desktop, 2 columns at ≤1100 px, 1 column at
-  ≤600 px; hero, section header, system section and modal stack at ≤980 px; top line middle
-  text, primary nav and footer columns collapse on small screens.
+  ≤600 px; hero, section header, system section and modal stack at ≤980 px; at ≤720 px the
+  top line middle label, primary nav and footer columns collapse, and the masthead shrinks
+  to 62 px.
 - Motion: short linear color swaps (`150ms`) on hover, `cubic-bezier(0.22, 1, 0.36, 1)` for
   the card top rule, arrow badge and drawing nudge, and dialog/drawer entrance keyframes.
   Everything must be removed or shortened under `prefers-reduced-motion: reduce`.
@@ -38,9 +50,10 @@ external request of any kind is allowed.
 ## Page structure
 
 1. **Topline + sticky masthead** — ink topline with three mono labels; white sticky header
-   with red square mark, `RASTERWERK` wordmark, anchors `Katalog`, `System`, `Kontakt`, and an
-   ink `Cart` button with a white count badge. Header has a 1 px ink bottom border and
-   `scroll-margin-top` on target sections so anchors do not hide under it.
+   (72 px tall) with red square mark, `RASTERWERK` wordmark, anchors `Katalog`, `System`,
+   `Kontakt`, and an ink `Cart` button with a white count badge. Header has a 1 px ink bottom
+   border and `#catalogue`, `#system`, `#contact` use `scroll-margin-top: 84px` so anchor
+   jumps do not hide headings under it.
 2. **Hero** — left 7 columns: eyebrow with red square, three-line display headline
    `Objects on / an 8 mm / grid.` (`grid.` in signal red), intro paragraph, primary
    `Browse the catalogue ↓` and outline `Read the system` buttons, and a three-stat row

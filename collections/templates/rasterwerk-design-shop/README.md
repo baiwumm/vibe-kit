@@ -71,13 +71,14 @@ Live demo: `https://vibe.baiwumm.com/templates/rasterwerk-design-shop/`.
 
 ## Build history
 
-- **2026-12-27 — initial build.** Topic proposed by the agent and selected by the maintainer
-  in coarse-directive mode (`templates` requested with no brief; card
+- **2026-12-27 — initial build, accepted same day.** Topic proposed by the agent and selected
+  by the maintainer in coarse-directive mode (`templates` requested with no brief; card
   `rasterwerk-design-shop · templates/ecommerce · style swiss` chosen from three candidates).
   Built from scratch as a static page with the full catalogue, quick-view configurator, cart
-  drawer, system section and footer described above. `prompt.md` was written from the final
-  implementation and acceptance criteria after the build; no third-party prompt, template,
-  screenshot or asset was used.
+  drawer, system section and footer described above. The maintainer accepted the demo on
+  2026-12-27 with no change requests; `prompt.md` was then recalibrated against the accepted
+  build and `preview.webp` confirmed fresh, with no visual changes. No third-party prompt,
+  template, screenshot or asset was used.
 
 ## Known limits
 
