@@ -256,7 +256,7 @@ export default function WabiSabiTeaTimerCard({
         {CARD_STYLES}
       </style>
 
-      <header className="flex flex-col gap-2.5 border-b border-[#E7DFD0] pb-4 @sm:flex-row @sm:items-start @sm:justify-between @sm:gap-3 @sm:pb-5">
+      <header className="flex flex-col gap-2 border-b border-[#E7DFD0] pb-3.5 @sm:flex-row @sm:items-start @sm:justify-between @sm:gap-3 @sm:pb-5">
         <div className="flex min-w-0 items-center gap-3.5">
           <span
             className="flex size-10 shrink-0 -rotate-2 items-center justify-center rounded-[11px] bg-[#A45F40] text-[#FBF8F1] shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_3px_6px_-2px_rgba(84,44,24,0.45)] @2xl:size-11 @2xl:rounded-[12px]"
@@ -286,14 +286,14 @@ export default function WabiSabiTeaTimerCard({
         </div>
       </header>
 
-      <div className="mt-4 grid grid-cols-1 items-center gap-4 @2xl:mt-6 @2xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @2xl:gap-8">
+      <div className="mt-3.5 grid grid-cols-1 items-center gap-3.5 @2xl:mt-6 @2xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @2xl:gap-8">
         <div className="flex min-w-0 flex-col items-center">
           <BrushProgressRing
             progress={progress}
             tone={inkTone}
             smooth={!isRunning && !reducedMotion}
             rippleKey={isComplete ? rippleKey : 0}
-            className="w-53 @sm:w-60 @2xl:w-64"
+            className="w-51 @sm:w-60 @2xl:w-64"
           >
             <div className="flex flex-col items-center justify-center text-center">
               <span
@@ -331,13 +331,13 @@ export default function WabiSabiTeaTimerCard({
 
           <p
             key={leaf.id}
-            className="mugi-fade mugi-serif mt-3.5 min-h-10 max-w-64 text-center text-[16px] font-medium italic leading-[1.3] text-[#6E6559] @2xl:mt-5 @2xl:min-h-13 @2xl:max-w-68 @2xl:text-[18px]"
+            className="mugi-fade mugi-serif mt-3 min-h-10 max-w-64 text-center text-[15.5px] font-medium italic leading-[1.3] text-[#6E6559] @2xl:mt-5 @2xl:min-h-13 @2xl:max-w-68 @2xl:text-[18px]"
           >
             {leaf.note}
           </p>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-3.5 @2xl:gap-5">
+        <div className="flex min-w-0 flex-col gap-3 @2xl:gap-5">
           <div>
             <div className="flex items-center gap-3">
               <h3 className="mugi-sans shrink-0 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#766C5F]">
@@ -362,7 +362,7 @@ export default function WabiSabiTeaTimerCard({
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleLeaf(index)}
-                    className={`group flex min-h-12 flex-col justify-center rounded-[13px] px-2.5 py-1.5 text-left transition-[background-color,box-shadow,transform] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E7058] @2xl:min-h-14 @2xl:px-3 @2xl:py-2 ${
+                    className={`group flex min-h-11 flex-col justify-center rounded-[13px] px-2.5 py-1.5 text-left transition-[background-color,box-shadow,transform] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E7058] @2xl:min-h-14 @2xl:px-3 @2xl:py-2 ${
                       active
                         ? 'bg-[#FBF8F1] shadow-[0_1px_2px_rgba(56,44,26,0.08),0_0_0_1px_rgba(160,143,118,0.35)]'
                         : 'hover:bg-[#FBF8F1]/55'
@@ -458,7 +458,7 @@ export default function WabiSabiTeaTimerCard({
             </div>
           </div>
 
-          <div className="flex flex-col gap-2.5 @2xl:gap-3">
+          <div className="flex flex-col gap-2 @2xl:gap-3">
             <div className="flex items-center gap-2">
               <button
                 type="button"
