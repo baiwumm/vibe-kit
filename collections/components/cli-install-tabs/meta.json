@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "slug": "cli-install-tabs",
+  "type": "components",
+  "category": "widgets",
+  "style": "minimal",
+  "title": "Orrin — CLI Install Switch",
+  "description": "A precision package-manager install switch with five channels, contextual options, a fixed-geometry terminal viewport, tactile copy feedback and self-contained TSX export.",
+  "i18n": {
+    "zh": {
+      "title": "Orrin — 安装命令切换",
+      "description": "精密仪器风格的包管理器安装切换组件：五等分频道滑块、上下文参数组、零高度跳变的终端视口、触感复制反馈与单文件 TSX 源码导出。"
+    }
+  },
+  "tags": [
+    "cli",
+    "package-manager",
+    "tabs",
+    "copy-button",
+    "syntax-highlighting",
+    "web-audio",
+    "tailwindcss"
+  ],
+  "createdAt": "2026-12-28",
+  "stack": [
+    "vite",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "web-audio"
+  ],
+  "models": [
+    "Doubao:Kimi K3.2 Flash"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "buildOutput": "dist"
+}
