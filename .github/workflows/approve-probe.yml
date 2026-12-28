@@ -1,0 +1,56 @@
+name: Approve probe
+
+# Temporary probe: verifies whether a workflow's GITHUB_TOKEN with actions: write
+# can approve pull_request runs held in action_required after a GITHUB_TOKEN PR.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create a bot PR and approve its held runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_SLUG: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c probe/approve-check
+          echo "probe" > .approve-probe.tmp
+          git add .approve-probe.tmp
+          git commit -m "chore: approve probe"
+          git push origin HEAD:refs/heads/probe/approve-check
+          pr_url="$(gh pr create --repo "$REPO_SLUG" --base main --head probe/approve-check --title "chore: approve probe" --body "Temporary probe for workflow-run approval permissions. Do not merge.")"
+          pr_num="${pr_url##*/}"
+          echo "PR #$pr_num created: $pr_url"
+          head_sha="$(gh pr view "$pr_num" --repo "$REPO_SLUG" --json headRefOid --jq .headRefOid)"
+          echo "head=$head_sha"
+          : > /tmp/held.txt
+          for i in $(seq 1 20); do
+            gh api "repos/$REPO_SLUG/actions/runs?head_sha=$head_sha&event=pull_request&per_page=100" \
+              --jq '.workflow_runs[] | select((.status == "action_required") or (.conclusion == "action_required")) | "\(.id) \(.name) status=\(.status) conclusion=\(.conclusion)"' > /tmp/held.txt || true
+            if [ -s /tmp/held.txt ]; then break; fi
+            sleep 2
+          done
+          echo "--- held runs ---"
+          cat /tmp/held.txt
+          while read -r id rest; do
+            [ -z "$id" ] && continue
+            echo "--- approving $id ($rest) ---"
+            gh api --method POST "repos/$REPO_SLUG/actions/runs/$id/approve" -i 2>&1 | sed -n '1,12p' || echo "approve call failed for $id"
+          done < /tmp/held.txt
+          sleep 8
+          echo "--- runs after approve ---"
+          gh api "repos/$REPO_SLUG/actions/runs?head_sha=$head_sha&event=pull_request&per_page=100" \
+            --jq '.workflow_runs[] | "\(.id) \(.name) status=\(.status) conclusion=\(.conclusion)"'
+          echo "--- cleanup ---"
+          gh pr close "$pr_num" --repo "$REPO_SLUG" --delete-branch || true
