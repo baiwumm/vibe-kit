@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "slug": "mugi-kiln-tea-timer",
+  "type": "components",
+  "category": "widgets",
+  "style": "wabi-sabi",
+  "title": "Mugi Kiln — Steep Ritual Tea Timer",
+  "description": "A Wabi-Sabi tea steep timer with four leaf profiles, a hand-brushed ink progress ring, synthesized stoneware bowl chimes, studio controls, and copyable TSX.",
+  "i18n": {
+    "zh": {
+      "title": "Mugi Kiln — 静候茶时",
+      "description": "侘寂风工夫茶计时组件：四款茶叶曲线、手刷墨环进度、Web Audio 陶钵清音、节奏与墨色控制，以及可一键复制的独立 TSX 源码。"
+    }
+  },
+  "tags": [
+    "tea",
+    "timer",
+    "wabi-sabi",
+    "web-audio",
+    "svg",
+    "tailwindcss",
+    "lucide"
+  ],
+  "createdAt": "2026-12-28",
+  "stack": [
+    "vite",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "web-audio"
+  ],
+  "models": [
+    "WorkBuddy:DeepSeek-V4.1-Flash"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "buildOutput": "dist"
+}

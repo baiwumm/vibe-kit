@@ -273,6 +273,24 @@ updates:
           - minor
           - patch
 
+  # components/mugi-kiln-tea-timer: monthly grouped minor/patch updates (staggered from weekly root tooling
+  # so 14+ project directories do not all open PRs and queue on branch protection in one morning).
+  - package-ecosystem: npm
+    directory: /collections/components/mugi-kiln-tea-timer
+    schedule:
+      interval: monthly
+      time: "09:00"
+      timezone: Asia/Shanghai
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      item-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
+
   # components/spring-faq-accordion: monthly grouped minor/patch updates (staggered from weekly root tooling
   # so 14+ project directories do not all open PRs and queue on branch protection in one morning).
   - package-ecosystem: npm

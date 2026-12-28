@@ -19,6 +19,7 @@ export default {
     playful: '趣味',
     swiss: '瑞士风',
     tactile: '触感',
+    'wabi-sabi': '侘寂',
     'warm-paper': '暖纸',
   },
   messages: {

@@ -19,6 +19,7 @@ export default {
     playful: 'Playful',
     swiss: 'Swiss',
     tactile: 'Tactile',
+    'wabi-sabi': 'Wabi-Sabi',
     'warm-paper': 'Warm Paper',
   },
   messages: {
