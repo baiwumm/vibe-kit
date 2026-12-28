@@ -3,7 +3,8 @@ name: Approve probe
 # Temporary probe: verifies whether a workflow's GITHUB_TOKEN with actions: write
 # can approve pull_request runs held in action_required after a GITHUB_TOKEN PR.
 on:
-  workflow_dispatch:
+  push:
+    branches: [test/approve-probe]
 
 permissions:
   contents: write
