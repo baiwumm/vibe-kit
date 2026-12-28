@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "christmas-tide-invite",
+  "title": "Christmas Tide — Invitation Surf Game",
+  "description": "A polar-night seaside cycling mini-game with a pixel pelican, aurora waves and Bug-smashing dashes that unlocks an unboxing invitation modal.",
+  "i18n": {
+    "zh": {
+      "title": "圣诞踏浪邀请函 · 极光骑行小游戏",
+      "description": "极夜极光下的像素鹈鹕单车踏浪小游戏：跳跃二段展翅、Debug 冲刺碎冰、收集星光点亮圣诞树，随时拆封可配置的邀请函弹窗。"
+    }
+  },
+  "category": "interactive",
+  "style": "aurora",
+  "tags": [
+    "christmas",
+    "mini-game",
+    "canvas",
+    "invitation",
+    "aurora",
+    "pixel-art",
+    "static-site"
+  ],
+  "createdAt": "2026-12-28",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "canvas",
+    "web-audio"
+  ],
+  "models": [
+    "Doubao:Kimi K3 Flash"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}
