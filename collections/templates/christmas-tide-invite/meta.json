@@ -29,6 +29,9 @@
     "canvas",
     "web-audio"
   ],
+  "models": [
+    "Doubao:Kimi K3 Flash"
+  ],
   "source": {
     "type": "original"
   },
