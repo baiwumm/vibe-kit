@@ -1,0 +1,60 @@
+import type { WidgetCopy, WidgetPreset } from './components/InstallWidget';
+
+export const installContent = {
+  document: {
+    title: 'Orrin — CLI Install Switch · Vibe Kit',
+    description:
+      'A precision package-manager install switch with five channels, contextual options, a fixed-geometry terminal viewport, synthesized audio feedback and self-contained TSX export.',
+    themeColorLight: '#FAFAFA',
+    themeColorDark: '#0B0C0F',
+  },
+  page: {
+    heading: 'Orrin CLI install switch',
+  },
+  widgetPreset: {
+    brand: 'Orrin',
+    packageName: '@orrin/core',
+    curlBaseUrl: 'https://orrin.example',
+    version: 'v1.8.2',
+    sizeLabel: '9.6 kB',
+  } satisfies WidgetPreset,
+  widgetCopy: {
+    tablistLabel: 'Package manager',
+    optionsLabel: 'Install options',
+    packageContext: 'Package',
+    scriptContext: 'Script',
+    optionCountTemplate: '{count}/{total} on',
+    devLabel: 'Dev',
+    globalLabel: 'Global',
+    exactLabel: 'Exact',
+    betaLabel: 'Beta',
+    autoYesLabel: 'Auto yes',
+    copyLabel: 'Copy',
+    copiedLabel: 'Copied',
+    selectedLabel: 'Selected',
+    copyButtonLabel: 'Copy install command',
+    copySuccessPrefix: 'Copied to clipboard',
+    copyFallbackAnnouncement: 'Clipboard blocked — command selected for manual copy',
+  } satisfies WidgetCopy,
+  chrome: {
+    groupLabel: 'Preview controls',
+    themeToDarkLabel: 'Switch to dark theme',
+    themeToLightLabel: 'Switch to light theme',
+    soundEnableLabel: 'Enable interface sounds',
+    soundDisableLabel: 'Mute interface sounds',
+    sourceOpenLabel: 'Show component TSX source',
+    sourceCloseLabel: 'Hide component TSX source',
+    sourceButtonText: 'Source',
+  },
+  sourcePanel: {
+    fileName: 'orrin-install.tsx',
+    metaBadge: 'TSX · Tailwind CSS 4',
+    regionLabel: 'Component TSX source',
+    copyLabel: 'Copy TSX',
+    copiedLabel: 'Copied',
+    selectedLabel: 'Selected',
+    copyAriaLabel: 'Copy TSX source',
+    closeAriaLabel: 'Close source panel',
+    linesLabel: 'lines',
+  },
+};
