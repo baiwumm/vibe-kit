@@ -2,8 +2,10 @@ name: Automerge dependency updates
 
 # Sweeps open Dependabot PRs against main so dependency updates land without manual
 # babysitting: branches that fall behind main (branch protection strict: true) are
-# updated via the GitHub update-branch API, and PRs whose required Verify check has
-# passed are squash-merged with their remote branch deleted via `gh pr merge`.
+# updated via the GitHub update-branch API, the pull_request runs that update leaves
+# held in action_required (GITHUB_TOKEN cannot start workflows) are approved so Verify
+# can run, and PRs whose required Verify check has passed are squash-merged with their
+# remote branch deleted via `gh pr merge`.
 # Never uses native auto-merge (which cannot catch up BEHIND branches and leaves
 # merged Dependabot branches behind), never passes --admin, and never touches
 # human or agent PRs — those merge manually by policy.
@@ -26,6 +28,9 @@ permissions:
   contents: write
   pull-requests: write
   checks: read
+  # Approves the pull_request runs that GITHUB_TOKEN branch updates leave held in
+  # action_required, so Verify starts without a manual approval click.
+  actions: write
 
 jobs:
   sweep-dependabot:
@@ -42,6 +47,37 @@ jobs:
 
           # Pure API orchestration only: no checkout, no code from PR branches is executed.
           # JSON filtering uses gh's built-in --jq so no external jq binary is required.
+
+          # Approves pull_request runs for one head SHA that GitHub holds in action_required.
+          # A branch update made with GITHUB_TOKEN creates its runs held instead of queued;
+          # approving them with actions: write releases Verify so the next sweep can merge.
+          approve_held_runs() {
+            local pr="$1" sha="$2" attempt id run_ids seen=" " approved=0 found
+            for attempt in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+              run_ids="$(gh api "repos/$REPO_SLUG/actions/runs?head_sha=$sha&event=pull_request&per_page=100" \
+                --jq '.workflow_runs[] | select((.status == "action_required") or (.conclusion == "action_required")) | .id' || true)"
+              found=0
+              for id in $run_ids; do
+                case "$seen" in *" $id "*) continue ;; esac
+                found=1
+                seen="$seen$id "
+                if gh api --method POST "repos/$REPO_SLUG/actions/runs/$id/approve" >/dev/null 2>&1; then
+                  echo "PR #$pr: approved held run $id for $sha"
+                  approved=$((approved + 1))
+                else
+                  echo "PR #$pr: could not approve held run $id (not approvable or approval refused)"
+                fi
+              done
+              # Runs are created asynchronously after the branch update; keep polling until
+              # a pass finds no new held runs so Verify and the sweep run are both released.
+              if [ "$approved" -gt 0 ] && [ "$found" -eq 0 ]; then
+                break
+              fi
+              sleep 2
+            done
+            [ "$approved" -gt 0 ]
+          }
+
           prs="$(gh api "repos/$REPO_SLUG/pulls?state=open&base=main&per_page=100" --paginate \
             --jq '[.[] | select(.user.login == "dependabot[bot]" and (.draft == false) and .head.repo.full_name == "'"$REPO_SLUG"'")] | sort_by(.number) | .[].number')"
 
@@ -75,16 +111,10 @@ jobs:
             fi
 
             if [ "$merge_state" = "DIRTY" ]; then
-              # Conflicts: let Dependabot rewrite its own branch; max one request per 30 min.
-              since="$(date -u -d '30 minutes ago' +%Y-%m-%dT%H:%M:%SZ)"
-              recent_reqs="$(gh api "repos/$REPO_SLUG/issues/$pr/comments?per_page=100" \
-                --jq '[.[] | select(.user.login == "github-actions[bot]" and .created_at > "'"$since"'" and (.body | test("@dependabot rebase")))] | length')"
-              if [ "$recent_reqs" = "0" ]; then
-                echo "PR #$pr: has conflicts (DIRTY); requesting @dependabot rebase"
-                gh api -X POST "repos/$REPO_SLUG/issues/$pr/comments" -f body='@dependabot rebase' >/dev/null || true
-              else
-                echo "PR #$pr: conflicted (DIRTY); rebase already requested within last 30 min"
-              fi
+              # Conflicts: Dependabot only accepts comment commands from users with push
+              # access, so a GITHUB_TOKEN comment cannot trigger a rebase. Leave the PR to
+              # Dependabot's own conflict rebase (or a maintainer).
+              echo "PR #$pr: has conflicts (DIRTY); waiting for Dependabot or a maintainer to rebase"
               continue
             fi
 
@@ -92,7 +122,20 @@ jobs:
               # Update only one BEHIND branch per sweep so Verify runs do not thundering-herd.
               echo "PR #$pr: behind main; updating branch via update-branch API"
               if gh api --method PUT "repos/$REPO_SLUG/pulls/$pr/update-branch" -f expected_head_sha="$head_sha" >/dev/null; then
-                echo "PR #$pr updated to latest main; later sweep will merge it once Verify passes."
+                new_sha=""
+                for attempt in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+                  new_sha="$(gh pr view "$pr" --repo "$REPO_SLUG" --json headRefOid --jq '.headRefOid')"
+                  if [ "$new_sha" != "$head_sha" ]; then
+                    break
+                  fi
+                  sleep 2
+                done
+                if [ -n "$new_sha" ] && [ "$new_sha" != "$head_sha" ]; then
+                  echo "PR #$pr: updated to $new_sha; releasing the held runs so Verify starts"
+                  approve_held_runs "$pr" "$new_sha" || echo "PR #$pr: no held run was approved yet; the next sweep will retry"
+                else
+                  echo "PR #$pr: branch update did not change the head yet; later sweep will retry"
+                fi
               else
                 echo "PR #$pr: update-branch call did not apply (already updating or conflict); continuing"
                 continue
@@ -112,6 +155,15 @@ jobs:
                 echo "PR #$pr merge was refused (branch protection or main moved); next sweep will retry."
               fi
               exit 0
+            fi
+
+            if [ "$verify_state" = "missing" ]; then
+              # Self-heal: a previous branch update may have left Verify held in
+              # action_required (for example if approving it was interrupted); release it.
+              if approve_held_runs "$pr" "$head_sha"; then
+                echo "PR #$pr: released held run(s) for $head_sha; next sweep will merge once Verify passes."
+                exit 0
+              fi
             fi
           done
 
