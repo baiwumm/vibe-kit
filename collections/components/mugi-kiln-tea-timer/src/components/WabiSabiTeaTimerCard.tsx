@@ -1,7 +1,7 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Bell, Pause, Play, RotateCcw } from 'lucide-react';
 import BrushProgressRing from './BrushProgressRing';
-import { playBambooTap, playBowlChime } from '../lib/ceramicAudio';
+import { playBambooTap, playBowlChime, unlockCeramicAudio } from '../lib/ceramicAudio';
 import { teaCardContent } from '../content';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import type {
@@ -107,8 +107,6 @@ export default function WabiSabiTeaTimerCard({
   const content = teaCardContent;
   const leaves = content.leaves;
   const reducedMotion = useReducedMotion();
-  const titleId = useId();
-  const liveId = useId();
 
   const [leafIndex, setLeafIndex] = useState(0);
   const [infusionIndex, setInfusionIndex] = useState<InfusionIndex>(0);
@@ -232,6 +230,7 @@ export default function WabiSabiTeaTimerCard({
       remainingRef.current = durationMs;
       setRemainingMs(durationMs);
     }
+    if (!muted) unlockCeramicAudio();
     setStatus('running');
   };
 
@@ -244,273 +243,276 @@ export default function WabiSabiTeaTimerCard({
 
   const handleBell = () => {
     if (muted) onRequestUnmute?.();
+    unlockCeramicAudio();
     playBowlChime();
   };
 
   return (
     <section
       aria-label={content.aria.card}
-      className={`mugi-card mugi-sans @container relative w-full max-w-200 overflow-hidden rounded-[28px] border border-[#DBD1C0] bg-[#FBF8F1] p-4 text-[#26221D] shadow-[0_1px_0_rgba(255,255,255,0.85)_inset,0_2px_4px_rgba(72,54,30,0.05),0_30px_60px_-32px_rgba(72,54,30,0.32)] @sm:p-7 @2xl:p-9 ${className}`}
+      className={`mugi-card mugi-sans relative w-full max-w-200 overflow-hidden rounded-[28px] border border-[#DBD1C0] bg-[#FBF8F1] text-[#26221D] shadow-[0_1px_0_rgba(255,255,255,0.85)_inset,0_2px_4px_rgba(72,54,30,0.05),0_30px_60px_-32px_rgba(72,54,30,0.32)] ${className}`}
     >
       <style href="mugi-kiln-steep-ritual" precedence="default">
         {CARD_STYLES}
       </style>
 
-      <header className="flex flex-col gap-2 border-b border-[#E7DFD0] pb-3.5 @sm:flex-row @sm:items-start @sm:justify-between @sm:gap-3 @sm:pb-5">
-        <div className="flex min-w-0 items-center gap-3.5">
-          <span
-            className="flex size-10 shrink-0 -rotate-2 items-center justify-center rounded-[11px] bg-[#A45F40] text-[#FBF8F1] shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_3px_6px_-2px_rgba(84,44,24,0.45)] @2xl:size-11 @2xl:rounded-[12px]"
-            aria-hidden="true"
-          >
-            <KilnMark />
-          </span>
-          <div className="min-w-0">
-            <p className="mugi-sans text-[9.5px] font-semibold uppercase leading-none tracking-[0.18em] text-[#766C5F] @2xl:text-[10px]">
-              {content.brand}
-              <span className="hidden min-[360px]:inline">
-                <span className="mx-0.5 opacity-55">/</span> {content.room}
-              </span>
-            </p>
-            <h2
-              id={titleId}
-              className="mugi-serif mt-1.5 text-[27px] font-semibold leading-none tracking-[-0.01em] text-[#26221D] @2xl:text-[34px]"
-            >
-              {content.title}
-            </h2>
-          </div>
-        </div>
-
-        <div className="mugi-mono flex items-center justify-between gap-2 text-[10px] leading-[1.65] text-[#6E6559] @sm:block @sm:shrink-0 @sm:text-right @sm:text-[10.5px] @2xl:text-[11px]">
-          <p>{content.vessel}</p>
-          <p>{content.vesselDetail}</p>
-        </div>
-      </header>
-
-      <div className="mt-3.5 grid grid-cols-1 items-center gap-3.5 @2xl:mt-6 @2xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @2xl:gap-8">
-        <div className="flex min-w-0 flex-col items-center">
-          <BrushProgressRing
-            progress={progress}
-            tone={inkTone}
-            smooth={!isRunning && !reducedMotion}
-            rippleKey={isComplete ? rippleKey : 0}
-            className="w-51 @sm:w-60 @2xl:w-64"
-          >
-            <div className="flex flex-col items-center justify-center text-center">
+      <div className="@container w-full">
+        <div className="p-4 @sm:p-7 @2xl:p-9">
+          <header className="flex flex-col gap-2 border-b border-[#E7DFD0] pb-3.5 @sm:flex-row @sm:items-start @sm:justify-between @sm:gap-3 @sm:pb-5">
+            <div className="flex min-w-0 items-center gap-3.5">
               <span
-                className="mugi-serif flex size-7.5 -rotate-3 items-center justify-center rounded-[9px] bg-[#A45F40] text-[15px] font-semibold leading-none text-[#FBF8F1] shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_2px_5px_rgba(80,40,20,0.3)] @2xl:size-8.5 @2xl:text-[17px]"
+                className="flex size-10 shrink-0 -rotate-2 items-center justify-center rounded-[11px] bg-[#A45F40] text-[#FBF8F1] shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_3px_6px_-2px_rgba(84,44,24,0.45)] @2xl:size-11 @2xl:rounded-[12px]"
                 aria-hidden="true"
               >
-                {seal}
+                <KilnMark />
               </span>
+              <div className="min-w-0">
+                <p className="mugi-sans text-[9.5px] font-semibold uppercase leading-none tracking-[0.18em] text-[#766C5F] @2xl:text-[10px]">
+                  {content.brand}
+                  <span className="hidden @[360px]:inline">
+                    <span className="mx-0.5 opacity-55">/</span> {content.room}
+                  </span>
+                </p>
+                <h2 className="mugi-serif mt-1.5 text-[27px] font-semibold leading-none tracking-[-0.01em] text-[#26221D] @2xl:text-[34px]">
+                  {content.title}
+                </h2>
+              </div>
+            </div>
 
-              <span
-                role="timer"
-                aria-live="off"
-                className="mugi-serif mt-2 text-[50px] font-medium leading-none tracking-[-0.02em] tabular-nums text-[#26221D] @2xl:mt-2.5 @2xl:text-[60px]"
+            <div className="mugi-mono flex items-center justify-between gap-2 text-[10px] leading-[1.65] text-[#6E6559] @sm:block @sm:shrink-0 @sm:text-right @sm:text-[10.5px] @2xl:text-[11px]">
+              <p>{content.vessel}</p>
+              <p>{content.vesselDetail}</p>
+            </div>
+          </header>
+
+          <div className="mt-3 grid grid-cols-1 items-center gap-3.5 @2xl:mt-6 @2xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @2xl:gap-8">
+            <div className="flex min-w-0 flex-col items-center">
+              <BrushProgressRing
+                progress={progress}
+                tone={inkTone}
+                smooth={!isRunning && !reducedMotion}
+                rippleKey={isComplete ? rippleKey : 0}
+                className="w-54 @sm:w-60 @2xl:w-64"
               >
-                {countdown}
-              </span>
-
-              {isComplete ? (
-                <span
-                  key="complete"
-                  className="mugi-fade mugi-serif mt-1.5 max-w-34 text-balance text-[13px] font-medium italic leading-[1.15] text-[#A45F40] @2xl:mt-2 @2xl:text-[13.5px]"
-                >
-                  {content.completeNote}
-                </span>
-              ) : (
-                <span
-                  key={leaf.id}
-                  className="mugi-fade mugi-sans mt-2 whitespace-nowrap text-[11px] font-medium leading-none text-[#6E6559] @2xl:mt-2.5 @2xl:text-[11.5px]"
-                >
-                  {leaf.name} · {temperature}
-                </span>
-              )}
-            </div>
-          </BrushProgressRing>
-
-          <p
-            key={leaf.id}
-            className="mugi-fade mugi-serif mt-3 min-h-10 max-w-64 text-center text-[15.5px] font-medium italic leading-[1.3] text-[#6E6559] @2xl:mt-5 @2xl:min-h-13 @2xl:max-w-68 @2xl:text-[18px]"
-          >
-            {leaf.note}
-          </p>
-        </div>
-
-        <div className="flex min-w-0 flex-col gap-3 @2xl:gap-5">
-          <div>
-            <div className="flex items-center gap-3">
-              <h3 className="mugi-sans shrink-0 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#766C5F]">
-                {content.leafHeading}
-              </h3>
-              <span className="h-px flex-1 bg-[#E4DBCB]" aria-hidden="true" />
-              <span className="mugi-mono shrink-0 text-[9.5px] uppercase tracking-[0.06em] text-[#766C5F] @2xl:text-[10px]">
-                {content.leafMeta}
-              </span>
-            </div>
-
-            <div
-              role="group"
-              aria-label={content.aria.leafGroup}
-              className="mt-2 grid grid-cols-2 gap-1.5 rounded-[18px] border border-[#E4DBCB]/70 bg-[#EEE7D8] p-1.5 @2xl:mt-2.5"
-            >
-              {leaves.map((item, index) => {
-                const active = index === leafIndex;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => handleLeaf(index)}
-                    className={`group flex min-h-11 flex-col justify-center rounded-[13px] px-2.5 py-1.5 text-left transition-[background-color,box-shadow,transform] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E7058] @2xl:min-h-14 @2xl:px-3 @2xl:py-2 ${
-                      active
-                        ? 'bg-[#FBF8F1] shadow-[0_1px_2px_rgba(56,44,26,0.08),0_0_0_1px_rgba(160,143,118,0.35)]'
-                        : 'hover:bg-[#FBF8F1]/55'
-                    }`}
+                <div className="flex flex-col items-center justify-center text-center">
+                  <span
+                    className="mugi-serif flex size-6 -rotate-3 items-center justify-center rounded-[8px] bg-[#A45F40] text-[13px] font-semibold leading-none text-[#FBF8F1] shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_2px_5px_rgba(80,40,20,0.3)] @2xl:size-8 @2xl:rounded-[9px] @2xl:text-[16px]"
+                    aria-hidden="true"
                   >
-                    <span className="flex min-w-0 items-center gap-1.5">
-                      <span
-                        className={`size-1.5 shrink-0 rounded-full transition-colors duration-[260ms] ${
-                          active ? 'bg-[#5E7058]' : 'bg-[#C9BEA9]'
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span
-                        className={`mugi-sans truncate text-[12.5px] font-semibold leading-none tracking-[-0.01em] ${
-                          active ? 'text-[#26221D]' : 'text-[#544D44]'
-                        }`}
-                      >
-                        {item.name}
-                      </span>
-                    </span>
-                    <span className="mt-1.5 flex items-center justify-between gap-1.5 pl-3">
-                      <span className="mugi-mono hidden text-[9.5px] leading-none tracking-[0.01em] text-[#6E6559] min-[360px]:inline @2xl:text-[10px]">
-                        {formatCurve(item.steeps)}
-                      </span>
-                      <span
-                        className={`mugi-mono ml-auto shrink-0 text-[9.5px] leading-none @2xl:text-[10px] ${
-                          active ? 'text-[#5E7058]' : 'text-[#6E6559]'
-                        }`}
-                      >
-                        {formatTemperature(item.celsius, unit)}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+                    {seal}
+                  </span>
 
-          <div>
-            <div className="flex items-center gap-3">
-              <h3 className="mugi-sans shrink-0 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#766C5F]">
-                {content.infusionHeading}
-              </h3>
-              <span className="h-px flex-1 bg-[#E4DBCB]" aria-hidden="true" />
-              <span className="mugi-mono shrink-0 text-[9.5px] uppercase tracking-[0.06em] text-[#766C5F] @2xl:text-[10px]">
-                {content.infusionMeta}
-              </span>
-            </div>
-
-            <div
-              role="group"
-              aria-label={content.aria.infusionGroup}
-              className="mt-2 grid grid-cols-3 gap-1.5 rounded-[16px] border border-[#E4DBCB]/70 bg-[#EEE7D8] p-1.5 @2xl:mt-2.5"
-            >
-              {content.sealNumerals.map((numeral, index) => {
-                const active = index === infusionIndex;
-                const seconds = leaf.steeps[index];
-                const name = content.infusionNames[index];
-                return (
-                  <button
-                    key={numeral}
-                    type="button"
-                    aria-pressed={active}
-                    aria-label={`${name} ${content.pourWord}, ${seconds} seconds`}
-                    onClick={() => handleInfusion(index as InfusionIndex)}
-                    className={`flex min-h-11 items-center justify-between gap-1.5 rounded-[11px] px-2.5 transition-[background-color,color,box-shadow,transform] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E7058] @2xl:px-3 ${
-                      active
-                        ? 'bg-[#26221D] text-[#FBF8F1] shadow-[0_2px_5px_rgba(38,34,29,0.22)]'
-                        : 'text-[#544D44] hover:bg-[#FBF8F1]/60'
-                    }`}
+                  <span
+                    role="timer"
+                    aria-label={`${content.aria.timer}: ${countdown}`}
+                    aria-live="off"
+                    className="mugi-serif mt-1 text-[42px] font-medium leading-none tracking-[-0.02em] tabular-nums text-[#26221D] @2xl:mt-2 @2xl:text-[56px]"
                   >
-                    <span className="flex items-center gap-1.5">
-                      <span
-                        className={`mugi-serif text-[13px] font-semibold leading-none ${
-                          active ? 'text-[#E8DCC8]' : 'text-[#6E6559]'
-                        }`}
-                      >
-                        {numeral}
-                      </span>
-                      <span className="mugi-sans text-[12px] font-semibold leading-none">{name}</span>
-                    </span>
+                    {countdown}
+                  </span>
+
+                  {isComplete ? (
                     <span
-                      key={`${leaf.id}-${index}`}
-                      className={`mugi-fade mugi-mono text-[10.5px] leading-none ${
-                        active ? 'text-[#E4D8C4]' : 'text-[#6E6559]'
-                      }`}
+                      key="complete"
+                      className="mugi-fade mugi-serif mt-0.5 max-w-32 text-balance text-[11.5px] font-medium italic leading-[1.15] text-[#A45F40] @2xl:mt-1.5 @2xl:max-w-40 @2xl:text-[13px]"
                     >
-                      {seconds}s
+                      {content.completeNote}
                     </span>
+                  ) : (
+                    <span
+                      key={leaf.id}
+                      className="mugi-fade mugi-sans mt-0.5 whitespace-nowrap text-[10px] font-medium leading-none tracking-[-0.01em] text-[#6E6559] @2xl:mt-1.5 @2xl:text-[11px]"
+                    >
+                      {leaf.name} · {temperature}
+                    </span>
+                  )}
+                </div>
+              </BrushProgressRing>
+
+              <p
+                key={leaf.id}
+                className="mugi-fade mugi-serif mt-2.5 min-h-10 max-w-64 text-center text-[15.5px] font-medium italic leading-[1.3] text-[#6E6559] @2xl:mt-5 @2xl:min-h-13 @2xl:max-w-68 @2xl:text-[18px]"
+              >
+                {leaf.note}
+              </p>
+            </div>
+
+            <div className="flex min-w-0 flex-col gap-3 @2xl:gap-5">
+              <div>
+                <div className="flex items-center gap-3">
+                  <h3 className="mugi-sans shrink-0 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#766C5F]">
+                    {content.leafHeading}
+                  </h3>
+                  <span className="h-px flex-1 bg-[#E4DBCB]" aria-hidden="true" />
+                  <span className="mugi-mono shrink-0 text-[9.5px] uppercase tracking-[0.06em] text-[#766C5F] @2xl:text-[10px]">
+                    {content.leafMeta}
+                  </span>
+                </div>
+
+                <div
+                  role="group"
+                  aria-label={content.aria.leafGroup}
+                  className="mt-2 grid grid-cols-2 gap-1.5 rounded-[18px] border border-[#E4DBCB]/70 bg-[#EEE7D8] p-1.5 @2xl:mt-2.5"
+                >
+                  {leaves.map((item, index) => {
+                    const active = index === leafIndex;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => handleLeaf(index)}
+                        className={`group flex min-h-11 flex-col justify-center rounded-[13px] px-2.5 py-1.5 text-left transition-[background-color,box-shadow,transform] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E7058] @2xl:min-h-14 @2xl:px-3 @2xl:py-2 ${
+                          active
+                            ? 'bg-[#FBF8F1] shadow-[0_1px_2px_rgba(56,44,26,0.08),0_0_0_1px_rgba(160,143,118,0.35)]'
+                            : 'hover:bg-[#FBF8F1]/55'
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-1.5">
+                          <span
+                            className={`size-1.5 shrink-0 rounded-full transition-colors duration-[260ms] ${
+                              active ? 'bg-[#5E7058]' : 'bg-[#C9BEA9]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span
+                            className={`mugi-sans truncate text-[12.5px] font-semibold leading-none tracking-[-0.01em] ${
+                              active ? 'text-[#26221D]' : 'text-[#544D44]'
+                            }`}
+                          >
+                            {item.name}
+                          </span>
+                        </span>
+                        <span className="mt-1.5 flex items-center justify-between gap-1.5 pl-3">
+                          <span className="mugi-mono hidden text-[9.5px] leading-none tracking-[0.01em] text-[#6E6559] @[360px]:inline @2xl:text-[10px]">
+                            {formatCurve(item.steeps)}
+                          </span>
+                          <span
+                            className={`mugi-mono ml-auto shrink-0 text-[9.5px] leading-none @2xl:text-[10px] ${
+                              active ? 'text-[#5E7058]' : 'text-[#6E6559]'
+                            }`}
+                          >
+                            {formatTemperature(item.celsius, unit)}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center gap-3">
+                  <h3 className="mugi-sans shrink-0 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#766C5F]">
+                    {content.infusionHeading}
+                  </h3>
+                  <span className="h-px flex-1 bg-[#E4DBCB]" aria-hidden="true" />
+                  <span className="mugi-mono shrink-0 text-[9.5px] uppercase tracking-[0.06em] text-[#766C5F] @2xl:text-[10px]">
+                    {content.infusionMeta}
+                  </span>
+                </div>
+
+                <div
+                  role="group"
+                  aria-label={content.aria.infusionGroup}
+                  className="mt-2 grid grid-cols-3 gap-1.5 rounded-[16px] border border-[#E4DBCB]/70 bg-[#EEE7D8] p-1.5 @2xl:mt-2.5"
+                >
+                  {content.sealNumerals.map((numeral, index) => {
+                    const active = index === infusionIndex;
+                    const seconds = leaf.steeps[index];
+                    const name = content.infusionNames[index];
+                    return (
+                      <button
+                        key={numeral}
+                        type="button"
+                        aria-pressed={active}
+                        aria-label={`${name} ${content.pourWord}, ${seconds} seconds`}
+                        onClick={() => handleInfusion(index as InfusionIndex)}
+                        className={`flex min-h-11 items-center justify-between gap-1.5 rounded-[11px] px-2.5 transition-[background-color,color,box-shadow,transform] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E7058] @2xl:px-3 ${
+                          active
+                            ? 'bg-[#26221D] text-[#FBF8F1] shadow-[0_2px_5px_rgba(38,34,29,0.22)]'
+                            : 'text-[#544D44] hover:bg-[#FBF8F1]/60'
+                        }`}
+                      >
+                        <span className="flex items-center gap-1.5">
+                          <span
+                            className={`mugi-serif text-[13px] font-semibold leading-none ${
+                              active ? 'text-[#E8DCC8]' : 'text-[#6E6559]'
+                            }`}
+                          >
+                            {numeral}
+                          </span>
+                          <span className="mugi-sans text-[12px] font-semibold leading-none">{name}</span>
+                        </span>
+                        <span
+                          key={`${leaf.id}-${index}`}
+                          className={`mugi-fade mugi-mono text-[10.5px] leading-none ${
+                            active ? 'text-[#E4D8C4]' : 'text-[#6E6559]'
+                          }`}
+                        >
+                          {seconds}s
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2 @2xl:gap-3">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handlePrimary}
+                    className="mugi-sans flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#26221D] px-2.5 text-[12.5px] font-semibold tracking-[0.01em] text-[#FBF8F1] shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_8px_18px_-10px_rgba(38,34,29,0.55)] transition-[background-color,transform,box-shadow] duration-200 hover:bg-[#342E27] active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E7058] @2xl:gap-2 @2xl:px-5 @2xl:text-[13.5px]"
+                  >
+                    {isRunning ? (
+                      <Pause className="size-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                    ) : (
+                      <Play className="size-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                    )}
+                    <span className="truncate">{primaryLabel}</span>
                   </button>
-                );
-              })}
-            </div>
-          </div>
 
-          <div className="flex flex-col gap-2 @2xl:gap-3">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handlePrimary}
-                className="mugi-sans flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#26221D] px-2.5 text-[12.5px] font-semibold tracking-[0.01em] text-[#FBF8F1] shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_8px_18px_-10px_rgba(38,34,29,0.55)] transition-[background-color,transform,box-shadow] duration-200 hover:bg-[#342E27] active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E7058] @2xl:gap-2 @2xl:px-5 @2xl:text-[13.5px]"
-              >
-                {isRunning ? (
-                  <Pause className="size-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                ) : (
-                  <Play className="size-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                )}
-                <span className="truncate">{primaryLabel}</span>
-              </button>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    aria-label={content.aria.reset}
+                    className="mugi-sans flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#D8CEBC] bg-[#FBF8F1] px-2.5 text-[12.5px] font-semibold text-[#3C352D] transition-[background-color,border-color,transform] duration-200 hover:border-[#C6B9A3] hover:bg-[#F2ECDF] active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E7058] @2xl:px-4"
+                  >
+                    <RotateCcw className="size-3.5 shrink-0" strokeWidth={2.1} aria-hidden="true" />
+                    <span>{content.actions.reset}</span>
+                  </button>
 
-              <button
-                type="button"
-                onClick={handleReset}
-                aria-label={content.aria.reset}
-                className="mugi-sans flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#D8CEBC] bg-[#FBF8F1] px-2.5 text-[12.5px] font-semibold text-[#3C352D] transition-[background-color,border-color,transform] duration-200 hover:border-[#C6B9A3] hover:bg-[#F2ECDF] active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E7058] @2xl:px-4"
-              >
-                <RotateCcw className="size-3.5 shrink-0" strokeWidth={2.1} aria-hidden="true" />
-                <span>{content.actions.reset}</span>
-              </button>
+                  <button
+                    type="button"
+                    onClick={handleBell}
+                    aria-label={content.aria.bell}
+                    title={content.actions.bell}
+                    className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#D8CEBC] bg-[#FBF8F1] text-[#3C352D] transition-[background-color,border-color,transform] duration-200 hover:border-[#C6B9A3] hover:bg-[#F2ECDF] active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E7058]"
+                  >
+                    <Bell className="size-4.25" strokeWidth={2} aria-hidden="true" />
+                  </button>
+                </div>
 
-              <button
-                type="button"
-                onClick={handleBell}
-                aria-label={content.aria.bell}
-                title={content.actions.bell}
-                className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#D8CEBC] bg-[#FBF8F1] text-[#3C352D] transition-[background-color,border-color,transform] duration-200 hover:border-[#C6B9A3] hover:bg-[#F2ECDF] active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E7058]"
-              >
-                <Bell className="size-4.25" strokeWidth={2} aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="mugi-mono flex items-center justify-between gap-3 text-[10px] uppercase leading-none tracking-[0.1em] text-[#6E6559]">
-              <span className="flex min-w-0 items-center gap-2">
-                <span
-                  className={`size-1.5 shrink-0 rounded-full ${statusDot} ${isRunning ? 'mugi-breathe' : ''}`}
-                  aria-hidden="true"
-                />
-                <span className="truncate">{statusText}</span>
-              </span>
-              <span className="hidden shrink-0 text-[#766C5F] min-[360px]:inline">
-                {pace === 5 ? content.paceBadge.preview : content.paceBadge.real}
-              </span>
+                <div className="mugi-mono flex items-center justify-between gap-3 text-[10px] uppercase leading-none tracking-[0.1em] text-[#6E6559]">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span
+                      className={`size-1.5 shrink-0 rounded-full ${statusDot} ${isRunning ? 'mugi-breathe' : ''}`}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{statusText}</span>
+                  </span>
+                  <span className="hidden shrink-0 text-[#766C5F] @[360px]:inline">
+                    {pace === 5 ? content.paceBadge.preview : content.paceBadge.real}
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <p id={liveId} className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+      <p aria-label={content.aria.live} className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveMessage}
       </p>
     </section>

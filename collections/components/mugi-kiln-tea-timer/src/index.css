@@ -100,11 +100,6 @@ body {
   background-clip: content-box;
 }
 
-.mugi-code-line {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 21px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .mugi-popover,
   .mugi-drawer,

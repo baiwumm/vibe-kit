@@ -11,6 +11,7 @@ interface StageCornerChromeProps {
   onToggleMute: () => void;
   onToggleControls: () => void;
   onToggleCode: () => void;
+  onPreloadCode?: () => void;
   children?: ReactNode;
 }
 
@@ -26,6 +27,7 @@ export default function StageCornerChrome({
   onToggleMute,
   onToggleControls,
   onToggleCode,
+  onPreloadCode,
   children,
 }: StageCornerChromeProps) {
   const labels = stageContent.chrome;
@@ -77,6 +79,8 @@ export default function StageCornerChrome({
           type="button"
           aria-expanded={codeOpen}
           aria-controls="mugi-code-drawer"
+          onPointerEnter={onPreloadCode}
+          onFocus={onPreloadCode}
           onClick={onToggleCode}
           className={`${CHROME_BUTTON} ${codeOpen ? 'bg-[#26221D] text-[#FBF8F1]' : 'hover:bg-[#EFE8DA]'}`}
         >

@@ -1,11 +1,16 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import WabiSabiTeaTimerCard from './components/WabiSabiTeaTimerCard';
 import StageCornerChrome from './components/StageCornerChrome';
 import ControlsPopover from './components/ControlsPopover';
-import CodeDrawer from './components/CodeDrawer';
+import { unlockCeramicAudio } from './lib/ceramicAudio';
 import { stageContent } from './content';
-import { buildStandaloneTsx } from './lib/exportTsx';
 import type { InkTone, TemperatureUnit, TimerPace } from './types/tea';
+
+const LazyCodeDrawer = lazy(() => import('./components/CodeDrawer'));
+
+function preloadCodeDrawer(): void {
+  void import('./components/CodeDrawer');
+}
 
 interface EmbeddedFit {
   scale: number;
@@ -84,8 +89,6 @@ export default function App() {
   const embeddedCardRef = useRef<HTMLDivElement>(null);
   const fit = useEmbeddedFit(embeddedCardRef);
 
-  const code = useMemo(() => (codeOpen ? buildStandaloneTsx() : ''), [codeOpen]);
-
   const closeControls = useCallback((restoreFocus = true) => {
     setControlsOpen(false);
     if (restoreFocus) {
@@ -100,7 +103,24 @@ export default function App() {
     }
   }, []);
 
+  useEffect(() => {
+    if (!codeOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeCode(true);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [codeOpen, closeCode]);
+
   const handleRequestUnmute = useCallback(() => setMuted(false), []);
+
+  const handleToggleMute = () => {
+    if (muted) unlockCeramicAudio();
+    setMuted((previous) => !previous);
+  };
 
   const handleToggleControls = () => {
     setCodeOpen(false);
@@ -146,7 +166,7 @@ export default function App() {
   }
 
   return (
-    <main className="relative flex min-h-dvh w-full items-center justify-center overflow-x-hidden bg-[#F2EDE3] p-3 pb-20 sm:p-8">
+    <main className="relative flex min-h-dvh w-full items-center justify-center overflow-x-hidden bg-[#F2EDE3] p-3 pb-18 sm:p-8">
       <h1 className="sr-only">{stageContent.pageHeading}</h1>
 
       <WabiSabiTeaTimerCard
@@ -163,9 +183,10 @@ export default function App() {
         codeOpen={codeOpen}
         controlsButtonRef={controlsButtonRef}
         codeButtonRef={codeButtonRef}
-        onToggleMute={() => setMuted((previous) => !previous)}
+        onToggleMute={handleToggleMute}
         onToggleControls={handleToggleControls}
         onToggleCode={handleToggleCode}
+        onPreloadCode={preloadCodeDrawer}
       >
         <ControlsPopover
           open={controlsOpen}
@@ -173,13 +194,18 @@ export default function App() {
           unit={unit}
           inkTone={inkTone}
           triggerRef={controlsButtonRef}
+          nextTriggerRef={codeButtonRef}
           onPaceChange={setPace}
           onUnitChange={setUnit}
           onInkToneChange={setInkTone}
           onReset={handleResetDefaults}
           onClose={closeControls}
         />
-        <CodeDrawer open={codeOpen} code={code} onClose={closeCode} />
+        {codeOpen ? (
+          <Suspense fallback={null}>
+            <LazyCodeDrawer open={codeOpen} onClose={closeCode} />
+          </Suspense>
+        ) : null}
       </StageCornerChrome>
     </main>
   );

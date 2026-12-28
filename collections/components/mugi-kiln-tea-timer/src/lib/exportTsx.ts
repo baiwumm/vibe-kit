@@ -36,6 +36,9 @@ export function buildStandaloneTsx(): string {
   if (!audioSource.includes('export function playBowlChime')) {
     throw new Error('Standalone TSX assembly failed: playBowlChime is missing.');
   }
+  if (!audioSource.includes('export function unlockCeramicAudio')) {
+    throw new Error('Standalone TSX assembly failed: unlockCeramicAudio is missing.');
+  }
   if (!reducedMotionSource.includes('export function useReducedMotion')) {
     throw new Error('Standalone TSX assembly failed: useReducedMotion hook is missing.');
   }

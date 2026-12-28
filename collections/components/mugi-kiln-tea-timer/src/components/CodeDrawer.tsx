@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Code2, Copy, X } from 'lucide-react';
 import { stageContent } from '../content';
+import { buildStandaloneTsx } from '../lib/exportTsx';
 import { highlightTsx, type TsxTokenKind } from '../lib/highlightTsx';
 
 interface CodeDrawerProps {
   open: boolean;
-  code: string;
   onClose: (restoreFocus?: boolean) => void;
 }
 
@@ -28,8 +28,10 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
     // Fall through to the selection-based copy path.
   }
 
+  let helper: HTMLTextAreaElement | null = null;
+  const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   try {
-    const helper = document.createElement('textarea');
+    helper = document.createElement('textarea');
     helper.value = text;
     helper.setAttribute('readonly', '');
     helper.style.position = 'fixed';
@@ -38,33 +40,32 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
     helper.style.opacity = '0';
     document.body.appendChild(helper);
     helper.select();
-    const copied = document.execCommand('copy');
-    helper.remove();
-    return copied;
+    return document.execCommand('copy');
   } catch {
     return false;
+  } finally {
+    helper?.remove();
+    if (previousFocus?.isConnected) {
+      previousFocus.focus({ preventScroll: true });
+    }
   }
 }
 
-export default function CodeDrawer({ open, code, onClose }: CodeDrawerProps) {
+export default function CodeDrawer({ open, onClose }: CodeDrawerProps) {
   const copy = stageContent.code;
   const panelRef = useRef<HTMLElement>(null);
   const copyButtonRef = useRef<HTMLButtonElement>(null);
   const codeRef = useRef<HTMLElement>(null);
   const resetTimerRef = useRef<number | null>(null);
+  const copyOperationRef = useRef(0);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'selected'>('idle');
 
+  const code = useMemo(() => (open ? buildStandaloneTsx() : ''), [open]);
   const lines = useMemo(() => highlightTsx(code), [code]);
+  const lineNumbers = useMemo(() => lines.map((_, index) => String(index + 1)).join('\n'), [lines]);
 
   useEffect(() => {
-    if (!open) {
-      if (resetTimerRef.current !== null) {
-        window.clearTimeout(resetTimerRef.current);
-        resetTimerRef.current = null;
-      }
-      setCopyState('idle');
-      return;
-    }
+    if (!open) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -73,12 +74,6 @@ export default function CodeDrawer({ open, code, onClose }: CodeDrawerProps) {
     });
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        onClose(true);
-        return;
-      }
-
       if (event.key !== 'Tab') return;
       const panel = panelRef.current;
       if (!panel) return;
@@ -109,20 +104,16 @@ export default function CodeDrawer({ open, code, onClose }: CodeDrawerProps) {
 
     document.addEventListener('keydown', handleKeyDown);
     return () => {
+      copyOperationRef.current += 1;
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+        resetTimerRef.current = null;
+      }
       cancelAnimationFrame(frame);
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
   }, [open, onClose]);
-
-  useEffect(
-    () => () => {
-      if (resetTimerRef.current !== null) {
-        window.clearTimeout(resetTimerRef.current);
-      }
-    },
-    [],
-  );
 
   if (!open) return null;
 
@@ -137,11 +128,15 @@ export default function CodeDrawer({ open, code, onClose }: CodeDrawerProps) {
   };
 
   const handleCopy = async () => {
+    const operation = ++copyOperationRef.current;
     if (resetTimerRef.current !== null) {
       window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
     }
 
     const copied = await copyTextToClipboard(code);
+    if (operation !== copyOperationRef.current) return;
+
     if (copied) {
       setCopyState('copied');
     } else {
@@ -229,14 +224,17 @@ export default function CodeDrawer({ open, code, onClose }: CodeDrawerProps) {
         </div>
 
         <div className="mugi-code-scroll min-h-0 flex-1 overflow-auto py-3.5">
-          <pre className="mugi-mono min-w-max text-[12px] leading-[1.75] text-[#EFE8DB]">
-            <code ref={codeRef}>
-              {lines.map((tokens, lineIndex) => (
-                <span key={lineIndex} className="mugi-code-line flex">
-                  <span className="w-11 shrink-0 select-none pr-3 text-right text-[#988E7F]">
-                    {lineIndex + 1}
-                  </span>
-                  <span className="pr-5">
+          <div className="flex min-w-max items-start">
+            <div
+              aria-hidden="true"
+              className="mugi-mono w-11 shrink-0 select-none pr-3 text-right text-[12px] leading-[21px] whitespace-pre text-[#988E7F]"
+            >
+              {lineNumbers}
+            </div>
+            <pre className="m-0 mugi-mono pr-5 text-[12px] leading-[21px] text-[#EFE8DB]">
+              <code ref={codeRef} className="mugi-mono block text-[12px] leading-[21px]">
+                {lines.map((tokens, lineIndex) => (
+                  <Fragment key={lineIndex}>
                     {tokens.map((token, tokenIndex) =>
                       token.kind === 'plain' ? (
                         token.text
@@ -246,11 +244,12 @@ export default function CodeDrawer({ open, code, onClose }: CodeDrawerProps) {
                         </span>
                       ),
                     )}
-                  </span>
-                </span>
-              ))}
-            </code>
-          </pre>
+                    {lineIndex < lines.length - 1 ? '\n' : null}
+                  </Fragment>
+                ))}
+              </code>
+            </pre>
+          </div>
         </div>
 
         <footer className="mugi-mono flex h-10 shrink-0 items-center justify-between gap-3 border-t border-white/10 px-4 text-[9.5px] uppercase tracking-[0.12em] text-[#A99E8D] sm:px-5">

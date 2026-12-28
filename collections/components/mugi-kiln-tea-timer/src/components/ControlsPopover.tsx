@@ -9,6 +9,7 @@ interface ControlsPopoverProps {
   unit: TemperatureUnit;
   inkTone: InkTone;
   triggerRef: RefObject<HTMLButtonElement | null>;
+  nextTriggerRef: RefObject<HTMLButtonElement | null>;
   onPaceChange: (pace: TimerPace) => void;
   onUnitChange: (unit: TemperatureUnit) => void;
   onInkToneChange: (tone: InkTone) => void;
@@ -22,12 +23,19 @@ const SEGMENT_ACTIVE =
   'bg-[#FBF8F1] text-[#26221D] shadow-[0_1px_2px_rgba(56,44,26,0.08),0_0_0_1px_rgba(160,143,118,0.32)]';
 const SEGMENT_IDLE = 'text-[#6E6559] hover:bg-[#FBF8F1]/55 hover:text-[#3C352D]';
 
+function getFocusableElements(panel: HTMLElement): HTMLElement[] {
+  return Array.from(
+    panel.querySelectorAll<HTMLElement>('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'),
+  ).filter((element) => element.offsetParent !== null);
+}
+
 export default function ControlsPopover({
   open,
   pace,
   unit,
   inkTone,
   triggerRef,
+  nextTriggerRef,
   onPaceChange,
   onUnitChange,
   onInkToneChange,
@@ -41,7 +49,10 @@ export default function ControlsPopover({
     if (!open) return;
 
     const frame = requestAnimationFrame(() => {
-      panelRef.current?.focus({ preventScroll: true });
+      const panel = panelRef.current;
+      if (!panel) return;
+      const first = getFocusableElements(panel)[0];
+      (first ?? panel).focus({ preventScroll: true });
     });
 
     const handlePointerDown = (event: PointerEvent) => {
@@ -52,21 +63,55 @@ export default function ControlsPopover({
       onClose(false);
     };
 
+    const handleFocusIn = (event: FocusEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node) || target === document.body) return;
+      if (panelRef.current?.contains(target)) return;
+      if (triggerRef.current?.contains(target) || nextTriggerRef.current?.contains(target)) return;
+      onClose(false);
+    };
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose(true);
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const panel = panelRef.current;
+      if (!panel) return;
+
+      const focusable = getFocusableElements(panel);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && (active === first || !panel.contains(active))) {
+        event.preventDefault();
+        onClose(true);
+      } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+        event.preventDefault();
+        onClose(false);
+        (nextTriggerRef.current ?? triggerRef.current)?.focus({ preventScroll: true });
       }
     };
 
     document.addEventListener('pointerdown', handlePointerDown, true);
+    document.addEventListener('focusin', handleFocusIn);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       cancelAnimationFrame(frame);
       document.removeEventListener('pointerdown', handlePointerDown, true);
+      document.removeEventListener('focusin', handleFocusIn);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [open, onClose, triggerRef]);
+  }, [open, onClose, triggerRef, nextTriggerRef]);
 
   if (!open) return null;
 

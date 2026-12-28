@@ -61,6 +61,7 @@ const TSX_KEYWORDS = new Set([
 export function highlightTsx(source: string): TsxToken[][] {
   const lines = source.replace(/\r\n/g, '\n').split('\n');
   let insideBlockComment = false;
+  let insideTemplate = false;
 
   return lines.map((line) => {
     const tokens: TsxToken[] = [];
@@ -116,7 +117,51 @@ export function highlightTsx(source: string): TsxToken[][] {
         continue;
       }
 
-      if (char === '"' || char === "'" || char === '`') {
+      if (insideTemplate) {
+        flushPlain();
+        let cursor = index;
+        let closed = false;
+        while (cursor < line.length) {
+          if (line[cursor] === '\\') {
+            cursor += 2;
+            continue;
+          }
+          if (line[cursor] === '`') {
+            cursor += 1;
+            closed = true;
+            break;
+          }
+          cursor += 1;
+        }
+        push(line.slice(index, cursor), 'string');
+        index = cursor;
+        if (closed) insideTemplate = false;
+        continue;
+      }
+
+      if (char === '`') {
+        flushPlain();
+        let cursor = index + 1;
+        let closed = false;
+        while (cursor < line.length) {
+          if (line[cursor] === '\\') {
+            cursor += 2;
+            continue;
+          }
+          if (line[cursor] === '`') {
+            cursor += 1;
+            closed = true;
+            break;
+          }
+          cursor += 1;
+        }
+        push(line.slice(index, cursor), 'string');
+        index = cursor;
+        if (!closed) insideTemplate = true;
+        continue;
+      }
+
+      if (char === '"' || char === "'") {
         flushPlain();
         let cursor = index + 1;
         while (cursor < line.length) {
