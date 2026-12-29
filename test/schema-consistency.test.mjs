@@ -17,6 +17,7 @@ import {
   effectiveStyleOf,
   listItemDirs,
 } from '../scripts/lib/repo.mjs';
+import { MODEL_ENTRY_SOURCE } from '../scripts/lib/model-names.mjs';
 import { defaultLocale, locales } from '../site/locales/index.mjs';
 
 const schema = JSON.parse(
@@ -162,6 +163,7 @@ test('models stays optional in the schema with limits matching the validator', (
     { type: 'array', minItems: 1, maxItems: 8, uniqueItems: true, maxLength: 100 },
   );
   assert.equal(modelsSchema.items.minLength, 3);
+  assert.equal(modelsSchema.items.pattern, MODEL_ENTRY_SOURCE);
 });
 
 test('i18n stays optional in the schema and its zh text limits match the validator', () => {

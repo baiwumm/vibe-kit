@@ -29,8 +29,8 @@
     "motion"
   ],
   "models": [
-    "DeepSeek Harness:loomy/deepseek-v4.1-flash-1214",
-    "WorkBuddy:DeepSeek-V4.1-Flash"
+    "DeepSeek Harness:DeepSeek V4.1 Flash",
+    "WorkBuddy:DeepSeek V4.1 Flash"
   ],
   "source": {
     "type": "original"

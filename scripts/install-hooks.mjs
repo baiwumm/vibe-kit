@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
-// Installs the repository's pre-commit validation hook into Git's hooks directory.
+// Installs the repository's pre-commit and commit-msg hooks into Git's hooks directory.
 // Usage: npm run setup:hooks [-- --dir <hooks-dir>] [--force]
 // - Default target comes from `git rev-parse --git-path hooks` (respects worktrees
 //   and core.hooksPath).
 // - Writes with LF line endings so the POSIX sh hook runs cleanly on all platforms.
-// - Never silently overwrites a pre-commit hook this installer did not create.
+// - Never silently overwrites a hook this installer did not create.
 
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 // Stable marker kept across the repository rename so previously installed hooks
 // remain recognized as managed rather than foreign.
+const PRE_COMMIT_MARKER = 'agent-site-templates pre-commit';
+const COMMIT_MSG_MARKER = 'agent-site-templates commit-msg';
+// The ai-commit-trailer skill installed its own commit-msg hook before the repo
+// owned a combined hook; recognize it so setup:hooks can replace it.
+const SKILL_COMMIT_MSG_MARKER = '# ai-commit-trailer commit-msg hook';
 
 function parseArgs(argv) {
   const options = { dir: null, force: false };
@@ -29,8 +34,8 @@ function parseArgs(argv) {
       options.force = true;
     } else if (arg === '--help' || arg === '-h') {
       console.log('Usage: npm run setup:hooks [-- --dir <hooks-dir>] [--force]');
-  console.log('  Default mode installs both pre-commit (validate.mjs) and ai-commit-trailer commit-msg (--require-assisted-by).');
-  console.log('  --dir installs only pre-commit into the specified directory (useful for tests/custom hook dirs).');
+      console.log('  Default mode installs pre-commit (validate.mjs) and commit-msg (ai-commit-trailer check + canonical model names).');
+      console.log('  --dir installs both hooks into the specified directory (useful for tests/custom hook dirs).');
       process.exit(0);
     } else {
       console.error(`Unknown argument: ${arg}`);
@@ -40,23 +45,21 @@ function parseArgs(argv) {
   return options;
 }
 
-const MARKER = 'agent-site-templates pre-commit';
-
-export function installPreCommitHook({ hooksDir, force = false }) {
-  const sourcePath = path.join(ROOT, 'scripts', 'git-hooks', 'pre-commit');
+function installHook({ hooksDir, name, marker, acceptedMarkers = [marker], force = false }) {
+  const sourcePath = path.join(ROOT, 'scripts', 'git-hooks', name);
   const content = readFileSync(sourcePath, 'utf8').replace(/\r\n/g, '\n');
-  if (!content.includes(MARKER)) {
-    throw new Error('scripts/git-hooks/pre-commit is missing its managed marker');
+  if (!content.includes(marker)) {
+    throw new Error(`scripts/git-hooks/${name} is missing its managed marker`);
   }
 
   mkdirSync(hooksDir, { recursive: true });
-  const target = path.join(hooksDir, 'pre-commit');
+  const target = path.join(hooksDir, name);
 
   if (existsSync(target)) {
     const existing = readFileSync(target, 'utf8');
-    if (!existing.includes(MARKER) && !force) {
+    if (!acceptedMarkers.some((accepted) => existing.includes(accepted)) && !force) {
       throw new Error(
-        `Refusing to overwrite existing pre-commit hook at ${target} (pass --force to replace it)`,
+        `Refusing to overwrite existing ${name} hook at ${target} (pass --force to replace it)`,
       );
     }
   }
@@ -70,6 +73,20 @@ export function installPreCommitHook({ hooksDir, force = false }) {
   return target;
 }
 
+export function installPreCommitHook({ hooksDir, force = false }) {
+  return installHook({ hooksDir, name: 'pre-commit', marker: PRE_COMMIT_MARKER, force });
+}
+
+export function installCommitMsgHook({ hooksDir, force = false }) {
+  return installHook({
+    hooksDir,
+    name: 'commit-msg',
+    marker: COMMIT_MSG_MARKER,
+    acceptedMarkers: [COMMIT_MSG_MARKER, SKILL_COMMIT_MSG_MARKER],
+    force,
+  });
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const options = parseArgs(process.argv.slice(2));
   const hooksDir =
@@ -80,26 +97,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     );
 
   try {
-    const target = installPreCommitHook({ hooksDir, force: options.force });
-    console.log(`Installed pre-commit validation hook → ${target}`);
-
-    // Only touch commit-msg in real repository mode (never for isolated --dir tests).
-    if (!options.dir) {
-      const normalize = path.join(ROOT, '.agents', 'skills', 'ai-commit-trailer', 'scripts', 'normalize.mjs');
-      const result = spawnSync(process.execPath, [normalize, 'hook', '--install', '--require-assisted-by'], {
-        cwd: ROOT,
-        stdio: 'pipe',
-        encoding: 'utf8',
-      });
-      if (result.status === 0) {
-        console.log(`Installed/updated commit-msg trailer hook (--require-assisted-by): ${String(result.stdout).trim()}`);
-      } else {
-        console.warn(
-          `! pre-commit installed, but commit-msg hook was left unchanged (${String(result.stderr || result.stdout).trim()}). ` +
-            'If you moved the checkout directory, re-run normalize.mjs hook --uninstall then npm run setup:hooks.',
-        );
-      }
-    }
+    const preCommit = installPreCommitHook({ hooksDir, force: options.force });
+    console.log(`Installed pre-commit validation hook → ${preCommit}`);
+    const commitMsg = installCommitMsgHook({ hooksDir, force: options.force });
+    console.log(`Installed commit-msg trailer + model name hook → ${commitMsg}`);
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
     process.exit(1);

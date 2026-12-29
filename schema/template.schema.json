@@ -113,7 +113,7 @@
         "type": "string",
         "minLength": 3,
         "maxLength": 100,
-        "pattern": "^[^:\\s][^:]*:[^\\s].*$"
+        "pattern": "^[^:\\s][^:]*:[A-Z0-9][A-Za-z0-9.]*(?: [A-Z0-9][A-Za-z0-9.]*)*$"
       }
     },
     "source": {

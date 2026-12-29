@@ -29,7 +29,7 @@
     "motion"
   ],
   "models": [
-    "WorkBuddy:DeepSeek-V4.1-Flash"
+    "WorkBuddy:DeepSeek V4.1 Flash"
   ],
   "source": {
     "type": "original"

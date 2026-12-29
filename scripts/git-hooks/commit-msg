@@ -1,0 +1,18 @@
+#!/bin/sh
+# Vibe Kit commit-msg (stable managed marker: agent-site-templates commit-msg).
+# Normalizes and checks AI trailers with the ai-commit-trailer skill, then
+# validates the model part of every Assisted-by: host:model trailer against the
+# canonical display-name rule used by meta.models.
+# Managed marker: agent-site-templates commit-msg
+cd "$(git rev-parse --show-toplevel)" || exit 1
+msg="$1"
+[ -n "$msg" ] || exit 0
+command -v node >/dev/null 2>&1 || exit 0
+encoding="$(git config i18n.commitEncoding || true)"
+case "$encoding" in "" | UTF-8 | utf-8 | UTF8 | utf8) ;; *) exit 0 ;; esac
+skill=".agents/skills/ai-commit-trailer/scripts/normalize.mjs"
+if [ -f "$skill" ]; then
+  node "$skill" fix --message "$msg" --write >/dev/null 2>&1 || true
+  node "$skill" check --require-assisted-by --message "$msg" || exit $?
+fi
+exec node scripts/check-commit-models.mjs --message "$msg"

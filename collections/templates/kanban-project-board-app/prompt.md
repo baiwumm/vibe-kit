@@ -232,7 +232,7 @@ All utility classes in `.html`, `.css`, `.js`, `.jsx`, `.ts`, and `.tsx` must us
 - `"$schema": "../../../schema/template.schema.json"`, `"type": "templates"`, `"slug": "kanban-project-board-app"`, `"category": "dashboard"`, `"createdAt": "2026-12-20"`, `"license": "MIT"`, `"entry": "index.html"`, `"preview": "preview.webp"`, `"buildOutput": "dist"`.
 - `"title": "Airwave Desk — Podcast Pipeline Kanban"` and the same 20–240 character English `"description"` as `meta.description` in `src/content.ts`.
 - `"style": "editorial"`, `"tags"` of six unique lowercase kebab-case tags (`kanban`, `podcast`, `editorial`, `drag-and-drop`, `project-board`, `localstorage`), `"stack": ["vite", "react", "typescript", "tailwindcss", "motion"]`.
-- `"models"` exactly `["DeepSeek Harness:loomy/deepseek-v4.1-flash-1214", "WorkBuddy:DeepSeek-V4.1-Flash"]`.
+- `"models"` exactly `["DeepSeek Harness:DeepSeek V4.1 Flash", "WorkBuddy:DeepSeek V4.1 Flash"]`.
 - `"source": { "type": "original" }` with no `url` field.
 - `"i18n"` containing only `"zh"` with `title` `Airwave Desk 播客选题流水线看板` and a 20–240 character Chinese description about the five-stage podcast pipeline from pitch inbox through research/booking, booth recording, edit/mix, and scheduling, with drag-and-drop, card brief/checklist editing, label and producer filtering, and local auto-save (trimmed, no extra keys).
 

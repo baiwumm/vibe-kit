@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { readImageSize } from '../scripts/lib/image-size.mjs';
+import { assistedByModelIssues } from '../scripts/lib/model-names.mjs';
 import { validateItem, validateRepository } from '../scripts/lib/repo.mjs';
 import { SHOWCASE_END, SHOWCASE_START, renderShowcase } from '../scripts/lib/readme-index.mjs';
 import { makeTemplatesDir, pngBytes, writeTemplate } from './helpers.mjs';
@@ -268,35 +269,40 @@ test('models is optional and accepts initial-build host:model entries', () => {
   assert.deepEqual(errorsFor(repoRoot, 'no-models'), []);
 
   writeTemplate(repoRoot, 'single-model', {
-    meta: { models: ['ZCode:GLM-5.4'] },
+    meta: { models: ['ZCode:GLM 5.4'] },
   });
   assert.deepEqual(errorsFor(repoRoot, 'single-model'), []);
 
   writeTemplate(repoRoot, 'multi-model', {
     meta: {
       models: [
-        'DeepSeek Harness:loomy/deepseek-v4.1-flash-1214',
+        'DeepSeek Harness:DeepSeek V4.1 Flash',
         'Doubao:Kimi K3.2 Flash',
       ],
     },
   });
   assert.deepEqual(errorsFor(repoRoot, 'multi-model'), []);
+
+  writeTemplate(repoRoot, 'other-canonical-names', {
+    meta: { models: ['DeepSeek Harness:GPT 6.3 Astra', 'ZCode:GLM 5.4'] },
+  });
+  assert.deepEqual(errorsFor(repoRoot, 'other-canonical-names'), []);
 });
 
 test('models rejects wrong shapes, bad host:model format, and duplicates', () => {
   const repoRoot = makeTemplatesDir();
   const cases = [
-    ['models-not-array', 'ZCode:GLM-5.4', /"models" is required and must be an array/],
+    ['models-not-array', 'ZCode:GLM 5.4', /"models" is required and must be an array/],
     ['models-empty', [], /"models" must contain 1–8 items/],
     ['models-too-many', Array.from({ length: 9 }, (_, i) => `Host${i}:m${i}`), /"models" must contain 1–8 items/],
-    ['models-duplicate', ['ZCode:GLM-5.4', 'ZCode:GLM-5.4'], /duplicate value "ZCode:GLM-5.4"/],
-    ['models-no-colon', ['GLM-5.4'], /"models\[0\]" must be in host:model format/],
-    ['models-empty-host', [':GLM-5.4'], /"models\[0\]" must be in host:model format/],
+    ['models-duplicate', ['ZCode:GLM 5.4', 'ZCode:GLM 5.4'], /duplicate value "ZCode:GLM 5.4"/],
+    ['models-no-colon', ['GLM 5.4'], /"models\[0\]" must be in host:model format/],
+    ['models-empty-host', [':GLM 5.4'], /"models\[0\]" must be in host:model format/],
     ['models-empty-model', ['ZCode:'], /"models\[0\]" must be in host:model format/],
-    ['models-space-after-colon', ['ZCode: GLM-5.4'], /"models\[0\]" must be in host:model format/],
-    ['models-space-before-colon', ['ZCode :GLM-5.4'], /must not have a space before the colon/],
-    ['models-leading-space', [' ZCode:GLM-5.4'], /must not have leading or trailing spaces/],
-    ['models-trailing-space', ['ZCode:GLM-5.4 '], /must not have leading or trailing spaces/],
+    ['models-space-after-colon', ['ZCode: GLM 5.4'], /"models\[0\]" must be in host:model format/],
+    ['models-space-before-colon', ['ZCode :GLM 5.4'], /must not have a space before the colon/],
+    ['models-leading-space', [' ZCode:GLM 5.4'], /must not have leading or trailing spaces/],
+    ['models-trailing-space', ['ZCode:GLM 5.4 '], /must not have leading or trailing spaces/],
     ['models-too-long', [`ZCode:${'m'.repeat(105)}`], /must be at most 100 characters/],
     ['models-non-string', [42], /"models\[0\]" must be a non-empty string/],
   ];
@@ -308,7 +314,66 @@ test('models rejects wrong shapes, bad host:model format, and duplicates', () =>
   }
 });
 
-test('setup:hooks installs a LF pre-commit hook, refuses foreign hooks, and cleans up', () => {
+test('models rejects non-canonical model display names', () => {
+  const repoRoot = makeTemplatesDir();
+  const cases = [
+    ['models-hyphenated', ['WorkBuddy:DeepSeek-V4.1-Flash'], /"models\[0\]" model name "DeepSeek-V4\.1-Flash" must be a canonical display name/],
+    ['models-vendor-prefix', ['DeepSeek Harness:sn-deepseek-v4-1-flash-1214'], /must be a canonical display name/],
+    ['models-namespace-prefix', ['DeepSeek Harness:loomy/deepseek-v4.1-flash-1214'], /must be a canonical display name/],
+    ['models-lowercase-slug', ['Kimi:kimi-k3.1-pro'], /must be a canonical display name/],
+    ['models-lowercase-words', ['StepCode:deepseek v4.1 flash'], /must be a canonical display name/],
+    ['models-date-suffix', ['DeepSeek Harness:gpt-6.3-astra'], /must be a canonical display name/],
+    ['models-double-space', ['StepCode:DeepSeek  V4.1'], /must be a canonical display name/],
+    ['models-underscore', ['StepCode:DeepSeek_V4.1'], /must be a canonical display name/],
+  ];
+
+  for (const [slug, models, expected] of cases) {
+    writeTemplate(repoRoot, slug, { meta: { models } });
+    const errors = errorsFor(repoRoot, slug).join('\n');
+    assert.match(errors, expected, `${slug} should fail validation: ${errors}`);
+  }
+});
+
+test('check-commit-models validates Assisted-by model names in commit messages', () => {
+  const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const scriptPath = path.join(rootDir, 'scripts', 'check-commit-models.mjs');
+  const tempRoot = mkdtempSync(path.join(tmpdir(), 'commit-model-check-test-'));
+
+  try {
+    const validPath = path.join(tempRoot, 'valid.txt');
+    writeFileSync(
+      validPath,
+      'feat(templates): add demo\n\nBody.\n\nCo-authored-by: WorkBuddy <noreply@workbuddy.cn>\nAssisted-by: WorkBuddy:DeepSeek V4.1 Flash\n',
+      'utf8',
+    );
+    const validResult = spawnSync(process.execPath, [scriptPath, '--message', validPath], { encoding: 'utf8' });
+    assert.equal(validResult.status, 0, validResult.stderr);
+
+    const invalidPath = path.join(tempRoot, 'invalid.txt');
+    writeFileSync(
+      invalidPath,
+      'feat(templates): add demo\n\nBody.\n\nCo-authored-by: WorkBuddy <noreply@workbuddy.cn>\nAssisted-by: WorkBuddy:DeepSeek-V4.1-Flash\n',
+      'utf8',
+    );
+    const invalidResult = spawnSync(process.execPath, [scriptPath, '--message', invalidPath], { encoding: 'utf8' });
+    assert.equal(invalidResult.status, 1);
+    assert.match(invalidResult.stderr, /model name "DeepSeek-V4\.1-Flash" must be a canonical display name/);
+
+    assert.deepEqual(assistedByModelIssues('feat: x\n\nAssisted-by: ZCode:GLM 5.4\n'), []);
+    assert.match(
+      assistedByModelIssues('feat: x\n\nAssisted-by: ZCode:GLM-5.4\n')[0],
+      /canonical display name/,
+    );
+    assert.match(
+      assistedByModelIssues('feat: x\n\nAssisted-by: ZCode\n')[0],
+      /must be in host:model format/,
+    );
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('setup:hooks installs LF pre-commit and commit-msg hooks, refuses foreign hooks, and cleans up', () => {
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const installerPath = path.join(rootDir, 'scripts', 'install-hooks.mjs');
   const tempRoot = mkdtempSync(path.join(tmpdir(), 'precommit-hook-test-'));
@@ -317,12 +382,20 @@ test('setup:hooks installs a LF pre-commit hook, refuses foreign hooks, and clea
     const customHooks = path.join(tempRoot, 'nested-hooks');
     execFileSync(process.execPath, [installerPath, '--dir', customHooks], { cwd: rootDir, stdio: 'pipe' });
     const hookPath = path.join(customHooks, 'pre-commit');
+    const commitMsgPath = path.join(customHooks, 'commit-msg');
     assert.ok(existsSync(hookPath));
+    assert.ok(existsSync(commitMsgPath));
     const installed = readFileSync(hookPath, 'utf8');
     assert.ok(installed.startsWith('#!/bin/sh\n'));
     assert.ok(!installed.includes('\r'), 'hook must use LF line endings');
     assert.ok(installed.includes('agent-site-templates pre-commit'));
     assert.ok(installed.includes('node scripts/validate.mjs'));
+    const commitMsg = readFileSync(commitMsgPath, 'utf8');
+    assert.ok(commitMsg.startsWith('#!/bin/sh\n'));
+    assert.ok(!commitMsg.includes('\r'), 'commit-msg hook must use LF line endings');
+    assert.ok(commitMsg.includes('agent-site-templates commit-msg'));
+    assert.ok(commitMsg.includes('scripts/check-commit-models.mjs'));
+    assert.ok(commitMsg.includes('normalize.mjs'));
 
     execFileSync(process.execPath, [installerPath, '--dir', customHooks], { cwd: rootDir, stdio: 'pipe' });
 
@@ -332,8 +405,15 @@ test('setup:hooks installs a LF pre-commit hook, refuses foreign hooks, and clea
     });
     assert.equal(readFileSync(hookPath, 'utf8'), '#!/bin/sh\necho custom\n');
 
+    rmSync(hookPath);
+    writeFileSync(commitMsgPath, '#!/bin/sh\n# ai-commit-trailer commit-msg hook\necho old skill hook\n', 'utf8');
+    execFileSync(process.execPath, [installerPath, '--dir', customHooks], { cwd: rootDir, stdio: 'pipe' });
+    assert.ok(readFileSync(commitMsgPath, 'utf8').includes('agent-site-templates commit-msg'));
+
     const tracked = readFileSync(path.join(rootDir, 'scripts', 'git-hooks', 'pre-commit'), 'utf8');
     assert.ok(tracked.startsWith('#!/bin/sh\n') && !tracked.includes('\r'));
+    const trackedCommitMsg = readFileSync(path.join(rootDir, 'scripts', 'git-hooks', 'commit-msg'), 'utf8');
+    assert.ok(trackedCommitMsg.startsWith('#!/bin/sh\n') && !trackedCommitMsg.includes('\r'));
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }

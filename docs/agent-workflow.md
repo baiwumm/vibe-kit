@@ -89,7 +89,7 @@ Final report (match the pull request template):
    - 「1，但风格换成 X」：Agent 用一段话复述调整后的卡，然后直接构建。
    - 「你定」：直接采纳第 1 张（推荐卡）并构建。
    - 「都不对，我想要的是……」：转为完整 brief 模式。
-4. **构建。** 在干净的 `main` 上写全 `meta.json`（`source.type` 为 `original`，`models` 填本次会话的 `host:model`），运行 `npm run add -- <type>/<slug> --scaffold-only` 生成骨架并切到条目分支，然后按阶段二实现源码与文档。
+4. **构建。** 在干净的 `main` 上写全 `meta.json`（`source.type` 为 `original`，`models` 填本次会话的 `host:model`，model 用规范展示名），运行 `npm run add -- <type>/<slug> --scaffold-only` 生成骨架并切到条目分支，然后按阶段二实现源码与文档。
 5. **Draft PR。** 按阶段三自检，再按下面的「提交与 Draft PR」提交并打开 **Draft PR**。条目此时尚未验收，PR 正文里的人工审查项保持未勾选。
 6. **验收与定稿。** 你对照选中的卡验收演示；需要修改时在同一分支返工。验收通过后，Agent 按最终成品和验收标准重写 `prompt.md`，视觉有变化就重新截图，在条目 `README.md` 的 `Build history` 记录「选题由 Agent 提案、维护者选定；验收后按成品校准 `prompt.md`」，推送并把 Draft 转为正式 PR。合并始终由维护者完成；否决时关闭 PR 并删除分支。
 
@@ -175,7 +175,7 @@ npm run check:gallery                                                # 画廊页
 npm run build                                                        # 提交前的完整构建
 ```
 
-1. 提交信息按 `AGENTS.md` 的规则写：`feat(<type>): add <slug>`，正文附上选中的卡原文与一行 `- Prompt source: agent-proposed topic, selected by the maintainer`，末尾带规范的 `Co-authored-by` 与 `Assisted-by`（模型名取自当前会话；拿不到就停下来问，不要猜）。
+1. 提交信息按 `AGENTS.md` 的规则写：`feat(<type>): add <slug>`，正文附上选中的卡原文与一行 `- Prompt source: agent-proposed topic, selected by the maintainer`，末尾带规范的 `Co-authored-by` 与 `Assisted-by`（模型名取自当前会话，model 用规范展示名；拿不到就停下来问，不要猜）。
 2. 只暂存 `collections/<type>/<slug>/`、`README.md`、`README.en.md`、`.github/dependabot.yml`，通过 `normalize.mjs check --require-assisted-by` 后提交并推送。
 3. 用 `gh pr create --draft --base main` 打开 Draft PR，正文套用 PR 模板：Prompt source 选 agent-proposed topic，人工审查项保持未勾选，顶部注明「Awaiting maintainer acceptance」。
 4. 验收通过并定稿后执行 `gh pr ready`，合并交给维护者。
@@ -203,13 +203,13 @@ npm run build                                                        # 提交前
 - 使用语义化 HTML、清晰的标题层级、图片 `alt`、表单 `label` 和可见的键盘焦点。
 - 至少检查 1440、768、390 三个宽度；避免横向滚动；尊重 `prefers-reduced-motion`。
 - 资源使用相对路径（Vite 设置 `base: './'`）。
-- `meta.json` 写全 `type`、`slug`、`style`、`category`（非 styles），如实填写初版 `models`（无法确认则省略）。先构建，再用 `npm run screenshot -- --slug <type>/<slug>` 生成预览图。UI 或交互微调后，验收完成时按最终成品重新生成 `prompt.md` 与预览图。
+- `meta.json` 写全 `type`、`slug`、`style`、`category`（非 styles），如实填写初版 `models`（无法确认则省略；model 用规范展示名，见 `docs/template-spec.md`）。先构建，再用 `npm run screenshot -- --slug <type>/<slug>` 生成预览图。UI 或交互微调后，验收完成时按最终成品重新生成 `prompt.md` 与预览图。
 
 ## 阶段三：自检
 
 ```bash
 npm install                                   # 首次，安装截图工具
-npm run setup:hooks                           # 首次，或移动过仓库目录后，安装 pre-commit 与 commit-msg 钩子
+npm run setup:hooks                           # 首次安装 pre-commit 与 commit-msg 钩子（提交时校验 trailer 与规范模型名）
 npm run sync                                  # 先同步 README showcase 与 dependabot（新条目缺预览时可加 -- --slug <type>/<slug>）
 npm run build -- --slug <type>/<slug>
 npm run screenshot -- --slug <type>/<slug>

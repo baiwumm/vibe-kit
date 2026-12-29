@@ -9,6 +9,7 @@ import { isDependabotStale } from './dependabot.mjs';
 import { staleIndexBlocks } from './readme-index.mjs';
 import { readImageSize } from './image-size.mjs';
 import { scanTemplateClasses } from './tailwind-classes.mjs';
+import { canonicalModelNameError, splitModelEntry } from './model-names.mjs';
 
 export { ITEM_TYPES };
 
@@ -454,6 +455,10 @@ function validateMeta(meta, folderSlug, folderType, errors) {
         if (typeof item !== 'string' || !modelItemPattern.test(item)) return;
         if (item.slice(0, item.indexOf(':')).endsWith(' ')) {
           errors.push(`"models[${index}]" must not have a space before the colon ("host:model")`);
+        }
+        const error = canonicalModelNameError(splitModelEntry(item).model);
+        if (error) {
+          errors.push(`"models[${index}]" ${error}`);
         }
       });
     }

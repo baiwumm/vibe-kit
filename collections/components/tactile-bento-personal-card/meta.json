@@ -29,7 +29,7 @@
     "tailwindcss"
   ],
   "models": [
-    "DeepSeek Harness:deepseek-v4.1-flash"
+    "DeepSeek Harness:DeepSeek V4.1 Flash"
   ],
   "source": {
     "type": "original"

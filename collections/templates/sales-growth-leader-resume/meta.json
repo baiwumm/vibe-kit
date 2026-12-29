@@ -29,7 +29,7 @@
     "tailwindcss"
   ],
   "models": [
-    "ZCode:GLM-5.4"
+    "ZCode:GLM 5.4"
   ],
   "source": {
     "type": "original"

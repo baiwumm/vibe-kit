@@ -51,7 +51,7 @@ collections/<type>/<slug>/
   "tags": ["saas", "developer-tools", "dark"],
   "createdAt": "2026-12-18",
   "stack": ["html", "css", "javascript"],
-  "models": ["ZCode:GLM-5.4"],
+  "models": ["ZCode:GLM 5.4"],
   "source": { "type": "original" },
   "license": "MIT",
   "entry": "index.html",
@@ -97,7 +97,7 @@ collections/<type>/<slug>/
 | `createdAt` | string | 是 | `YYYY-MM-DD`，有效日期 |
 | `updatedAt` | string | 否 | `YYYY-MM-DD`，不能早于 `createdAt` |
 | `stack` | string[] | 是 | 1～8 个，不能重复，每项 1～40 字符 |
-| `models` | string[] | 否 | **初版开发模型**列表，`host:model` 格式（见下方 `models` 说明） |
+| `models` | string[] | 否 | **初版开发模型**列表，`host:model` 格式，model 用规范展示名（见下方 `models` 说明） |
 | `source` | object | 是 | 来源声明，见下方 |
 | `license` | string | 是 | 只能是允许的许可证列表中的值 |
 | `entry` | string | 是 | 演示入口相对路径；静态条目相对条目目录，项目型相对 `buildOutput` |
@@ -168,8 +168,10 @@ collections/<type>/<slug>/
 `models` 只记录**初版（首次验收定稿的那一版）开发时使用的模型**，后续修 bug、调样式等小幅迭代不会追加：
 
 - 格式为 `host:model`（例如 `Doubao:Kimi K3.2 Flash`、`WorkBuddy:Kimi K3.2 Flash`）：冒号两侧不能有空格，整项首尾不能有空格，每项 3～100 字符。
+- `model` 必须写**规范展示名**，不能照抄宿主的原始模型 ID：厂商/系列名 + 版本号 + 可选变体，Title Case，单词之间用单个空格分隔，只能包含字母、数字和点，每个词以大写字母或数字开头（例如 `DeepSeek V4.1 Flash`、`Kimi K3.2 Flash`、`GLM 5.4`、`GPT 6.3 Astra`）。去掉渠道/厂商前缀（`sn-`、`loomy/`）和日期/构建后缀（`-1214`）；不用连字符、下划线、斜杠或全小写 slug；同一模型只允许一种写法。需要记录原始模型 ID 时写在条目 README 的 Build history 里。
 - 数量 1～8 个且不重复；纯人工构建或无法确认初版模型时**省略 `models` 字段**，不要写 `[]`。
 - 卡片底部链接行右侧展示短模型名（该品牌已注册徽标时带内联品牌 Logo，未注册时仅显示文字短模型名），并支持按模型名搜索；`catalog.json` 与 `templates.json` 也会带上该字段。
+- **校验**：`npm run validate` 会拒绝不符合规范展示名的 model 段；本地 `commit-msg` 钩子与 CI 会用同一规则校验提交里的 `Assisted-by: host:model`（`scripts/check-commit-models.mjs`）。
 - **品牌 Logo 按模型系列匹配、按需可选维护**：统一内联在 `scripts/lib/model-brands.mjs`。新条目使用未收录的模型品牌时**无需修改共享脚本**（卡片自动以纯文字短模型名展示，CI 也不会因此全量重建所有演示）；后续如需补 Logo 再添加内联 SVG 即可，但**只给仓库中实际有用到的品牌注册 Logo，不要提前加未用到的 Logo**。`test/model-brands.test.mjs` 校验徽标 SVG 结构并强制“无未使用 Logo”。
 
 ### i18n
