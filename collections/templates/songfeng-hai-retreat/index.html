@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="东海之上十二间山海茶宿：听海入室，坐看云起。查询可住日期、浏览三间房型、随潮水喝四盏茶，在旅人手帖里留一句话。" />
+  <title>松风听海 · 嵊泗山海茶宿</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efeae0'/%3E%3Crect x='5' y='5' width='22' height='22' fill='none' stroke='%238e523a' stroke-width='2'/%3E%3Cpath d='M10 16h12M16 10v12M11 11l10 10' stroke='%238e523a' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <div class="page">
+    <!-- ============ HEADER ============ -->
+    <header class="nav" id="top">
+      <a class="brand" href="#top" aria-label="松风听海 首页">
+        <span class="seal" aria-hidden="true">隐</span>
+        <span class="brand-text">
+          <span class="brand-name">松风听海</span>
+          <span class="brand-sub mono">SONGFENG RETREAT · SHENGSI</span>
+        </span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="sr-only">打开导航</span>
+      </button>
+
+      <nav class="nav-links" id="site-nav" aria-label="主导航">
+        <a href="#rooms" class="is-active">山海居所</a>
+        <a href="#tea">茶席私汤</a>
+        <a href="#island">岛屿风物</a>
+        <a href="#notes">旅人手帖</a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="season-pill mono">N 30°43′ · E 122°47′</span>
+        <a class="book-link" href="#booking">预订茶宿</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero-shell" aria-labelledby="hero-title">
+        <div class="hero">
+          <div class="hero-left">
+            <div class="hero-copy">
+              <p class="eyebrow-row"><span class="eyebrow-line" aria-hidden="true"></span>东海之上 · 十二间山海茶宿</p>
+              <div class="title-block">
+                <h1 class="poem-title" id="hero-title">听海<em>入室</em>，<br />坐看<em>云起</em>。</h1>
+                <p class="vertical-side" aria-hidden="true">冬月既望 · 宜煮茶听涛</p>
+                <p class="en-poem">A quiet room between the tide and the pines.</p>
+                <p class="desc">隐于嵊泗东崖的一片青石与松林之间。十二间居所面海而开，晨起泡一盏明前茶，暮后听潮声入眠；不设电视，只留山风、器物与一盏暖灯。</p>
+              </div>
+            </div>
+
+            <form class="booking" id="booking" aria-labelledby="booking-title" novalidate>
+              <div class="booking-head">
+                <h2 class="booking-title" id="booking-title">查询可住日期</h2>
+                <span class="booking-note">● 冬季平日赠双人茶席</span>
+              </div>
+              <div class="booking-grid">
+                <label class="bk-cell" for="check-in">
+                  <span class="bk-label">入住 CHECK-IN</span>
+                  <input type="date" id="check-in" name="check-in" value="2026-12-31" min="2026-12-29" required />
+                </label>
+                <label class="bk-cell" for="check-out">
+                  <span class="bk-label">离店 CHECK-OUT</span>
+                  <input type="date" id="check-out" name="check-out" value="2027-01-02" min="2026-12-30" required />
+                </label>
+                <label class="bk-cell" for="guests">
+                  <span class="bk-label">人数 GUESTS</span>
+                  <select id="guests" name="guests">
+                    <option value="2" selected>2 位 · 成人</option>
+                    <option value="4">4 位 · 成人</option>
+                  </select>
+                </label>
+              </div>
+              <p class="booking-error" id="booking-error" role="alert" hidden></p>
+              <div class="booking-actions">
+                <p class="bk-price" id="bk-price">仅剩 2 间 · <strong>¥3,360</strong> / 2 晚起</p>
+                <button type="submit" class="bk-cta" id="check-rooms">查看空房</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="hero-right">
+            <figure class="img-frame">
+              <div class="img-window">
+                <img id="hero-photo" src="./assets/room-mist.webp" width="1600" height="1107" alt="海雾汤屋的海景茶室晨光：暖白灰泥墙、低矮雪松木榻与手工黑陶茶壶。AI 生成概念图。" />
+                <div class="img-gradient" aria-hidden="true"></div>
+                <button type="button" class="carousel-btn prev" id="slide-prev" aria-label="上一张主视觉">
+                  <span aria-hidden="true">←</span>
+                </button>
+                <button type="button" class="carousel-btn next" id="slide-next" aria-label="下一张主视觉">
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <figcaption class="img-caption-bar">
+                <span class="img-live-caption" id="slide-caption" aria-live="polite">01 / 03 · 海雾汤屋 · 晨起看雾起</span>
+                <span class="img-ai-note mono">AI 生成概念图</span>
+              </figcaption>
+            </figure>
+            <div class="vertical-rail">
+              <p class="vr-text" aria-hidden="true">甲午冬 · 海岛风物志</p>
+              <div class="vr-dots" role="group" aria-label="主视觉轮播">
+                <button type="button" class="vr-dot is-on" data-slide="0" aria-label="第 1 张：海雾汤屋" aria-current="true"></button>
+                <button type="button" class="vr-dot" data-slide="1" aria-label="第 2 张：暮色山居"></button>
+                <button type="button" class="vr-dot" data-slide="2" aria-label="第 3 张：松火茶席"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room strip pinned under the hero (same as first-screen preview) -->
+        <div class="strip" aria-label="山海房型速览">
+          <article class="strip-item">
+            <a class="thumb" href="#room-mist" aria-label="查看海雾汤屋详情">
+              <img src="./assets/room-mist.webp" width="1600" height="1107" alt="海雾汤屋临海茶室。AI 生成概念图。" loading="lazy" />
+            </a>
+            <div class="strip-body">
+              <p class="strip-no mono">壹 · ONSEN SUITE</p>
+              <h3 class="strip-name">海雾汤屋</h3>
+              <p class="strip-meta">私汤泡池 · 临海木台</p>
+            </div>
+            <p class="strip-price mono"><b>¥1,680</b>per night</p>
+          </article>
+          <article class="strip-item">
+            <a class="thumb" href="#room-cedar" aria-label="查看松风独栋详情">
+              <img src="./assets/room-dusk.webp" width="1600" height="1107" alt="松风独栋的暮色客房与海窗。AI 生成概念图。" loading="lazy" />
+            </a>
+            <div class="strip-body">
+              <p class="strip-no mono">贰 · CEDAR VILLA</p>
+              <h3 class="strip-name">松风独栋</h3>
+              <p class="strip-meta">独立院落 · 壁炉与茶寮</p>
+            </div>
+            <p class="strip-price mono"><b>¥2,280</b>per night</p>
+          </article>
+          <article class="strip-item">
+            <a class="thumb" href="#room-bamboo" aria-label="查看竹影茶寮详情">
+              <img src="./assets/tea-ritual.webp" width="1600" height="1107" alt="竹影茶寮的檐下茶席。AI 生成概念图。" loading="lazy" />
+            </a>
+            <div class="strip-body">
+              <p class="strip-no mono">叁 · TEA PAVILION</p>
+              <h3 class="strip-name">竹影茶寮</h3>
+              <p class="strip-meta">榻榻米 · 古树下午茶</p>
+            </div>
+            <p class="strip-price mono"><b>¥1,480</b>per night</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ PHILOSOPHY ============ -->
+      <section class="section philosophy" aria-labelledby="philosophy-title">
+        <div class="section-inner philosophy-grid">
+          <div>
+            <p class="section-kicker"><span class="kicker-rule" aria-hidden="true"></span>OUR HOUSE · 山海十二间</p>
+            <h2 class="section-title" id="philosophy-title">把日子，过成一块被海风吹过的石头。</h2>
+          </div>
+          <div class="philosophy-copy">
+            <p>松风听海只有十二间居所，散落在嵊泗东崖的松林与礁石之间。没有电视、没有闹钟；每间房都有一方看得见海的天窗、一只手工陶壶，和一本留给住客写字的棉纸本。</p>
+            <p>我们不做“打卡”的生意。你来，就只是喝茶、走路、看潮水把礁石淹没又露出来。</p>
+          </div>
+          <dl class="stats" aria-label="松风听海数字">
+            <div><dt class="mono">居所</dt><dd>12<small>间</small></dd></div>
+            <div><dt class="mono">电视</dt><dd>0<small>台</small></dd></div>
+            <div><dt class="mono">到海</dt><dd>2<small>分钟</small></dd></div>
+            <div><dt class="mono">茶席</dt><dd>4<small>时辰</small></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ ROOMS ============ -->
+      <section class="section rooms" id="rooms" aria-labelledby="rooms-title">
+        <div class="section-inner">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker"><span class="kicker-rule" aria-hidden="true"></span>STAY · 山海居所</p>
+              <h2 class="section-title" id="rooms-title">三间居所，各自面朝一片海。</h2>
+            </div>
+            <p class="section-note" id="availability-note" aria-live="polite">显示全部三间房型 · 价格含双人早餐与四时茶席</p>
+          </div>
+
+          <div class="room-grid">
+            <article class="room-card" id="room-mist" data-room="mist">
+              <figure class="room-media">
+                <img src="./assets/room-mist.webp" width="1600" height="1107" alt="海雾汤屋的临海茶室与灰泥墙。AI 生成概念图。" loading="lazy" />
+              </figure>
+              <div class="room-body">
+                <div class="room-head">
+                  <div>
+                    <p class="room-no mono">壹 · OCEAN MIST SUITE</p>
+                    <h3 class="room-name">海雾汤屋</h3>
+                  </div>
+                  <p class="room-price mono"><b>¥1,680</b>/ 晚</p>
+                </div>
+                <p class="room-desc">一间只属于两个人的海边小屋。卧室与临海木台之间没有墙，推开木门，私汤泡池正对着东崖的晨雾。</p>
+                <p class="room-meta">62 m² · 可住 2 位 · 面海私汤 · 8 号房起</p>
+                <div class="room-foot">
+                  <span class="room-total mono" data-total="mist">2 晚合计 ¥3,360</span>
+                  <button type="button" class="room-cta" data-open-room="mist">查看此间</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="room-card" id="room-cedar" data-room="cedar">
+              <figure class="room-media">
+                <img src="./assets/room-dusk.webp" width="1600" height="1107" alt="松风独栋的暮色大床与窄窗海景。AI 生成概念图。" loading="lazy" />
+              </figure>
+              <div class="room-body">
+                <div class="room-head">
+                  <div>
+                    <p class="room-no mono">贰 · CEDAR VILLA</p>
+                    <h3 class="room-name">松风独栋</h3>
+                  </div>
+                  <p class="room-price mono"><b>¥2,280</b>/ 晚</p>
+                </div>
+                <p class="room-desc">一栋藏在松林里的独立小院，带炭火壁炉与半露天茶寮。适合一家人或两位老友，晚上把火烧旺，听松针落在瓦上。</p>
+                <p class="room-meta">108 m² · 可住 4 位 · 独立院落 · 壁炉 · 山景</p>
+                <div class="room-foot">
+                  <span class="room-total mono" data-total="cedar">2 晚合计 ¥4,560</span>
+                  <button type="button" class="room-cta" data-open-room="cedar">查看此间</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="room-card" id="room-bamboo" data-room="bamboo">
+              <figure class="room-media">
+                <img src="./assets/tea-ritual.webp" width="1600" height="1107" alt="竹影茶寮内的檐下茶席。AI 生成概念图。" loading="lazy" />
+              </figure>
+              <div class="room-body">
+                <div class="room-head">
+                  <div>
+                    <p class="room-no mono">叁 · BAMBOO TEA PAVILION</p>
+                    <h3 class="room-name">竹影茶寮</h3>
+                  </div>
+                  <p class="room-price mono"><b>¥1,480</b>/ 晚</p>
+                </div>
+                <p class="room-desc">榻榻米与纸窗围合的茶寮，推窗是一片老竹林。清晨有鸟，午后有光；适合一个人来写字、读书，或什么都不做。</p>
+                <p class="room-meta">48 m² · 可住 2 位 · 榻榻米 · 茶寮 · 竹景</p>
+                <div class="room-foot">
+                  <span class="room-total mono" data-total="bamboo">2 晚合计 ¥2,960</span>
+                  <button type="button" class="room-cta" data-open-room="bamboo">查看此间</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TEA ============ -->
+      <section class="section tea" id="tea" aria-labelledby="tea-title">
+        <div class="section-inner tea-grid">
+          <div class="tea-copy">
+            <p class="section-kicker"><span class="kicker-rule" aria-hidden="true"></span>TEA BY THE TIDE · 四时茶席</p>
+            <h2 class="section-title" id="tea-title">随潮水起落，喝四盏茶。</h2>
+            <p class="tea-lede">住客每日免费用茶。不必懂茶，只要坐下来；茶席设在大堂炭炉旁，茶单随时辰与潮水更换。</p>
+
+            <div class="tea-tabs" role="tablist" aria-label="四时茶席">
+              <button type="button" role="tab" id="tea-tab-0" aria-selected="true" aria-controls="tea-panel" data-tea="0">卯时 · 晨露</button>
+              <button type="button" role="tab" id="tea-tab-1" aria-selected="false" aria-controls="tea-panel" data-tea="1" tabindex="-1">午时 · 松荫</button>
+              <button type="button" role="tab" id="tea-tab-2" aria-selected="false" aria-controls="tea-panel" data-tea="2" tabindex="-1">酉时 · 暮潮</button>
+              <button type="button" role="tab" id="tea-tab-3" aria-selected="false" aria-controls="tea-panel" data-tea="3" tabindex="-1">戌时 · 夜炉</button>
+            </div>
+
+            <div class="tea-panel" id="tea-panel" role="tabpanel" aria-labelledby="tea-tab-0" tabindex="0">
+              <div class="tea-time">
+                <span class="tea-clock mono" id="tea-clock">06:30</span>
+                <span class="tea-tide mono" id="tea-tide">潮平 · 晨雾未散</span>
+              </div>
+              <h3 class="tea-name" id="tea-name">明前云雾</h3>
+              <p class="tea-poem" id="tea-poem">海雾未散，水刚烧开。<br />第一泡只闻香，不急着喝。</p>
+              <p class="tea-pair" id="tea-pair">配茶点：桂花米糕 · 现烤年糕</p>
+            </div>
+          </div>
+
+          <figure class="tea-media">
+            <img src="./assets/tea-ritual.webp" width="1600" height="1107" alt="檐下木桌上的粗陶茶壶与三只茶盏，暖金日光斜照。AI 生成概念图。" loading="lazy" />
+            <figcaption class="matte-note">四时茶席 · 配图为 AI 生成概念图</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ISLAND ============ -->
+      <section class="section island" id="island" aria-labelledby="island-title">
+        <div class="section-inner island-grid">
+          <figure class="island-media">
+            <img src="./assets/island-path.webp" width="1600" height="1107" alt="东崖边一条灰白石径蜿蜒向雾中的海岛。AI 生成概念图。" loading="lazy" />
+            <figcaption class="matte-note">东崖海径 · 配图为 AI 生成概念图</figcaption>
+          </figure>
+
+          <div class="island-copy">
+            <p class="section-kicker"><span class="kicker-rule" aria-hidden="true"></span>ISLAND WALK · 岛屿风物</p>
+            <h2 class="section-title" id="island-title">沿东崖，走一段没有目的的路。</h2>
+            <p class="island-lede">从松林尽头出发，全程约四十分钟。不设路标，只跟着海的方向走。出发前，前台可借竹杖与手绘地图。</p>
+
+            <ol class="stops">
+              <li class="stop">
+                <span class="stop-no mono">01</span>
+                <div>
+                  <h3 class="stop-name">听涛台 <span class="mono">· 5 min</span></h3>
+                  <p>松林尽头的一块大石，日出前最好。坐下来，等雾从海面退到脚下。</p>
+                </div>
+              </li>
+              <li class="stop">
+                <span class="stop-no mono">02</span>
+                <div>
+                  <h3 class="stop-name">礁石茶亭 <span class="mono">· 15 min</span></h3>
+                  <p>退潮时露出一条石径，步行可达。亭中备有热水与一只粗陶壶，自取。</p>
+                </div>
+              </li>
+              <li class="stop">
+                <span class="stop-no mono">03</span>
+                <div>
+                  <h3 class="stop-name">无人小湾 <span class="mono">· 35 min</span></h3>
+                  <p>沙与砾石交界的半圆小湾，风大时能听见海在呼吸。请勿越过警戒绳。</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GUEST NOTES ============ -->
+      <section class="section notes section--paper" id="notes" aria-labelledby="notes-title">
+        <div class="section-inner">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker"><span class="kicker-rule" aria-hidden="true"></span>GUEST NOTES · 旅人手帖</p>
+              <h2 class="section-title" id="notes-title">住过的人，留下几句话。</h2>
+            </div>
+            <p class="section-note">手帖墙只在本地保存 · 不联网上传</p>
+          </div>
+
+          <div class="notes-grid">
+            <div class="notes-wall" id="notes-wall" aria-live="polite"></div>
+
+            <form class="note-form" id="note-form" aria-labelledby="note-form-title">
+              <h3 class="note-form-title" id="note-form-title">写一张手帖</h3>
+              <label class="field-label" for="note-name">你的称呼</label>
+              <input type="text" id="note-name" name="note-name" maxlength="12" placeholder="无名旅人" autocomplete="off" />
+              <label class="field-label" for="note-text">留言</label>
+              <textarea id="note-text" name="note-text" maxlength="90" rows="3" required placeholder="写一句留给下一位住客的话……"></textarea>
+              <div class="note-form-foot">
+                <span class="mono" id="note-count">0 / 90</span>
+                <button type="submit" class="note-submit">贴上手帖</button>
+              </div>
+              <div class="note-form-tools">
+                <button type="button" class="note-clear" id="note-clear" hidden>撕下我的手帖</button>
+                <span class="note-status" id="note-status" role="status"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="seal" aria-hidden="true">隐</span>
+          <div>
+            <p class="footer-name">松风听海</p>
+            <p class="footer-en mono">SONGFENG RETREAT · SHENGSI</p>
+          </div>
+        </div>
+        <div class="footer-col">
+          <p class="mono">隐于何处</p>
+          <p>嵊泗县东崖路 12 号（虚构地址）<br />浙江 · 舟山 · 嵊泗列岛</p>
+        </div>
+        <div class="footer-col">
+          <p class="mono">问询与预订</p>
+          <p>电话 0580-0000-000（演示号码）<br />每日 08:00 – 22:00</p>
+        </div>
+        <div class="footer-col footer-note">
+          <p class="mono">ABOUT THIS PAGE</p>
+          <p>本页面为虚构茶宿品牌的设计演示，价格、地址与人物均为虚构；全部主视觉为 AI 生成概念图。</p>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 松风听海 · 仅作设计演示</span>
+        <span class="mono">DESIGNED IN QUIET · 山海之间</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============ ROOM DIALOG ============ -->
+  <dialog class="dialog" id="room-dialog" aria-labelledby="dialog-room-name">
+    <div class="dialog-body">
+      <button type="button" class="dialog-close" data-close-dialog aria-label="关闭房型详情">×</button>
+      <figure class="dialog-media">
+        <img id="dialog-room-img" src="./assets/room-mist.webp" width="1600" height="1107" alt="" />
+      </figure>
+      <div class="dialog-copy">
+        <p class="room-no mono" id="dialog-room-no">壹 · OCEAN MIST SUITE</p>
+        <h2 class="dialog-title" id="dialog-room-name">海雾汤屋</h2>
+        <p class="dialog-desc" id="dialog-room-desc"></p>
+        <dl class="dialog-facts">
+          <div><dt>面积</dt><dd id="dialog-room-size">62 m²</dd></div>
+          <div><dt>可住</dt><dd id="dialog-room-guests">2 位</dd></div>
+          <div><dt>晚价</dt><dd id="dialog-room-price">¥1,680</dd></div>
+        </dl>
+        <ul class="dialog-amenities" id="dialog-room-amenities"></ul>
+        <div class="dialog-actions">
+          <p class="dialog-total mono" id="dialog-room-total">2 晚合计 ¥3,360</p>
+          <button type="button" class="dialog-cta" id="dialog-select-room">选这间 · 填写预订</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ BOOKING DIALOG ============ -->
+  <dialog class="dialog dialog--booking" id="book-dialog" aria-labelledby="book-dialog-title">
+    <div class="dialog-body dialog-body--booking">
+      <button type="button" class="dialog-close" data-close-dialog aria-label="关闭预订">×</button>
+      <p class="section-kicker"><span class="kicker-rule" aria-hidden="true"></span>RESERVATION · 预订</p>
+      <h2 class="dialog-title" id="book-dialog-title">核对你的山海小住</h2>
+      <p class="dialog-desc" id="book-summary"></p>
+
+      <form id="book-form" class="book-form">
+        <label class="field-label" for="book-name">称呼</label>
+        <input type="text" id="book-name" name="book-name" maxlength="16" placeholder="如何称呼你" autocomplete="name" required />
+        <label class="field-label" for="book-contact">联系方式（任意演示值）</label>
+        <input type="text" id="book-contact" name="book-contact" maxlength="40" placeholder="手机或邮箱，仅作演示" autocomplete="off" required />
+        <div class="book-form-actions">
+          <button type="button" class="note-clear" data-close-dialog>再想想</button>
+          <button type="submit" class="dialog-cta">生成入住回执</button>
+        </div>
+      </form>
+
+      <div class="receipt" id="receipt" hidden tabindex="-1">
+        <p class="receipt-seal mono">SONGFENG · RECEIPT</p>
+        <h3 class="receipt-title" id="receipt-title"></h3>
+        <dl class="receipt-list" id="receipt-list"></dl>
+        <p class="receipt-code mono" id="receipt-code"></p>
+        <p class="receipt-foot">回执仅生成于本地浏览器，未发送任何网络请求。</p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
