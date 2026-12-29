@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Lanchao Coastal Ephemeris Observatory — night-watch blueprint dashboard for harmonic tide curves, celestial altitudes, azimuth compass rose and hydrographic anomaly ledgers." />
+  <title>Lanchao Tide Desk — Blueprint Ephemeris Watch</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b2f56'/%3E%3Cpath d='M4 18c4-6 8-6 12 0s8 6 12 0M16 4v24' fill='none' stroke='%23eef6ff' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-sheet">Skip to ephemeris sheet</a>
+
+  <div class="sheet-wrap">
+    <div class="sheet" id="top">
+      <div class="registration-marks" aria-hidden="true">
+        <span class="reg-mark reg-tl"></span>
+        <span class="reg-mark reg-tr"></span>
+        <span class="reg-mark reg-bl"></span>
+        <span class="reg-mark reg-br"></span>
+      </div>
+
+      <!-- 1. STATION BAR & IDENTITY -->
+      <header class="station-bar" aria-label="Observatory header and station selector">
+        <div class="station-identity">
+          <div class="station-emblem" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="1.2" />
+              <circle cx="22" cy="22" r="14.5" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2.5" />
+              <path d="M22 1v8M22 35v8M1 22h8M35 22h8" stroke="currentColor" stroke-width="1.2" />
+              <path d="M8 25c4.5-5.5 9-5.5 14 0s9.5 5.5 14 0" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="22" cy="15" r="3.2" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="station-titles">
+            <p class="sheet-kicker"><span class="kicker-desktop">HYDROGRAPHIC &amp; ASTRONOMICAL SERVICE · </span><span class="cn-inline" lang="zh-CN">澜汐观象台</span><span class="kicker-mobile"> · NIGHT WATCH</span></p>
+            <h1>Lanchao Tide Desk</h1>
+          </div>
+        </div>
+
+        <nav class="station-switcher" aria-label="Observation station">
+          <p class="control-label" id="station-switch-label">STATION SELECT / 测站切换</p>
+          <div class="segmented" role="group" aria-labelledby="station-switch-label" id="station-buttons">
+            <button type="button" data-station="lanchao" aria-pressed="true">
+              <span class="seg-code">LC-01</span> Lanchao Cape
+            </button>
+            <button type="button" data-station="heiyu" aria-pressed="false">
+              <span class="seg-code">HY-02</span> Heiyu Reef
+            </button>
+            <button type="button" data-station="shuangyu" aria-pressed="false">
+              <span class="seg-code">SY-03</span> Shuangyu Pier
+            </button>
+          </div>
+        </nav>
+
+        <div class="station-meta">
+          <div class="meta-cell">
+            <span class="meta-label">COORDINATES</span>
+            <strong class="mono" id="meta-coords">31°24′18″N · 121°58′42″E</strong>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">WATCH EPOCH (UTC+8)</span>
+            <strong class="mono" id="meta-clock">2026-12-29 · 22:30</strong>
+          </div>
+          <div class="meta-cell status-cell">
+            <span class="status-dot" aria-hidden="true"></span>
+            <div>
+              <span class="meta-label">GAUGE LINK</span>
+              <strong class="mono" id="meta-gauge">HARMONIC + ACoustic</strong>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-sheet" tabindex="-1">
+        <!-- Instrument strip -->
+        <section class="instrument-strip" aria-label="Live watch instruments">
+          <div class="instr-cell">
+            <span class="instr-label">TIDE @ CURSOR A</span>
+            <div class="instr-value"><strong class="mono" id="inst-tide-a">—</strong><small>m</small></div>
+            <span class="instr-sub" id="inst-tide-sub">—</span>
+          </div>
+          <div class="instr-cell">
+            <span class="instr-label">MOON ALTITUDE</span>
+            <div class="instr-value"><strong class="mono" id="inst-moon-alt">—</strong><small>°</small></div>
+            <span class="instr-sub" id="inst-moon-sub">—</span>
+          </div>
+          <div class="instr-cell">
+            <span class="instr-label">NEXT HIGH WATER</span>
+            <div class="instr-value"><strong class="mono" id="inst-next-hw">—</strong><small id="inst-next-hw-h">—</small></div>
+            <span class="instr-sub" id="inst-next-hw-sub">—</span>
+          </div>
+          <div class="instr-cell">
+            <span class="instr-label">NEXT LOW WATER</span>
+            <div class="instr-value"><strong class="mono" id="inst-next-lw">—</strong><small id="inst-next-lw-h">—</small></div>
+            <span class="instr-sub" id="inst-next-lw-sub">—</span>
+          </div>
+          <div class="instr-cell vernier-cell" id="vernier-cell" data-active="false">
+            <span class="instr-label">VERNIER SPAN (A ↔ B)</span>
+            <div class="instr-value"><strong class="mono" id="inst-delta-t">—</strong></div>
+            <span class="instr-sub" id="inst-delta-h">Toggle cursor B for range</span>
+          </div>
+        </section>
+
+        <!-- Main Plotting Sheet + Compass -->
+        <div class="primary-grid">
+          <!-- 2. HARMONIC TIDAL & CELESTIAL COMPOSITE CURVE -->
+          <section class="sheet-panel chart-panel" aria-labelledby="chart-heading">
+            <div class="panel-head chart-head">
+              <div class="panel-title-group">
+                <span class="plate-no">FIG. 01</span>
+                <div>
+                  <h2 id="chart-heading">24-Hour Harmonic Tide &amp; Celestial Altitude Plate</h2>
+                  <p class="panel-sub" id="chart-caption">Vertical datum: Lanchao theoretical lowest tide · Local standard time UTC+8</p>
+                </div>
+              </div>
+              <div class="cursor-readout mono" id="cursor-readout" aria-live="off">
+                <span><i class="chip chip-a" aria-hidden="true"></i>A <strong id="ro-time-a">22:30</strong> · <strong id="ro-h-a">—</strong>m</span>
+                <span id="ro-b-wrap" hidden><i class="chip chip-b" aria-hidden="true"></i>B <strong id="ro-time-b">02:00</strong> · <strong id="ro-h-b">—</strong>m</span>
+              </div>
+            </div>
+
+            <!-- 4. LAYER TOGGLES (toolbar for FIG. 01) -->
+            <div class="chart-toolbar" aria-label="Overlay layers and measurement controls">
+              <div class="layer-toggles" role="group" aria-label="Curve and band overlays">
+                <button type="button" class="layer-btn" data-layer="tide" aria-pressed="true">
+                  <span class="swatch swatch-tide" aria-hidden="true"></span>Tide curve
+                </button>
+                <button type="button" class="layer-btn" data-layer="lunar" aria-pressed="true">
+                  <span class="swatch swatch-lunar" aria-hidden="true"></span>Lunar altitude
+                </button>
+                <button type="button" class="layer-btn" data-layer="solar" aria-pressed="true">
+                  <span class="swatch swatch-solar" aria-hidden="true"></span>Solar altitude
+                </button>
+                <button type="button" class="layer-btn" data-layer="wind" aria-pressed="false">
+                  <span class="swatch swatch-wind" aria-hidden="true"></span>Wind barbs
+                </button>
+                <button type="button" class="layer-btn" data-layer="cloud" aria-pressed="false">
+                  <span class="swatch swatch-cloud" aria-hidden="true"></span>Cloud cover
+                </button>
+                <button type="button" class="layer-btn" data-layer="twilight" aria-pressed="true">
+                  <span class="swatch swatch-twilight" aria-hidden="true"></span>Twilight bands
+                </button>
+              </div>
+              <div class="cursor-tools" role="group" aria-label="Measurement cursor controls">
+                <button type="button" class="tool-btn" id="btn-cursor-b" aria-pressed="false">Set cursor B</button>
+                <button type="button" class="tool-btn" id="btn-swap" disabled title="Swap cursor A and cursor B positions">Swap A⇄B</button>
+                <button type="button" class="tool-btn" id="btn-now">Now 22:30</button>
+              </div>
+            </div>
+
+            <div class="chart-stage" id="chart-stage" aria-describedby="chart-pan-help">
+              <span class="sr-only" id="chart-pan-help">On narrow screens the chart plate scrolls horizontally inside its frame. Use Left and Right arrow keys to move the time cursor without scrolling.</span>
+              <svg id="ephemeris-svg" class="ephemeris-svg" viewBox="0 0 1000 372" role="img" aria-labelledby="chart-svg-title chart-svg-desc" preserveAspectRatio="xMidYMid meet">
+                <title id="chart-svg-title">24-hour tidal height and celestial altitude composite plot</title>
+                <desc id="chart-svg-desc">Interactive harmonic tide curve with lunar and solar altitude overlays. Focus the chart and press Left or Right arrows to step cursor A by 5 minutes, or click and drag anywhere on the plot. Press B to toggle cursor B, Alt plus Left or Right to step cursor B, and Escape to clear cursor B.</desc>
+                <defs>
+                  <pattern id="grid-minor" width="18.5" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 18.5 0 L 0 0 0 24" fill="none" stroke="rgba(138, 208, 255, 0.11)" stroke-width="0.7" />
+                  </pattern>
+                  <pattern id="grid-major" width="74" height="48" patternUnits="userSpaceOnUse">
+                    <path d="M 74 0 L 0 0 0 48" fill="none" stroke="rgba(158, 219, 255, 0.26)" stroke-width="1" />
+                  </pattern>
+                  <pattern id="hatch-sky" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(123, 197, 255, 0.14)" stroke-width="1.4" />
+                  </pattern>
+                  <pattern id="hatch-tide" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                    <line x1="0" y1="0" x2="0" y2="5" stroke="rgba(98, 214, 255, 0.13)" stroke-width="1" />
+                  </pattern>
+                </defs>
+                <g id="svg-root"></g>
+              </svg>
+              <div class="sr-only" aria-live="polite" id="cursor-sr-status"></div>
+              <input
+                type="range"
+                id="cursor-range"
+                min="0"
+                max="1440"
+                step="5"
+                value="1350"
+                aria-label="Cursor A time of day in minutes from midnight"
+                aria-valuetext="22:30"
+              />
+            </div>
+
+            <div class="chart-foot">
+              <p class="mobile-pan-hint">Swipe the plate horizontally to inspect all 24 hours ↔</p>
+              <div class="legend-notes" aria-label="Curve legend">
+                <span><i class="line-key key-tide" aria-hidden="true"></i>Tide (m, left axis)</span>
+                <span><i class="line-key key-lunar" aria-hidden="true"></i>Lunar alt (°, right axis)</span>
+                <span><i class="line-key key-solar" aria-hidden="true"></i>Solar alt (°, right axis)</span>
+                <span class="datum-note">CD = Chart Datum · MSL offset <span class="mono" id="msl-offset">+1.48 m</span></span>
+              </div>
+              <p class="kbd-hint">Focus chart: <kbd>←</kbd><kbd>→</kbd> 5m · <kbd>Shift</kbd>+<kbd>←→</kbd> 30m · <kbd>Alt</kbd>+<kbd>←→</kbd> move B · <kbd>B</kbd> cursor B · <kbd>N</kbd> now · <kbd>Esc</kbd> clear B</p>
+            </div>
+          </section>
+
+          <!-- 3. POLAR CELESTIAL AZIMUTH & LUNAR PHASE COMPASS -->
+          <aside class="sheet-panel compass-panel" aria-labelledby="compass-heading">
+            <div class="panel-head">
+              <div class="panel-title-group">
+                <span class="plate-no">FIG. 02</span>
+                <div>
+                  <h2 id="compass-heading">Azimuth &amp; Phase Rose</h2>
+                  <p class="panel-sub">Polar horizon projection · N = 000°</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="compass-stage">
+              <svg id="compass-svg" viewBox="0 0 340 340" role="img" aria-label="Polar azimuth compass showing moon and sun bearings and altitude rings"></svg>
+            </div>
+
+            <div class="lunar-plate">
+              <div class="moon-disc" id="moon-disc" aria-hidden="true"></div>
+              <div class="lunar-readout">
+                <p class="lunar-phase-name" id="moon-phase-name">Waning Gibbous</p>
+                <p class="mono lunar-illum" id="moon-illum">Illumination 88.4%</p>
+                <dl class="mini-dl">
+                  <div><dt>Moonrise</dt><dd class="mono" id="moon-rise">—</dd></div>
+                  <div><dt>Moonset</dt><dd class="mono" id="moon-set">—</dd></div>
+                  <div><dt>Sunrise / Sunset</dt><dd class="mono" id="sun-rise-set">—</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="compass-toggles" role="group" aria-label="Compass body overlays">
+              <button type="button" class="chip-toggle" data-body="moon" aria-pressed="true">
+                <span class="body-dot dot-moon" aria-hidden="true"></span>Moon vector
+              </button>
+              <button type="button" class="chip-toggle" data-body="sun" aria-pressed="true">
+                <span class="body-dot dot-sun" aria-hidden="true"></span>Sun vector
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Lower Deck: Observation Log + Datum & Ledger Specs -->
+        <div class="secondary-grid">
+          <!-- 4. ANOMALY LEDGER & EVENT LOG -->
+          <section class="sheet-panel ledger-panel" aria-labelledby="ledger-heading">
+            <div class="panel-head ledger-head">
+              <div class="panel-title-group">
+                <span class="plate-no">FIG. 03</span>
+                <div>
+                  <h2 id="ledger-heading">Residual &amp; Anomaly Ledger</h2>
+                  <p class="panel-sub">Observed minus harmonic prediction · Threshold ±0.18 m</p>
+                </div>
+              </div>
+              <div class="ledger-controls" role="group" aria-label="Filter ledger rows">
+                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="watch" aria-pressed="false">Watch</button>
+                <button type="button" class="filter-btn" data-filter="storm" aria-pressed="false">Surge</button>
+                <button type="button" class="filter-btn" data-filter="gauge" aria-pressed="false">Gauge</button>
+              </div>
+            </div>
+
+            <div class="ledger-scroll">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Time</th>
+                    <th scope="col">Code</th>
+                    <th scope="col">Observation</th>
+                    <th scope="col" class="num">Res.<span class="th-wide">idual</span></th>
+                    <th scope="col">State</th>
+                    <th scope="col"><span class="sr-only">Inspect</span></th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-body"></tbody>
+              </table>
+              <p class="ledger-empty" id="ledger-empty" hidden>No ledger entries under this classification.</p>
+            </div>
+            <div class="ledger-foot mono" id="ledger-summary">—</div>
+          </section>
+
+          <!-- Datum card + Shift handover note (kept compact inside 4-block scope) -->
+          <aside class="sheet-panel datum-panel" aria-labelledby="datum-heading">
+            <div class="panel-head">
+              <div class="panel-title-group">
+                <span class="plate-no">PLATE SPEC</span>
+                <div>
+                  <h2 id="datum-heading">Datum &amp; Night Watch Log</h2>
+                  <p class="panel-sub">Staff gauge reference &amp; local watch notes</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="datum-visual">
+              <svg id="staff-gauge-svg" viewBox="0 0 220 148" role="img" aria-label="Staff gauge level relative to datum marks"></svg>
+              <div class="datum-facts">
+                <div><span>Chart datum</span><strong class="mono" id="datum-cd">0.00 m</strong></div>
+                <div><span>Mean sea level</span><strong class="mono" id="datum-msl">+1.48 m</strong></div>
+                <div><span>Semidiurnal M2</span><strong class="mono" id="datum-m2">1.62 m</strong></div>
+                <div><span>Range (24h)</span><strong class="mono" id="datum-range">3.64 m</strong></div>
+              </div>
+            </div>
+
+            <form class="watch-note-form" id="watch-note-form">
+              <label for="watch-note">Shift handover note <span class="mono" id="note-save-state">LOCAL ONLY</span></label>
+              <textarea id="watch-note" rows="2" maxlength="180" placeholder="Record barometer drift, swell direction or buoy check…"></textarea>
+              <div class="note-actions">
+                <button type="submit" class="tool-btn primary-tool">Stamp to log</button>
+                <button type="button" class="tool-btn" id="btn-clear-note">Clear</button>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </main>
+
+      <!-- Technical Drawing Title Block (蓝图标准右下角标题栏) -->
+      <footer class="title-block" aria-label="Drawing title block and legend metadata">
+        <div class="tb-cell tb-brand">
+          <span class="tb-label">ISSUED BY</span>
+          <strong>Lanchao Coastal Ephemeris Observatory</strong>
+          <span class="tb-sub" lang="zh-CN">澜汐观象台 · 潮汐与天体测量室</span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">DRAWING TITLE</span>
+          <strong>Night-Watch Harmonic Tide &amp; Celestial Plate</strong>
+          <span class="tb-sub">Fictional training data · Harmonic synthesis</span>
+        </div>
+        <div class="tb-cell tb-narrow">
+          <span class="tb-label">SCALE</span>
+          <strong class="mono">24 h span</strong>
+          <span class="tb-sub">Vertical 0.5 m graduations</span>
+        </div>
+        <div class="tb-cell tb-narrow">
+          <span class="tb-label">PROJECTION</span>
+          <strong class="mono">Cylindrical / Polar</strong>
+          <span class="tb-sub">2-sheet composite</span>
+        </div>
+        <div class="tb-cell tb-narrow">
+          <span class="tb-label">DWG NO.</span>
+          <strong class="mono">LC-Eph-01-B</strong>
+          <span class="tb-sub">Rev. C · Sheet 1/1</span>
+        </div>
+        <div class="tb-cell tb-stamp">
+          <span class="stamp-box">ORIGINAL<br />BLUEPRINT</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

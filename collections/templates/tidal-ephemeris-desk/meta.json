@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "tidal-ephemeris-desk",
+  "title": "Lanchao Tide Desk — Tidal & Celestial Watch",
+  "description": "Blueprint-drafted night-watch dashboard for a fictional coastal observatory: harmonic tide and celestial altitude curves with a dual time vernier, an azimuth compass rose, weather and twilight overlays, and anomaly ledgers.",
+  "i18n": {
+    "zh": {
+      "title": "澜汐潮汐观测台 — 蓝图风夜班潮汐与天文仪表盘",
+      "description": "虚构海岸天文潮汐观测站「澜汐观象台」的蓝图晒图风夜班仪表盘：24 小时分潮调和曲线与日月高度联动读图、双游标潮差测算、极坐标方位与月相罗盘、风雨云幕图层、异常潮位台账与本地交接记录。"
+    }
+  },
+  "category": "dashboard",
+  "style": "blueprint",
+  "tags": [
+    "tide",
+    "ephemeris",
+    "observatory",
+    "nautical",
+    "astronomy",
+    "night-watch",
+    "data-viz"
+  ],
+  "createdAt": "2026-12-29",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "models": [
+    "商汤小浣熊:sn-kimi-k3-2-flash"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}
