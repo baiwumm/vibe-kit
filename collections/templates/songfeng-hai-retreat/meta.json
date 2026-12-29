@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "songfeng-hai-retreat",
+  "title": "Songfeng Retreat — 松风听海茶宿",
+  "description": "A Wabi-Sabi seaside tea-retreat landing page for fictional Songfeng Retreat: poetic Chinese serif hero, live booking bar, rooms, tide tea rituals and guest notes.",
+  "i18n": {
+    "zh": {
+      "title": "松风听海 · 嵊泗山海茶宿",
+      "description": "东方侘寂风的海岛茶宿落地页：宋体诗意首屏与可交互预订查询、三间房型详情与预订回执、四时茶席标签页与本地留存的旅人手帖。"
+    }
+  },
+  "category": "landing-page",
+  "style": "wabi-sabi",
+  "tags": [
+    "wabi-sabi",
+    "hospitality",
+    "tea-house",
+    "zhongwen",
+    "editorial",
+    "booking",
+    "cjk"
+  ],
+  "createdAt": "2026-12-29",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "webp",
+    "woff2"
+  ],
+  "models": [
+    "商汤小浣熊:sn-kimi-k3-2-flash"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}
