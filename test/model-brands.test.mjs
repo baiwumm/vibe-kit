@@ -60,13 +60,13 @@ test('brand logos are self-contained inline SVGs with sound metadata', () => {
 });
 
 test('brand matching keys on the model part and shortModelName keeps casing', () => {
-  assert.equal(resolveModelBrand('ZCode:GLM-5.4')?.key, 'glm');
+  assert.equal(resolveModelBrand('ZCode:GLM 5.4')?.key, 'glm');
   assert.equal(resolveModelBrand('ZCode:glm-4.6')?.key, 'glm');
-  assert.equal(resolveModelBrand('WorkBuddy:DeepSeek-V4.1-Flash')?.key, 'deepseek');
+  assert.equal(resolveModelBrand('WorkBuddy:DeepSeek V4.1 Flash')?.key, 'deepseek');
   assert.equal(resolveModelBrand('DeepSeek Harness:loomy/deepseek-v4.1-flash-1214')?.key, 'deepseek');
-  assert.equal(resolveModelBrand('Kimi:kimi-k3.1-pro')?.key, 'kimi');
+  assert.equal(resolveModelBrand('Kimi:Kimi K3.1 Pro')?.key, 'kimi');
   assert.equal(resolveModelBrand('Doubao:Kimi K3.2 Flash')?.key, 'kimi');
-  assert.equal(resolveModelBrand('DeepSeek Harness:gpt-6.3-astra')?.key, 'openai');
+  assert.equal(resolveModelBrand('DeepSeek Harness:GPT 6.3 Astra')?.key, 'openai');
   assert.equal(resolveModelBrand('OtherHost:openai/GPT-4o')?.key, 'openai');
   assert.equal(resolveModelBrand('ChatGPT:UnknownModel-1'), null);
   assert.equal(resolveModelBrand('OtherHost:NotGPT-1'), null);
@@ -76,7 +76,8 @@ test('brand matching keys on the model part and shortModelName keeps casing', ()
     host: 'DeepSeek Harness',
     model: 'vendor/model:v2',
   });
-  assert.equal(shortModelName('ZCode:GLM-5.4'), 'GLM-5.4');
+  assert.equal(shortModelName('ZCode:GLM 5.4'), 'GLM 5.4');
   assert.equal(shortModelName('Doubao:Kimi K3.2 Flash'), 'Kimi K3.2 Flash');
+  assert.equal(shortModelName('DeepSeek Harness:DeepSeek V4.1 Flash'), 'DeepSeek V4.1 Flash');
   assert.equal(shortModelName('DeepSeek Harness:loomy/deepseek-v4.1-flash-1214'), 'deepseek-v4.1-flash-1214');
 });

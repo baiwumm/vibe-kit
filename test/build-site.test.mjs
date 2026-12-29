@@ -78,8 +78,8 @@ test('renderCard falls back to a text-only model badge when no brand logo is reg
   const renderWithModels = (models) =>
     renderCard({ ...baseItem, models }, { locale: defaultLocale, styleBase: '/' });
 
-  const fallbackHtml = renderWithModels(['AcmeHost:Qwen3-Max']);
-  assert.match(fallbackHtml, /<span class="template-card__model-name">Qwen3-Max<\/span>/);
+  const fallbackHtml = renderWithModels(['AcmeHost:Qwen3 Max']);
+  assert.match(fallbackHtml, /<span class="template-card__model-name">Qwen3 Max<\/span>/);
   assert.doesNotMatch(fallbackHtml, /template-card__model-logo/);
 
   const brandedHtml = renderWithModels(['Doubao:Kimi K3.2 Flash']);

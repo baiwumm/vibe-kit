@@ -219,7 +219,7 @@ Outer `<section id="network" aria-labelledby="hero-title" className="chart-grid 
 ## 7. Metadata and Documentation Files
 
 - `meta.json`:
-  - Keep `"$schema": "../../../schema/template.schema.json"`, `"type": "templates"`, `"slug": "service-status-page"`, `"category": "saas"`, `"style": "minimal"`, `"createdAt": "2026-12-22"`, `"license": "MIT"`, `"entry": "index.html"`, `"preview": "preview.webp"`, `"buildOutput": "dist"`, `"stack": ["vite", "react", "typescript", "tailwindcss"]`, `"models": ["ZCode:GLM-5.3-Flash"]`.
+  - Keep `"$schema": "../../../schema/template.schema.json"`, `"type": "templates"`, `"slug": "service-status-page"`, `"category": "saas"`, `"style": "minimal"`, `"createdAt": "2026-12-22"`, `"license": "MIT"`, `"entry": "index.html"`, `"preview": "preview.webp"`, `"buildOutput": "dist"`, `"stack": ["vite", "react", "typescript", "tailwindcss"]`, `"models": ["ZCode:GLM 5.3 Flash"]`.
   - `"source": { "type": "original" }` (no `url`).
   - `"title": "Pelagic Array — Buoy Telemetry Status Page"` (2–80 chars) and a 20–240 character description mentioning the coastal map, 90-day aggregate heat-tape with scrubber, station cards, and event log.
   - `"tags"`: `["status-page", "telemetry", "oceanography", "uptime", "dashboard", "tailwindcss"]` (unique kebab-case).

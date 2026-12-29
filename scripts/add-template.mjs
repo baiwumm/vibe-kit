@@ -26,8 +26,10 @@ import {
 } from './lib/repo.mjs';
 import { syncReadmeIndex } from './lib/readme-index.mjs';
 import { syncDependabot } from './lib/dependabot.mjs';
+import { MODEL_NAME_EXAMPLE, isValidModelEntry } from './lib/model-names.mjs';
 
 const SKILL_NORMALIZE = path.join(REPO_ROOT, '.agents', 'skills', 'ai-commit-trailer', 'scripts', 'normalize.mjs');
+const CHECK_COMMIT_MODELS = path.join(REPO_ROOT, 'scripts', 'check-commit-models.mjs');
 const TODAY = new Date().toISOString().slice(0, 10);
 
 main().catch((error) => {
@@ -206,7 +208,9 @@ function parseArgs(argv) {
   }
 
   if (options.models !== null && !validModelsList(options.models)) {
-    throw new Error('--models expects 1–8 unique "host:model" entries (no spaces around the colon)');
+    throw new Error(
+      `--models expects 1–8 unique "host:model" entries with canonical model names (e.g. Doubao:Kimi K3.2 Flash); no spaces around the colon`,
+    );
   }
 
   if (options.title !== null && (options.title.trim().length < 2 || options.title.trim().length > 80)) {
@@ -327,7 +331,7 @@ async function initTemplate(ask, options) {
   if (!meta.models) {
     const fromAssisted = options.assistedBy?.trim();
     const fallbackModels =
-      options.models ?? (fromAssisted && isValidModelItem(fromAssisted) ? [fromAssisted] : []);
+      options.models ?? (fromAssisted && isValidModelEntry(fromAssisted) ? [fromAssisted] : []);
     if (options.models !== null) {
       meta.models = options.models;
     } else {
@@ -622,6 +626,11 @@ async function openPullRequest(ask, options, answers) {
     throw new Error('commit message failed the trailer check — fix the message and rerun');
   }
 
+  const modelResult = spawnSync('node', [CHECK_COMMIT_MODELS, '--message', messagePath], { stdio: 'inherit' });
+  if (modelResult.status !== 0) {
+    throw new Error('commit message failed the canonical model name check — fix the Assisted-by model name and rerun');
+  }
+
   git(['commit', '-F', messagePath], 'the commit failed (the commit-msg hook may have rejected the message)');
   git(['push', '-u', 'origin', branch], `could not push ${branch}`);
 
@@ -723,8 +732,10 @@ async function resolveTrailers(ask, options) {
     const separator = options.assistedBy.indexOf(':');
     const host = separator > 0 ? options.assistedBy.slice(0, separator) : options.assistedBy;
     const model = separator > 0 ? options.assistedBy.slice(separator + 1) : '';
-    if (!model || !isValidModelItem(`${host}:${model}`)) {
-      throw new Error('--assisted-by expects <host:model> with non-empty host and model');
+    if (!model || !isValidModelEntry(`${host}:${model}`)) {
+      throw new Error(
+        `--assisted-by expects <host:model> with a canonical model display name (e.g. ${MODEL_NAME_EXAMPLE}); no spaces around the colon`,
+      );
     }
     const resolved = spawnSync(
       'node',
@@ -755,6 +766,11 @@ async function resolveTrailers(ask, options) {
   }
 
   const value = model.includes(':') ? model : `${host}:${model}`;
+  if (!isValidModelEntry(value)) {
+    throw new Error(
+      `Assisted-by model "${value}" is not a canonical display name (space-separated Title Case words like ${MODEL_NAME_EXAMPLE})`,
+    );
+  }
   const withModel = spawnSync('node', [SKILL_NORMALIZE, 'detect', '--model', value], {
     stdio: 'pipe',
     encoding: 'utf8',
@@ -855,18 +871,12 @@ async function askDefault(ask, label, fallback) {
   return answer || fallback;
 }
 
-function isValidModelItem(item) {
-  if (typeof item !== 'string' || item.length < 3 || item.length > 100) return false;
-  if (!/^[^:\s][^:]*:\S/.test(item)) return false;
-  return !item.slice(0, item.indexOf(':')).endsWith(' ');
-}
-
 function parseModelsList(raw) {
   return [...new Set(String(raw).split(',').map((item) => item.trim()).filter(Boolean))];
 }
 
 function validModelsList(items) {
-  return Array.isArray(items) && items.length >= 1 && items.length <= 8 && items.every(isValidModelItem);
+  return Array.isArray(items) && items.length >= 1 && items.length <= 8 && items.every(isValidModelEntry);
 }
 
 async function askInitialModels(ask, fallback) {
@@ -884,10 +894,12 @@ async function askInitialModels(ask, fallback) {
 
     if (items.length === 0 || validModelsList(items)) return items;
     if (!process.stdin.isTTY) {
-      throw new Error('Initial build models must be 1–8 unique "host:model" entries');
+      throw new Error(`Initial build models must be 1–8 unique "host:model" entries with canonical model names (e.g. ${MODEL_NAME_EXAMPLE})`);
     }
 
-    console.log('    use 1–8 unique "host:model" entries (e.g. Doubao:Kimi K3.2 Flash), separated by commas');
+    console.log(
+      `    use 1–8 unique "host:model" entries with canonical model names (e.g. Doubao:Kimi K3.2 Flash), separated by commas`,
+    );
   }
 }
 

@@ -465,7 +465,7 @@ Below 1100px `.command-sidebar`, `.stage-hud` and `.market-dock` are `display: n
 - `"style"`: `"isometric"`.
 - `"tags"`: `["game", "isometric", "svg", "tea-garden", "local-first", "react"]` — all lowercase kebab-case matching `^[a-z0-9]+(?:-[a-z0-9]+)*$`, unique.
 - `"stack"`: `["vite", "react", "typescript", "css", "inline-svg"]`.
-- `"models"`: exactly `["WorkBuddy:DeepSeek-V4.1-Flash"]`.
+- `"models"`: exactly `["WorkBuddy:DeepSeek V4.1 Flash"]`.
 - `"source"`: `{ "type": "original" }` with **no `url` key**.
 - `"i18n"`: only `{ "zh": { "title": "...", "description": "..." } }` — no extra keys inside `i18n` or `zh`, both values trimmed with no outer whitespace, Chinese title 2–80 chars and description 20–240 chars describing 城市屋顶 6×6 木框种植床、三种茶苗扦插、喷雾养护与采摘鲜叶、茶叶市集、天色阶段与本地存档. Reference values:
   - `title`: `"Skyline Leafworks 屋顶茶园等距小游戏"`

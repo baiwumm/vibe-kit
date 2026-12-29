@@ -10,6 +10,10 @@
 // DeepSeek (deepseek.com), Kimi (Moonshot AI branding guide), and OpenAI
 // (https://github.com/simple-icons/simple-icons/blob/13.21.0/icons/openai.svg).
 
+import { splitModelEntry } from './model-names.mjs';
+
+export { splitModelEntry };
+
 export const MODEL_BRANDS = Object.freeze({
   openai: Object.freeze({
     label: 'OpenAI',
@@ -36,14 +40,6 @@ export const MODEL_BRANDS = Object.freeze({
     svg: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\"><path fill=\"currentColor\" d=\"M21.765.351C22.998.351 24 1.353 24 2.586S22.998 4.82 21.765 4.82h-1.974c-.15 0-.26-.12-.26-.26V2.586A2.237 2.237 0 0 1 21.765.35M9.41 13.388l8.447-8.377c.16-.16.07-.471-.14-.471h-4.55s-.1.02-.14.06l-9.099 9.029c-.14.14-.35.02-.35-.21V4.81c0-.15-.1-.27-.221-.27H.22c-.12 0-.22.12-.22.27v18.57c0 .15.1.27.22.27h3.137c.12 0 .22-.12.22-.27v-3.79c0-.08.03-.16.08-.21l2.826-2.796c.07-.07.16-.08.241-.03l7.546 5.551a8.9 8.9 0 0 0 4.018 1.493c.12.01.23-.11.23-.27V19.76c0-.14-.08-.25-.19-.26a5.8 5.8 0 0 1-2.355-.942l-6.533-4.73c-.14-.09-.15-.32-.03-.441\"/></svg>",
   }),
 });
-
-// Split an entry on the first colon so models containing ":" later on stay intact.
-export function splitModelEntry(entry) {
-  const text = String(entry ?? '');
-  const index = text.indexOf(':');
-  if (index < 0) return { host: '', model: text.trim() };
-  return { host: text.slice(0, index), model: text.slice(index + 1).trim() };
-}
 
 // Returns the matching MODEL_BRANDS entry (with its key) or null when the model
 // brand has no logo registered yet.

@@ -46,6 +46,12 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node .agents/skills/ai-commit-trailer/scripts/normalize.mjs check --range "$BASE_SHA..HEAD" --require-assisted-by
 
+      - name: Check commit model names
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/check-commit-models.mjs --range "$BASE_SHA..HEAD"
+
       - name: Validate templates
         run: npm run validate
 

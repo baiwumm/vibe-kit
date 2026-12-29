@@ -28,7 +28,7 @@
     "svg"
   ],
   "models": [
-    "DeepSeek Harness:gpt-6.3-astra"
+    "DeepSeek Harness:GPT 6.3 Astra"
   ],
   "source": {
     "type": "original"
