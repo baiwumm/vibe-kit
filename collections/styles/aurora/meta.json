@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "styles",
+  "slug": "aurora",
+  "title": "Aurora — Polar Material System",
+  "description": "A tokenized polar-light design language for fictional scientific interfaces, with spectral color, glass materials, and calm motion.",
+  "i18n": {
+    "zh": {
+      "title": "Aurora — 极光材质系统",
+      "description": "为虚构科学界面打造的令牌化极光设计语言，包含光谱色彩、玻璃材质与静谧动效。"
+    }
+  },
+  "style": "aurora",
+  "tags": [
+    "polar",
+    "glass",
+    "scientific",
+    "tokenized",
+    "dark",
+    "expressive"
+  ],
+  "createdAt": "2026-12-30",
+  "stack": [
+    "html",
+    "css",
+    "javascript"
+  ],
+  "models": [
+    "DeepSeek Harness:Step 5"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b12" />
+    <meta
+      name="description"
+      content="Nivalis Field Archive — an original shared-element motion study for aerial research."
+    />
+    <title>Fluid View Transition — Nivalis Field Archive</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-view="grid">
+    <div class="aurora-field" aria-hidden="true">
+      <span class="aurora-field__veil aurora-field__veil--one"></span>
+      <span class="aurora-field__veil aurora-field__veil--two"></span>
+      <span class="aurora-field__veil aurora-field__veil--three"></span>
+    </div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#archive" aria-label="Nivalis Field Archive, skip to plate index">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M7 27.5c4.8-8.2 8.7-12.3 13-12.3 5.2 0 8.7 5.5 13 5.5" />
+              <path d="M7 20.8c4.8-8.2 8.7-12.3 13-12.3 5.2 0 8.7 5.5 13 5.5" />
+              <path d="M7 34.2c4.8-8.2 8.7-12.3 13-12.3 5.2 0 8.7 5.5 13 5.5" />
+              <circle cx="20" cy="20" r="17.2" />
+            </svg>
+          </span>
+          <span class="brand__type">
+            <span class="brand__name">Nivalis</span>
+            <span class="brand__sub">Aerial field archive</span>
+          </span>
+        </a>
+
+        <div class="topbar__meta">
+          <span class="collection-label">Spatial studies / Vol. 04</span>
+          <span class="mode-chip" id="mode-chip" data-mode="native">
+            <span class="mode-chip__dot" aria-hidden="true"></span>
+            <span id="motion-mode">Native VT</span>
+          </span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro__statement">
+            <p class="eyebrow"><span>Motion study 04</span><span class="eyebrow__rule"></span><span>Shared-element navigation</span></p>
+            <h1 id="page-title">Ground truth,<br /><em>in motion.</em></h1>
+          </div>
+          <div class="intro__side">
+            <p class="intro__copy">
+              A field archive for reading the land from above. Choose a survey plate and follow its shape into the research layer.
+            </p>
+            <div class="controls" aria-label="Archive view controls">
+              <button class="button button--primary" id="view-toggle" type="button" aria-controls="detail-view" aria-expanded="false">
+                <span id="view-toggle-label">Open selected study</span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 10h11M11 6l4 4-4 4" />
+                </svg>
+              </button>
+              <button class="button button--quiet" id="replay" type="button">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16 7.2A6.4 6.4 0 1 0 16.2 13" />
+                  <path d="M16 3.5v4h-4" />
+                </svg>
+                <span>Replay expansion</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="archive-panel" id="archive" aria-label="Nivalis aerial study archive">
+          <div class="archive-toolbar">
+            <div class="archive-toolbar__title">
+              <span class="archive-toolbar__pulse" aria-hidden="true"></span>
+              <span>Plate index</span>
+              <span class="archive-toolbar__count">06 studies</span>
+            </div>
+            <div class="archive-toolbar__meta">
+              <span id="motion-duration">640 ms</span>
+              <span class="archive-toolbar__divider" aria-hidden="true"></span>
+              <span>Shared media / one active plate</span>
+            </div>
+          </div>
+
+          <div class="view view--grid" id="grid-view">
+            <div class="shot-grid" id="shot-grid" role="group" aria-label="Aerial survey plates. Use arrow keys to browse.">
+              <button
+                class="shot-card is-selected"
+                type="button"
+                data-shot="tidal-weave"
+                data-index="01"
+                data-title="Tidal Weave"
+                data-region="Serein Delta"
+                data-coordinates="47°18′N / 08°32′W"
+                data-captured="14 Oct 2031 · 06:42 UTC"
+                data-altitude="3,840 m"
+                data-sensor="12-band multispectral"
+                data-palette="Glacial mint / tidal teal"
+                data-tag="Hydrology"
+                data-description="A braided tidal channel cuts through a young marsh. Repeated sediment edges trace the archive's clearest example of water rewriting a boundary."
+                data-note="The bright filament is a suspended-sediment front, not a riverbank. Compare its curvature with the darker channel memory."
+                style="--card-accent: #a8f4ce; --card-glow: #42d9bd"
+                aria-label="Open study 01, Tidal Weave, Serein Delta"
+                aria-controls="detail-view"
+                aria-expanded="false"
+                tabindex="0"
+              >
+                <span class="shot-card__media" data-shared-media>
+                  <svg class="shot-card__art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="tidal-bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#071f2a" />
+                        <stop offset=".52" stop-color="#0d5c5b" />
+                        <stop offset="1" stop-color="#8bd9ad" />
+                      </linearGradient>
+                      <linearGradient id="tidal-water" x1="0" y1="0" x2="1" y2=".8">
+                        <stop stop-color="#e4ffc1" />
+                        <stop offset=".42" stop-color="#70e4c3" />
+                        <stop offset="1" stop-color="#087084" />
+                      </linearGradient>
+                      <pattern id="tidal-lines" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+                        <path d="M0 12h46M0 31h46" stroke="#d7ffdf" stroke-opacity=".16" />
+                      </pattern>
+                    </defs>
+                    <rect width="800" height="520" fill="url(#tidal-bg)" />
+                    <path d="M-90 502C80 410 60 318 212 272c154-47 176 72 318 9 119-53 176-143 358-119" fill="none" stroke="#062e38" stroke-width="142" stroke-linecap="round" />
+                    <path d="M-90 502C80 410 60 318 212 272c154-47 176 72 318 9 119-53 176-143 358-119" fill="none" stroke="url(#tidal-water)" stroke-width="92" stroke-linecap="round" />
+                    <path d="M-55 479c167-87 152-171 287-211 145-43 190 69 318 4 112-57 168-125 304-113" fill="none" stroke="#efffc9" stroke-opacity=".72" stroke-width="7" stroke-linecap="round" />
+                    <g fill="#0a3439" opacity=".72">
+                      <ellipse cx="126" cy="156" rx="116" ry="52" transform="rotate(-17 126 156)" />
+                      <ellipse cx="346" cy="116" rx="92" ry="38" transform="rotate(12 346 116)" />
+                      <ellipse cx="612" cy="402" rx="144" ry="59" transform="rotate(-12 612 402)" />
+                      <ellipse cx="742" cy="302" rx="98" ry="42" transform="rotate(19 742 302)" />
+                    </g>
+                    <g fill="none" stroke="#c6ffe0" stroke-opacity=".32">
+                      <path d="M-20 84c148-61 242-32 338 8s186 45 294-5 171-54 226-18" />
+                      <path d="M-20 112c148-61 242-32 338 8s186 45 294-5 171-54 226-18" />
+                      <path d="M42 430c124-42 211-14 290 26s166 45 259 2 166-50 235-20" />
+                      <path d="M42 458c124-42 211-14 290 26s166 45 259 2 166-50 235-20" />
+                    </g>
+                    <rect width="800" height="520" fill="url(#tidal-lines)" />
+                  </svg>
+                  <span class="shot-card__wash" aria-hidden="true"></span>
+                  <span class="shot-card__scan" aria-hidden="true"></span>
+                  <span class="shot-card__index" aria-hidden="true">01</span>
+                  <span class="shot-card__open" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M7 6h7v7" /></svg>
+                  </span>
+                </span>
+                <span class="shot-card__body">
+                  <span class="shot-card__meta"><span>Hydrology</span><span>Serein Delta</span></span>
+                  <span class="shot-card__title">Tidal Weave</span>
+                  <span class="shot-card__location">47°18′N / 08°32′W</span>
+                </span>
+              </button>
+
+              <button
+                class="shot-card"
+                type="button"
+                data-shot="cinder-rings"
+                data-index="02"
+                data-title="Cinder Rings"
+                data-region="Orra Caldera"
+                data-coordinates="63°04′N / 19°41′W"
+                data-captured="02 Nov 2031 · 11:08 UTC"
+                data-altitude="4,220 m"
+                data-sensor="Thermal + visible"
+                data-palette="Ember coral / basalt"
+                data-tag="Geomorphology"
+                data-description="Concentric thermal contours gather around a dormant vent. The plate isolates the moment a landscape becomes a record of pressure."
+                data-note="Ring spacing tightens toward the northern rim. The archive treats that compression as a proxy for successive collapse events."
+                style="--card-accent: #ffb59d; --card-glow: #ff6f79"
+                aria-label="Open study 02, Cinder Rings, Orra Caldera"
+                aria-controls="detail-view"
+                aria-expanded="false"
+                tabindex="-1"
+              >
+                <span class="shot-card__media" data-shared-media>
+                  <svg class="shot-card__art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="cinder-bg" cx=".52" cy=".48" r=".72">
+                        <stop stop-color="#532c46" />
+                        <stop offset=".55" stop-color="#271e32" />
+                        <stop offset="1" stop-color="#10151f" />
+                      </radialGradient>
+                      <linearGradient id="cinder-rim" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#ffe0a8" />
+                        <stop offset=".38" stop-color="#ff8e7d" />
+                        <stop offset="1" stop-color="#a84478" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="800" height="520" fill="url(#cinder-bg)" />
+                    <g transform="translate(414 258) rotate(-13)">
+                      <ellipse rx="286" ry="196" fill="none" stroke="#ffad91" stroke-opacity=".16" stroke-width="42" />
+                      <ellipse rx="238" ry="158" fill="none" stroke="url(#cinder-rim)" stroke-opacity=".62" stroke-width="18" />
+                      <ellipse rx="192" ry="124" fill="none" stroke="#ffc39e" stroke-opacity=".46" stroke-width="9" />
+                      <ellipse rx="146" ry="91" fill="#191725" stroke="#f58c80" stroke-opacity=".54" stroke-width="6" />
+                      <ellipse rx="94" ry="55" fill="#0d111a" />
+                      <path d="M-264-40c58-114 180-171 315-164" fill="none" stroke="#ffe8bd" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" />
+                      <path d="M-226 86c81 76 194 101 294 66" fill="none" stroke="#ff718b" stroke-opacity=".45" stroke-width="13" stroke-linecap="round" />
+                    </g>
+                    <g fill="none" stroke="#ffd0b0" stroke-opacity=".24">
+                      <path d="M-40 92 218 32l114 67-202 96Z" />
+                      <path d="m506 352 170-78 132 83-166 99Z" />
+                      <path d="m80 418 126-49 90 63-119 66Z" />
+                    </g>
+                    <g fill="#ffb18f" opacity=".55">
+                      <circle cx="129" cy="331" r="4" /><circle cx="166" cy="356" r="2.5" /><circle cx="676" cy="157" r="3.5" /><circle cx="641" cy="132" r="2" />
+                    </g>
+                  </svg>
+                  <span class="shot-card__wash" aria-hidden="true"></span>
+                  <span class="shot-card__scan" aria-hidden="true"></span>
+                  <span class="shot-card__index" aria-hidden="true">02</span>
+                  <span class="shot-card__open" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M7 6h7v7" /></svg>
+                  </span>
+                </span>
+                <span class="shot-card__body">
+                  <span class="shot-card__meta"><span>Geomorphology</span><span>Orra Caldera</span></span>
+                  <span class="shot-card__title">Cinder Rings</span>
+                  <span class="shot-card__location">63°04′N / 19°41′W</span>
+                </span>
+              </button>
+
+              <button
+                class="shot-card"
+                type="button"
+                data-shot="salt-memory"
+                data-index="03"
+                data-title="Salt Memory"
+                data-region="Serein Basin"
+                data-coordinates="44°52′N / 05°17′E"
+                data-captured="19 Aug 2031 · 05:16 UTC"
+                data-altitude="3,610 m"
+                data-sensor="Polarimetric SAR"
+                data-palette="Halite violet / ice blue"
+                data-tag="Sediment"
+                data-description="Evaporation leaves a geometry of pale basins and violet mineral seams. Each polygon is a temporary ledger of water, wind, and time."
+                data-note="The fractured western cell has no modern inflow. Its edge is an archive of a shoreline that no longer exists."
+                style="--card-accent: #d3c4ff; --card-glow: #9f8cff"
+                aria-label="Open study 03, Salt Memory, Serein Basin"
+                aria-controls="detail-view"
+                aria-expanded="false"
+                tabindex="-1"
+              >
+                <span class="shot-card__media" data-shared-media>
+                  <svg class="shot-card__art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="salt-bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#201d42" />
+                        <stop offset=".5" stop-color="#5d5597" />
+                        <stop offset="1" stop-color="#a5d8df" />
+                      </linearGradient>
+                      <linearGradient id="salt-crust" x1="0" y1="0" x2=".8" y2="1">
+                        <stop stop-color="#f4edff" />
+                        <stop offset=".55" stop-color="#c8c2f0" />
+                        <stop offset="1" stop-color="#7baec9" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="800" height="520" fill="url(#salt-bg)" />
+                    <g transform="rotate(-8 400 260)">
+                      <path d="M-40 74 220 20l88 116-192 144L-40 196Z" fill="#ded8fa" opacity=".82" />
+                      <path d="m116 280 258-82 132 130-230 156L76 386Z" fill="url(#salt-crust)" />
+                      <path d="m506 44 274 96-54 180-284-54Z" fill="#b8b4e7" opacity=".78" />
+                      <path d="m386 424 214-72 166 128-268 76Z" fill="#e7e2ff" opacity=".68" />
+                      <path d="m220 20 88 116-192 144" fill="none" stroke="#fff6d9" stroke-width="5" />
+                      <path d="m116 280 258-82 132 130-230 156L76 386Z" fill="none" stroke="#f8f1ff" stroke-width="4" />
+                      <path d="m374 198 34 286M116 280l390 48M308 416l198-186" fill="none" stroke="#695d9e" stroke-width="3" opacity=".62" />
+                    </g>
+                    <g fill="none" stroke="#e8fbff" stroke-opacity=".42">
+                      <path d="M28 338c96-36 145-23 219 8s127 31 196-2" />
+                      <path d="M474 98c85-28 168-20 252 14" />
+                      <path d="M470 454c85-28 168-20 252 14" />
+                    </g>
+                    <g fill="#fff" opacity=".6">
+                      <circle cx="296" cy="346" r="3" /><circle cx="319" cy="367" r="2" /><circle cx="577" cy="252" r="3" /><circle cx="603" cy="267" r="2" />
+                    </g>
+                  </svg>
+                  <span class="shot-card__wash" aria-hidden="true"></span>
+                  <span class="shot-card__scan" aria-hidden="true"></span>
+                  <span class="shot-card__index" aria-hidden="true">03</span>
+                  <span class="shot-card__open" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M7 6h7v7" /></svg>
+                  </span>
+                </span>
+                <span class="shot-card__body">
+                  <span class="shot-card__meta"><span>Sediment</span><span>Serein Basin</span></span>
+                  <span class="shot-card__title">Salt Memory</span>
+                  <span class="shot-card__location">44°52′N / 05°17′E</span>
+                </span>
+              </button>
+
+              <button
+                class="shot-card"
+                type="button"
+                data-shot="canopy-signal"
+                data-index="04"
+                data-title="Canopy Signal"
+                data-region="Veyr Woodland"
+                data-coordinates="58°21′N / 12°09′E"
+                data-captured="07 Jun 2031 · 09:24 UTC"
+                data-altitude="2,980 m"
+                data-sensor="LiDAR + chlorophyll"
+                data-palette="Fern green / electric lime"
+                data-tag="Ecology"
+                data-description="A mosaic of canopy crowns resolves into a single signal. The plate maps where dense forest gives way to younger, fragmented growth."
+                data-note="Crown overlap is highest along the diagonal corridor. Treat the luminous gaps as survey boundaries, not roads."
+                style="--card-accent: #d5f79b; --card-glow: #75df8d"
+                aria-label="Open study 04, Canopy Signal, Veyr Woodland"
+                aria-controls="detail-view"
+                aria-expanded="false"
+                tabindex="-1"
+              >
+                <span class="shot-card__media" data-shared-media>
+                  <svg class="shot-card__art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="canopy-bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#082a29" />
+                        <stop offset=".52" stop-color="#17614b" />
+                        <stop offset="1" stop-color="#9dbb63" />
+                      </linearGradient>
+                      <radialGradient id="canopy-crown" cx=".36" cy=".3" r=".78">
+                        <stop stop-color="#e0f7a1" />
+                        <stop offset=".38" stop-color="#83d987" />
+                        <stop offset="1" stop-color="#176957" />
+                      </radialGradient>
+                      <pattern id="canopy-grid" width="72" height="72" patternUnits="userSpaceOnUse">
+                        <path d="M72 0H0v72" fill="none" stroke="#dcffd1" stroke-opacity=".08" />
+                      </pattern>
+                    </defs>
+                    <rect width="800" height="520" fill="url(#canopy-bg)" />
+                    <path d="M-70 438 260 20l134 83L74 520Z" fill="#0b3934" opacity=".66" />
+                    <path d="m264 20 408 46-33 153-241-116Z" fill="#b6d87d" opacity=".2" />
+                    <g fill="url(#canopy-crown)">
+                      <circle cx="120" cy="120" r="58" /><circle cx="212" cy="92" r="72" /><circle cx="308" cy="126" r="54" />
+                      <circle cx="92" cy="226" r="66" /><circle cx="198" cy="208" r="80" /><circle cx="300" cy="232" r="62" />
+                      <circle cx="406" cy="112" r="70" /><circle cx="512" cy="158" r="86" /><circle cx="618" cy="104" r="58" />
+                      <circle cx="394" cy="238" r="74" /><circle cx="512" cy="272" r="66" /><circle cx="626" cy="222" r="82" />
+                      <circle cx="180" cy="352" r="76" /><circle cx="290" cy="334" r="58" /><circle cx="398" cy="382" r="88" />
+                      <circle cx="520" cy="398" r="72" /><circle cx="650" cy="348" r="64" /><circle cx="720" cy="236" r="48" />
+                    </g>
+                    <g fill="#0a4b42" opacity=".78">
+                      <circle cx="166" cy="148" r="24" /><circle cx="258" cy="238" r="31" /><circle cx="470" cy="170" r="27" />
+                      <circle cx="576" cy="274" r="34" /><circle cx="348" cy="376" r="25" /><circle cx="654" cy="116" r="21" />
+                    </g>
+                    <g fill="none" stroke="#efffc7" stroke-opacity=".5">
+                      <circle cx="198" cy="208" r="91" /><circle cx="512" cy="272" r="77" /><circle cx="398" cy="382" r="99" />
+                    </g>
+                    <rect width="800" height="520" fill="url(#canopy-grid)" />
+                  </svg>
+                  <span class="shot-card__wash" aria-hidden="true"></span>
+                  <span class="shot-card__scan" aria-hidden="true"></span>
+                  <span class="shot-card__index" aria-hidden="true">04</span>
+                  <span class="shot-card__open" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M7 6h7v7" /></svg>
+                  </span>
+                </span>
+                <span class="shot-card__body">
+                  <span class="shot-card__meta"><span>Ecology</span><span>Veyr Woodland</span></span>
+                  <span class="shot-card__title">Canopy Signal</span>
+                  <span class="shot-card__location">58°21′N / 12°09′E</span>
+                </span>
+              </button>
+
+              <button
+                class="shot-card"
+                type="button"
+                data-shot="blue-hour-delta"
+                data-index="05"
+                data-title="Blue Hour Delta"
+                data-region="Ilyr Estuary"
+                data-coordinates="69°37′N / 14°02′E"
+                data-captured="23 Jan 2032 · 15:51 UTC"
+                data-altitude="4,060 m"
+                data-sensor="Low-light multispectral"
+                data-palette="Hour blue / ion violet"
+                data-tag="Coastal"
+                data-description="A low-light delta divides into silver tributaries. The plate captures the brief interval when ice, water, and sediment share one tonal field."
+                data-note="The brightest branches are open water. Darker braids indicate ice cover and should be read as seasonal state, elevation, or shadow."
+                style="--card-accent: #a9d7ff; --card-glow: #7c8cff"
+                aria-label="Open study 05, Blue Hour Delta, Ilyr Estuary"
+                aria-controls="detail-view"
+                aria-expanded="false"
+                tabindex="-1"
+              >
+                <span class="shot-card__media" data-shared-media>
+                  <svg class="shot-card__art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="delta-bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#101b3d" />
+                        <stop offset=".54" stop-color="#294b83" />
+                        <stop offset="1" stop-color="#8a76bb" />
+                      </linearGradient>
+                      <linearGradient id="delta-water" x1="0" y1="1" x2="1" y2="0">
+                        <stop stop-color="#d9f5ff" />
+                        <stop offset=".48" stop-color="#82c9ed" />
+                        <stop offset="1" stop-color="#7775d8" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="800" height="520" fill="url(#delta-bg)" />
+                    <path d="M-40 520C96 430 117 342 238 286c102-47 186-9 274-70 89-62 126-151 328-172" fill="none" stroke="#122542" stroke-width="116" stroke-linecap="round" />
+                    <path d="M-40 520C96 430 117 342 238 286c102-47 186-9 274-70 89-62 126-151 328-172" fill="none" stroke="url(#delta-water)" stroke-width="64" stroke-linecap="round" />
+                    <g fill="none" stroke="url(#delta-water)" stroke-linecap="round">
+                      <path d="M238 286c-18-91 10-166 90-236" stroke-width="24" />
+                      <path d="M322 274c62-70 80-148 72-246" stroke-width="18" />
+                      <path d="M512 216c-22-78 4-142 70-194" stroke-width="22" />
+                      <path d="M422 310c116-12 209-54 300-130" stroke-width="16" />
+                      <path d="M238 286c-94-24-166-4-246 50" stroke-width="14" />
+                    </g>
+                    <g fill="#d8eaff" opacity=".54">
+                      <path d="m72 118 116-42 70 76-128 50Z" /><path d="m438 62 122 22 18 100-144-22Z" />
+                      <path d="m520 386 146-52 92 82-154 70Z" /><path d="m78 386 116-32 58 92-138 34Z" />
+                    </g>
+                    <g fill="none" stroke="#d9f5ff" stroke-opacity=".3">
+                      <path d="M20 62c124 20 209 1 298-31s190-40 278-8" />
+                      <path d="M442 470c111 19 218-4 338-49" />
+                    </g>
+                  </svg>
+                  <span class="shot-card__wash" aria-hidden="true"></span>
+                  <span class="shot-card__scan" aria-hidden="true"></span>
+                  <span class="shot-card__index" aria-hidden="true">05</span>
+                  <span class="shot-card__open" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M7 6h7v7" /></svg>
+                  </span>
+                </span>
+                <span class="shot-card__body">
+                  <span class="shot-card__meta"><span>Coastal</span><span>Ilyr Estuary</span></span>
+                  <span class="shot-card__title">Blue Hour Delta</span>
+                  <span class="shot-card__location">69°37′N / 14°02′E</span>
+                </span>
+              </button>
+
+              <button
+                class="shot-card"
+                type="button"
+                data-shot="ember-fields"
+                data-index="06"
+                data-title="Ember Fields"
+                data-region="Calder Plain"
+                data-coordinates="38°46′N / 06°55′W"
+                data-captured="28 Sep 2031 · 16:33 UTC"
+                data-altitude="3,240 m"
+                data-sensor="Visible + near-infrared"
+                data-palette="Harvest gold / dusk rose"
+                data-tag="Land use"
+                data-description="Harvest plots form a warm patchwork against dark volcanic soil. The plate reads as both an agricultural map and an abstract score."
+                data-note="Parallel rows in the eastern plots follow an older boundary system. The mismatch is useful when comparing cadastral layers."
+                style="--card-accent: #ffd39d; --card-glow: #ff9b7d"
+                aria-label="Open study 06, Ember Fields, Calder Plain"
+                aria-controls="detail-view"
+                aria-expanded="false"
+                tabindex="-1"
+              >
+                <span class="shot-card__media" data-shared-media>
+                  <svg class="shot-card__art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="ember-bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#3b2431" />
+                        <stop offset=".52" stop-color="#8f4d4b" />
+                        <stop offset="1" stop-color="#d59b62" />
+                      </linearGradient>
+                      <pattern id="ember-rows" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(17)">
+                        <path d="M0 4h18" stroke="#4b2d36" stroke-opacity=".34" stroke-width="3" />
+                      </pattern>
+                    </defs>
+                    <rect width="800" height="520" fill="url(#ember-bg)" />
+                    <g transform="rotate(-7 400 260)" stroke="#3b2632" stroke-width="7">
+                      <path d="M-30 40 206-20l78 146L46 188Z" fill="#e7b46c" />
+                      <path d="m206-20 218 26 20 166-160-46Z" fill="#b95f62" />
+                      <path d="m424 6 214 70-74 146-140-50Z" fill="#f0c987" />
+                      <path d="m46 188 208-22 50 156-218 24Z" fill="#cc7b67" />
+                      <path d="m254 166 190-20 40 190-180 26Z" fill="#e3a65f" />
+                      <path d="m444 146 140 76 36 174-176-60Z" fill="#9f5361" />
+                      <path d="m46 346 208-24 50 190-218 26Z" fill="#efca89" />
+                      <path d="m254 322 190-20 40 210-180 24Z" fill="#bd6864" />
+                      <path d="m444 302 140 76 36 174-176-60Z" fill="#dda26c" />
+                    </g>
+                    <path d="m206-20 78 146-30 20-78-146Z" fill="#f8dda2" opacity=".7" />
+                    <path d="m254 166 190-20 40 190-20 2-40-174-170 18Z" fill="#ffe0a3" opacity=".55" />
+                    <rect x="206" y="-20" width="438" height="560" fill="url(#ember-rows)" transform="rotate(-7 400 260)" />
+                    <path d="M-20 278c152-52 260-42 390 4s270 38 454-24" fill="none" stroke="#432b36" stroke-width="16" />
+                    <path d="M-20 278c152-52 260-42 390 4s270 38 454-24" fill="none" stroke="#f6d79d" stroke-opacity=".58" stroke-width="3" />
+                  </svg>
+                  <span class="shot-card__wash" aria-hidden="true"></span>
+                  <span class="shot-card__scan" aria-hidden="true"></span>
+                  <span class="shot-card__index" aria-hidden="true">06</span>
+                  <span class="shot-card__open" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M7 6h7v7" /></svg>
+                  </span>
+                </span>
+                <span class="shot-card__body">
+                  <span class="shot-card__meta"><span>Land use</span><span>Calder Plain</span></span>
+                  <span class="shot-card__title">Ember Fields</span>
+                  <span class="shot-card__location">38°46′N / 06°55′W</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <article class="view view--detail" id="detail-view" aria-labelledby="detail-title" hidden>
+            <div class="detail-media" id="detail-media" data-shared-media>
+              <div class="detail-art" id="detail-art" aria-hidden="true"></div>
+              <span class="detail-media__wash" aria-hidden="true"></span>
+              <span class="detail-media__scan" aria-hidden="true"></span>
+              <div class="detail-media__caption">
+                <span id="detail-media-index">Study 01</span>
+                <span id="detail-media-region">Serein Delta</span>
+              </div>
+              <span class="detail-media__reticle" aria-hidden="true"></span>
+            </div>
+            <div class="detail-copy">
+              <div class="detail-copy__top">
+                <span class="detail-copy__index" id="detail-index">Study 01 / 06</span>
+                <button class="icon-button" id="close-detail" type="button" aria-label="Close study and return to grid">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
+                </button>
+              </div>
+              <p class="detail-copy__tag" id="detail-tag">Hydrology</p>
+              <h2 id="detail-title" tabindex="-1">Tidal Weave</h2>
+              <p class="detail-copy__description" id="detail-description"></p>
+              <dl class="detail-facts">
+                <div><dt>Region</dt><dd id="detail-region"></dd></div>
+                <div><dt>Coordinates</dt><dd id="detail-coordinates"></dd></div>
+                <div><dt>Captured</dt><dd id="detail-captured"></dd></div>
+                <div><dt>Altitude</dt><dd id="detail-altitude"></dd></div>
+                <div><dt>Sensor</dt><dd id="detail-sensor"></dd></div>
+                <div><dt>Palette</dt><dd id="detail-palette"></dd></div>
+              </dl>
+              <div class="research-note">
+                <span class="research-note__label">Research note</span>
+                <p id="detail-note"></p>
+              </div>
+              <p class="detail-copy__hint"><kbd>Esc</kbd> returns to the plate index. All archive data is fictional.</p>
+            </div>
+          </article>
+
+          <div class="stage-footer" aria-label="Keyboard shortcuts">
+            <span class="stage-footer__shortcut stage-footer__shortcut--browse"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Browse</span>
+            <span class="stage-footer__shortcut"><kbd>Enter</kbd> Open</span>
+            <span class="stage-footer__shortcut"><kbd>Esc</kbd> Grid</span>
+            <span class="stage-footer__shortcut"><kbd>R</kbd> Replay</span>
+            <span class="stage-footer__note">One plate. Two contexts. Continuous shape.</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span>Nivalis Field Archive · Fictional survey collection</span>
+        <span>Original SVG plates / Static motion specimen</span>
+      </footer>
+    </div>
+
+    <p class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="noscript">Enable JavaScript to explore the shared-element archive transition.</p></noscript>
+    <script src="./script.js"></script>
+  </body>
+</html>

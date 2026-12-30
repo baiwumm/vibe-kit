@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "styles",
+  "slug": "playful",
+  "title": "Ruckus Lab — Playful Workshop System",
+  "description": "A kinetic color-block design language for fictional creative workshops, with bold type, chunky shapes, playful components, and clear motion rules.",
+  "i18n": {
+    "zh": {
+      "title": "Ruckus Lab — 趣味创意工作坊系统",
+      "description": "为虚构创意工作坊打造的动态色块设计语言：大胆字体、厚实形状、趣味组件与清晰的动效规则。"
+    }
+  },
+  "style": "playful",
+  "tags": [
+    "playful",
+    "color-block",
+    "kinetic",
+    "workshops",
+    "design-system",
+    "education",
+    "interactive",
+    "motion"
+  ],
+  "createdAt": "2026-12-30",
+  "stack": [
+    "html",
+    "css",
+    "javascript"
+  ],
+  "models": [
+    "DeepSeek Harness:Step 5"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

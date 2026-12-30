@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "monogram-growth-dashboard",
+  "title": "Monogram Growth Dashboard",
+  "description": "A calm, editorial growth dashboard for an independent design studio, with animated metrics and an explorable revenue chart.",
+  "category": "dashboard",
+  "style": "minimal",
+  "tags": [
+    "analytics",
+    "dashboard",
+    "revenue",
+    "studio",
+    "data-visualization",
+    "svg",
+    "minimal"
+  ],
+  "i18n": {
+    "zh": {
+      "title": "Monogram 增长看板",
+      "description": "为独立设计工作室打造的沉静编辑风增长看板，带动画指标、可探索营收图表与多渠道分析。"
+    }
+  },
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "license": "MIT",
+  "source": {
+    "type": "original"
+  },
+  "models": [
+    "DeepSeek Harness:Step 5"
+  ],
+  "stack": [
+    "html",
+    "css",
+    "javascript"
+  ],
+  "createdAt": "2026-12-30"
+}

@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en" class="no-js" data-motion="running">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ruckus Lab is an original playful design-system specimen for fictional creative workshops, with kinetic type, color blocking, and accessible component states.">
+    <meta name="theme-color" content="#FFF8E9">
+    <title>Ruckus Lab — Playful Workshop System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="container site-header__inner">
+        <a class="brand" href="#top" aria-label="Ruckus Lab, back to top">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" focusable="false">
+              <path d="M24 2 29.4 16.2 43.4 10.6 35.4 24 46.4 31.2 31.2 33.2 31.8 47.6 24 36.4 14.6 46.6 16.4 31.4 1.8 28.2 15.2 21.2 8.2 7.4 21.2 15.2Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand__name">Ruckus<span>Lab</span></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Style sections">
+          <a href="#palette">Palette</a>
+          <a href="#type">Type</a>
+          <a href="#motion">Motion</a>
+          <a href="#components">Components</a>
+        </nav>
+
+        <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pause decorative motion" data-enhance disabled>
+          <span class="motion-toggle__dot" aria-hidden="true"></span>
+          <span class="motion-toggle__label">Motion: on</span>
+        </button>
+      </div>
+    </header>
+
+    <noscript>
+      <p class="noscript-note">JavaScript is off. The full specimen remains visible and interactive helpers are disabled.</p>
+    </noscript>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">
+              <span class="eyebrow__dot" aria-hidden="true"></span>
+              A playful design system for curious humans
+            </p>
+            <h1 class="hero-title" id="hero-title">
+              <span class="hero-title__line">Make room</span>
+              <span class="hero-title__line hero-title__line--indent">for <span class="hero-title__word">messy</span></span>
+              <span class="hero-title__line">ideas.</span>
+            </h1>
+            <p class="hero__intro">Ruckus Lab is a fictional workshop studio for big questions, wobbly first drafts, and the excellent stuff that happens when you stop guessing and start making.</p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#palette">
+                Explore the system
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="button button--ghost" href="#components">Meet the components</a>
+            </div>
+            <ul class="hero__facts" aria-label="System facts">
+              <li><strong>12</strong><span>flat colors</span></li>
+              <li><strong>8pt</strong><span>visual rhythm</span></li>
+              <li><strong>0</strong><span>bored buttons</span></li>
+            </ul>
+          </div>
+
+          <div class="hero__play">
+            <button class="hero-stage" id="hero-play" type="button" aria-label="Spin the workshop shapes" aria-describedby="play-message" data-enhance disabled>
+              <span class="stage-card stage-card--back" aria-hidden="true"></span>
+              <span class="stage-card stage-card--middle" aria-hidden="true"></span>
+              <span class="stage-card stage-card--front" aria-hidden="true">
+                <span class="stage-card__label">Workshop no. 05</span>
+                <span class="stage-card__big">Good<br>weird<br>ideas.</span>
+                <span class="stage-card__footer">Made to be tried</span>
+              </span>
+              <span class="stage-spark" aria-hidden="true">
+                <svg viewBox="0 0 100 100" focusable="false">
+                  <path d="M50 2 60 33 88 12 67 40 98 50 67 60 88 88 60 67 50 98 40 67 12 88 33 60 2 50 33 40 12 12 40 33Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="stage-ticket" aria-hidden="true">Try · Tinker · Repeat</span>
+              <span class="stage-hint">Give it a spin <span aria-hidden="true">↻</span></span>
+            </button>
+            <p class="play-message" id="play-message" aria-live="polite">Go on. The shapes can take it.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" role="img" aria-label="Draw. Build. Wonder. Repeat.">
+        <span class="sr-only">Draw. Build. Wonder. Repeat.</span>
+        <div class="marquee__track" aria-hidden="true">
+          <div class="marquee__group">
+            <span>Draw</span><span class="marquee__star">✳</span>
+            <span>Build</span><span class="marquee__star">✳</span>
+            <span>Wonder</span><span class="marquee__star">✳</span>
+            <span>Repeat</span><span class="marquee__star">✳</span>
+          </div>
+          <div class="marquee__group">
+            <span>Draw</span><span class="marquee__star">✳</span>
+            <span>Build</span><span class="marquee__star">✳</span>
+            <span>Wonder</span><span class="marquee__star">✳</span>
+            <span>Repeat</span><span class="marquee__star">✳</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section palette" id="palette" aria-labelledby="palette-title">
+        <div class="container">
+          <header class="section-heading">
+            <p class="section-index">01 / Color</p>
+            <h2 class="section-title" id="palette-title">Loud colors.<br><span class="text-grape">Clear jobs.</span></h2>
+            <p class="section-summary">Twelve flat colors, one ink outline. Bright fields do the wayfinding; quiet paper gives every idea room to land.</p>
+          </header>
+
+          <div class="swatch-grid" aria-label="Playful color palette">
+            <button class="swatch swatch--ink" type="button" data-copy="#24213B" data-color-name="Ink" aria-label="Copy Ink color #24213B" data-enhance disabled>
+              <span class="swatch__top"><span class="swatch__name">Ink</span><span class="swatch__action" aria-hidden="true">Copy</span></span>
+              <span class="swatch__hex">#24213B</span>
+            </button>
+            <button class="swatch swatch--paper" type="button" data-copy="#FFF8E9" data-color-name="Paper" aria-label="Copy Paper color #FFF8E9" data-enhance disabled>
+              <span class="swatch__top"><span class="swatch__name">Paper</span><span class="swatch__action" aria-hidden="true">Copy</span></span>
+              <span class="swatch__hex">#FFF8E9</span>
+            </button>
+            <button class="swatch swatch--canvas" type="button" data-copy="#F1EBDD" data-color-name="Canvas" aria-label="Copy Canvas color #F1EBDD" data-enhance disabled>
+              <span class="swatch__top"><span class="swatch__name">Canvas</span><span class="swatch__action" aria-hidden="true">Copy</span></span>
+              <span class="swatch__hex">#F1EBDD</span>
+            </button>
+            <button class="swatch swatch--lime" type="button" data-copy="#D9F45B" data-color-name="Lime" aria-label="Copy Lime color #D9F45B" data-enhance disabled>
+              <span class="swatch__top"><span class="swatch__name">Lime</span><span class="swatch__action" aria-hidden="true">Copy</span></span>
+              <span class="swatch__hex">#D9F45B</span>
+            </button>
+            <button class="swatch swatch--coral" type="button" data-copy="#FF705C" data-color-name="Coral" aria-label="Copy Coral color #FF705C" data-enhance disabled>
+              <span class="swatch__top"><span class="swatch__name">Coral</span><span class="swatch__action" aria-hidden="true">Copy</span></span>
+              <span class="swatch__hex">#FF705C</span>
+            </button>
+            <button class="swatch swatch--sky" type="button" data-copy="#67CBE8" data-color-name="Sky" aria-label="Copy Sky color #67CBE8" data-enhance disabled>
+              <span class="swatch__top"><span class="swatch__name">Sky</span><span class="swatch__action" aria-hidden="true">Copy</span></span>
+              <span class="swatch__hex">#67CBE8</span>
+            </button>
+            <button class="swatch swatch--grape" type="button" data-copy="#5B3BE3" data-color-name="Grape" aria-label="Copy Grape color #5B3BE3" data-enhance disabled>
+              <span class="swatch__top"><span class="swatch__name">Grape</span><span class="swatch__action" aria-hidden="true">Copy</span></span>
+              <span class="swatch__hex">#5B3BE3</span>
+            </button>
+            <button class="swatch swatch--pink" type="button" data-copy="#FFA6C9" data-color-name="Pink" aria-label="Copy Pink color #FFA6C9" data-enhance disabled>
+              <span class="swatch__top"><span class="swatch__name">Pink</span><span class="swatch__action" aria-hidden="true">Copy</span></span>
+              <span class="swatch__hex">#FFA6C9</span>
+            </button>
+            <button class="swatch swatch--sun" type="button" data-copy="#FFD34E" data-color-name="Sun" aria-label="Copy Sun color #FFD34E" data-enhance disabled>
+              <span class="swatch__top"><span class="swatch__name">Sun</span><span class="swatch__action" aria-hidden="true">Copy</span></span>
+              <span class="swatch__hex">#FFD34E</span>
+            </button>
+            <button class="swatch swatch--muted" type="button" data-copy="#625E76" data-color-name="Muted" aria-label="Copy Muted color #625E76" data-enhance disabled>
+              <span class="swatch__top"><span class="swatch__name">Muted</span><span class="swatch__action" aria-hidden="true">Copy</span></span>
+              <span class="swatch__hex">#625E76</span>
+            </button>
+            <button class="swatch swatch--green" type="button" data-copy="#25745A" data-color-name="Green" aria-label="Copy Green color #25745A" data-enhance disabled>
+              <span class="swatch__top"><span class="swatch__name">Green</span><span class="swatch__action" aria-hidden="true">Copy</span></span>
+              <span class="swatch__hex">#25745A</span>
+            </button>
+            <button class="swatch swatch--red" type="button" data-copy="#A53445" data-color-name="Red" aria-label="Copy Red color #A53445" data-enhance disabled>
+              <span class="swatch__top"><span class="swatch__name">Red</span><span class="swatch__action" aria-hidden="true">Copy</span></span>
+              <span class="swatch__hex">#A53445</span>
+            </button>
+          </div>
+          <p class="status-line" id="copy-status" role="status" aria-live="polite"></p>
+
+          <div class="pairing-grid" aria-label="Safe color pairings">
+            <article class="pairing-card pairing-card--sun">
+              <span class="pairing-card__label">Sunny side up</span>
+              <strong>Ink on sun</strong>
+              <span class="pairing-card__ratio">10.83:1 contrast</span>
+            </article>
+            <article class="pairing-card pairing-card--lime">
+              <span class="pairing-card__label">Fresh cut</span>
+              <strong>Ink on lime</strong>
+              <span class="pairing-card__ratio">12.57:1 contrast</span>
+            </article>
+            <article class="pairing-card pairing-card--grape">
+              <span class="pairing-card__label">Grape pop</span>
+              <strong>Paper on grape</strong>
+              <span class="pairing-card__ratio">6.24:1 contrast</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section type-section" id="type" aria-labelledby="type-title">
+        <div class="container">
+          <header class="section-heading">
+            <p class="section-index">02 / Type</p>
+            <h2 class="section-title" id="type-title">Type that<br>takes up <span class="type-outline">space.</span></h2>
+            <p class="section-summary">A heavyweight system voice up front, a friendly system sans for reading, and a monospace label for the useful bits.</p>
+          </header>
+
+          <div class="type-grid">
+            <article class="type-card type-card--display">
+              <p class="specimen-label">Display / 900 / uppercase</p>
+              <p class="type-card__display">Play is<br>the plan.</p>
+              <div class="type-card__meta">
+                <span>Arial Black · Helvetica Neue · Arial</span>
+                <span>clamp(2.75rem, 5.6vw, 5.25rem)</span>
+              </div>
+            </article>
+            <article class="type-card type-card--body">
+              <p class="specimen-label">Body / 500 / 1.65</p>
+              <h3>Room for a second draft.</h3>
+              <p>Good workshops make space for questions, happy accidents, and the sentence you cross out before writing the better one.</p>
+              <div class="type-card__meta"><span>System sans · 17px</span><span>Maximum 65 characters</span></div>
+            </article>
+            <article class="type-card type-card--label">
+              <p class="specimen-label">Label / 700 / 0.12em</p>
+              <p class="type-card__label-sample">Try something<br>surprisingly small.</p>
+              <div class="type-card__meta"><span>System mono · 12px</span><span>Uppercase only</span></div>
+            </article>
+            <article class="type-card type-card--quote">
+              <p class="specimen-label">Voice / warm + specific</p>
+              <blockquote>“What if the wobbly one is the one that flies?”</blockquote>
+              <div class="type-card__meta"><span>Workshop wall wisdom</span><span>Fictional, naturally</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shape-section" id="shape" aria-labelledby="shape-title">
+        <div class="container">
+          <header class="section-heading">
+            <p class="section-index">03 / Shape + rhythm</p>
+            <h2 class="section-title" id="shape-title">Chunky<br>by nature.</h2>
+            <p class="section-summary">Soft corners keep the energy friendly. Strong ink edges and honest offset shadows keep the play legible.</p>
+          </header>
+
+          <div class="shape-grid">
+            <article class="foundation-card">
+              <p class="specimen-label">Radius / four jobs</p>
+              <h3>Soft, not soggy.</h3>
+              <div class="radius-specimen" aria-hidden="true">
+                <span class="radius-specimen__shape radius-specimen__shape--square">0</span>
+                <span class="radius-specimen__shape radius-specimen__shape--soft">12</span>
+                <span class="radius-specimen__shape radius-specimen__shape--chunky">24</span>
+                <span class="radius-specimen__shape radius-specimen__shape--pill">∞</span>
+              </div>
+              <dl class="foundation-list">
+                <div><dt>Square</dt><dd>Editorial blocks</dd></div>
+                <div><dt>Soft</dt><dd>Inputs and small tiles</dd></div>
+                <div><dt>Chunky</dt><dd>Cards and panels</dd></div>
+                <div><dt>Pill</dt><dd>Tags and controls</dd></div>
+              </dl>
+            </article>
+
+            <article class="foundation-card foundation-card--sky">
+              <p class="specimen-label">Border + depth / 3px</p>
+              <h3>A little weight.</h3>
+              <div class="depth-specimen" aria-hidden="true">
+                <span class="depth-specimen__back"></span>
+                <span class="depth-specimen__middle"></span>
+                <span class="depth-specimen__front">Nice<br>weight.</span>
+              </div>
+              <dl class="foundation-list">
+                <div><dt>Strong</dt><dd>3px solid ink</dd></div>
+                <div><dt>Fine</dt><dd>2px solid ink</dd></div>
+                <div><dt>Hard</dt><dd>6 × 6 × 0 ink</dd></div>
+                <div><dt>Large</dt><dd>10 × 10 × 0 ink</dd></div>
+              </dl>
+            </article>
+
+            <article class="foundation-card foundation-card--pink">
+              <p class="specimen-label">Spacing / 8pt rhythm</p>
+              <h3>Space to fidget.</h3>
+              <div class="spacing-specimen" aria-hidden="true">
+                <span style="--bar-size: 8px"></span>
+                <span style="--bar-size: 16px"></span>
+                <span style="--bar-size: 24px"></span>
+                <span style="--bar-size: 32px"></span>
+                <span style="--bar-size: 48px"></span>
+                <span style="--bar-size: 64px"></span>
+                <span style="--bar-size: 96px"></span>
+              </div>
+              <div class="spacing-specimen__labels" aria-hidden="true"><span>8</span><span>16</span><span>24</span><span>32</span><span>48</span><span>64</span><span>96</span></div>
+              <dl class="foundation-list">
+                <div><dt>Inside</dt><dd>16–24px</dd></div>
+                <div><dt>Between</dt><dd>24–48px</dd></div>
+                <div><dt>Sections</dt><dd>72–128px</dd></div>
+                <div><dt>Container</dt><dd>1320px maximum</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <div class="grid-note">
+            <div class="grid-note__copy">
+              <p class="specimen-label">Desktop grid</p>
+              <h3>Twelve columns.<br>Plenty of possibility.</h3>
+            </div>
+            <div class="grid-note__visual" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="grid-note__meta">24px gutters<br>Responsive at 900px<br>Single column at 620px</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section motion-section" id="motion" aria-labelledby="motion-title">
+        <div class="container">
+          <header class="section-heading section-heading--dark">
+            <p class="section-index">04 / Motion</p>
+            <h2 class="section-title" id="motion-title">Move with<br><span class="text-pink">intent.</span></h2>
+            <p class="section-summary">No spring library. No endless bouncing. Just named moves, short durations, and a clear reason to wiggle.</p>
+          </header>
+
+          <div class="motion-grid">
+            <article class="motion-card">
+              <div class="motion-card__demo" aria-hidden="true"><span class="motion-card__shape motion-card__shape--nudge"></span></div>
+              <p class="specimen-label">01 / Nudge</p>
+              <h3>A small “yes.”</h3>
+              <p>Hover, press, and tab changes. Two pixels is enough to confirm the target.</p>
+              <code>160ms · cubic-bezier(.22, 1, .36, 1)</code>
+            </article>
+            <article class="motion-card">
+              <div class="motion-card__demo" aria-hidden="true"><span class="motion-card__shape motion-card__shape--pop"></span></div>
+              <p class="specimen-label">02 / Pop</p>
+              <h3>Tiny celebration.</h3>
+              <p>Completion feedback with a controlled overshoot. One pop, then stillness.</p>
+              <code>280ms · cubic-bezier(.34, 1.56, .64, 1)</code>
+            </article>
+            <article class="motion-card">
+              <div class="motion-card__demo" aria-hidden="true"><span class="motion-card__shape motion-card__shape--drift"></span></div>
+              <p class="specimen-label">03 / Drift</p>
+              <h3>Quiet background life.</h3>
+              <p>Slow decorative movement, always pausable and never required to understand the page.</p>
+              <code>8s · cubic-bezier(.45, 0, .55, 1)</code>
+            </article>
+          </div>
+
+          <div class="motion-lab">
+            <div class="motion-lab__copy">
+              <p class="specimen-label">Try the grammar</p>
+              <h3>Pick a move.</h3>
+              <p id="motion-demo-description">Nudge shifts the shape two pixels, then settles. Use it for hover, press, and selection feedback.</p>
+            </div>
+            <div class="motion-lab__controls" role="group" aria-label="Choose a motion demonstration">
+              <button class="motion-choice" type="button" data-motion-demo="nudge" aria-pressed="true" data-enhance disabled>Nudge</button>
+              <button class="motion-choice" type="button" data-motion-demo="pop" aria-pressed="false" data-enhance disabled>Pop</button>
+              <button class="motion-choice" type="button" data-motion-demo="drift" aria-pressed="false" data-enhance disabled>Drift</button>
+            </div>
+            <div class="motion-preview" id="motion-preview" data-demo="nudge">
+              <span class="motion-preview__shape" aria-hidden="true"></span>
+              <p class="motion-preview__caption" id="motion-preview-caption">Nudge · 160ms</p>
+            </div>
+            <p class="sr-only" id="motion-demo-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section components-section" id="components" aria-labelledby="components-title">
+        <div class="container">
+          <header class="section-heading">
+            <p class="section-index">05 / Components</p>
+            <h2 class="section-title" id="components-title">Serious<br>about play.</h2>
+            <p class="section-summary">Friendly surfaces, unmistakable states, and keyboard behavior built in from the first sketch.</p>
+          </header>
+
+          <div class="component-top-grid">
+            <article class="component-card button-lab">
+              <p class="specimen-label">Buttons / states</p>
+              <h3>Made to be pressed.</h3>
+              <div class="button-row">
+                <button class="button button--primary" type="button" data-button-demo="Primary" data-enhance disabled>Save my spot</button>
+                <button class="button button--secondary" type="button" data-button-demo="Secondary" data-enhance disabled>Add a sticker</button>
+                <button class="button button--ghost" type="button" data-button-demo="Ghost" data-enhance disabled>Peek inside</button>
+                <button class="button button--primary" type="button" disabled>Sold out</button>
+              </div>
+              <div class="state-notes">
+                <span><span class="state-dot state-dot--hover" aria-hidden="true"></span>Hover: lift 2px</span>
+                <span><span class="state-dot state-dot--active" aria-hidden="true"></span>Active: press in</span>
+                <span><span class="state-dot state-dot--focus" aria-hidden="true"></span>Focus: 4px ring</span>
+              </div>
+              <div class="status-chips" aria-label="Status examples">
+                <span class="status-chip status-chip--success"><span aria-hidden="true">✓</span> Idea saved</span>
+                <span class="status-chip status-chip--error"><span aria-hidden="true">!</span> Try again</span>
+                <span class="status-chip status-chip--neutral"><span aria-hidden="true">↻</span> In progress</span>
+              </div>
+              <p class="component-status" id="button-status" role="status" aria-live="polite">Press a button to see its state announced.</p>
+            </article>
+
+            <article class="component-card badge-card">
+              <p class="specimen-label">Badge builder / local only</p>
+              <h3>Name your big idea.</h3>
+              <form id="badge-form" novalidate>
+                <div class="field">
+                  <label for="invention-name">Invention name</label>
+                  <input id="invention-name" name="invention" type="text" maxlength="24" placeholder="The Wobble-O-Matic" autocomplete="off" spellcheck="false" aria-describedby="invention-help invention-error" data-enhance disabled required>
+                  <p class="field-help" id="invention-help">Up to 24 characters. It stays in this browser.</p>
+                  <p class="field-error" id="invention-error" hidden>Give your invention a name first.</p>
+                </div>
+                <fieldset class="color-fieldset">
+                  <legend>Pick a badge color</legend>
+                  <div class="color-options">
+                    <label class="color-option color-option--lime">
+                      <input type="radio" name="badge-color" value="lime" checked data-enhance disabled>
+                      <span>Lime</span>
+                    </label>
+                    <label class="color-option color-option--coral">
+                      <input type="radio" name="badge-color" value="coral" data-enhance disabled>
+                      <span>Coral</span>
+                    </label>
+                    <label class="color-option color-option--sky">
+                      <input type="radio" name="badge-color" value="sky" data-enhance disabled>
+                      <span>Sky</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <button class="button button--primary" type="submit" data-enhance disabled>Make my badge</button>
+                <p class="form-status" id="badge-status" role="status" aria-live="polite"></p>
+              </form>
+              <div class="badge-preview" id="badge-preview" data-color="lime">
+                <span class="badge-preview__spark" aria-hidden="true">✳</span>
+                <span class="badge-preview__label">Fresh idea</span>
+                <strong id="badge-name">The Wobble-O-Matic</strong>
+                <span class="badge-preview__footer">Ruckus Lab · Made by you</span>
+              </div>
+            </article>
+          </div>
+
+          <article class="workshop-picker" aria-labelledby="workshop-title">
+            <header class="workshop-picker__header">
+              <div>
+                <p class="specimen-label">Tabs + saved state</p>
+                <h3 id="workshop-title">Find your kind of workshop.</h3>
+              </div>
+              <p>Arrow keys move between age groups. Home and End jump to the ends.</p>
+            </header>
+            <div class="workshop-tabs" role="tablist" aria-label="Workshop age groups">
+              <button class="workshop-tab" id="tab-tinker" type="button" role="tab" aria-selected="true" aria-controls="panel-tinker" tabindex="0" data-workshop-tab data-enhance disabled>Ages 6–8</button>
+              <button class="workshop-tab" id="tab-makers" type="button" role="tab" aria-selected="false" aria-controls="panel-makers" tabindex="-1" data-workshop-tab data-enhance disabled>Ages 9–12</button>
+              <button class="workshop-tab" id="tab-grownups" type="button" role="tab" aria-selected="false" aria-controls="panel-grownups" tabindex="-1" data-workshop-tab data-enhance disabled>Grown-ups</button>
+            </div>
+
+            <div class="workshop-panel" id="panel-tinker" role="tabpanel" aria-labelledby="tab-tinker" tabindex="0">
+              <div class="workshop-panel__art workshop-panel__art--sun" aria-hidden="true">
+                <span class="workshop-panel__number">01</span>
+                <p>Paper<br>rockets</p>
+                <span class="workshop-panel__scribble">↗</span>
+              </div>
+              <div class="workshop-panel__body">
+                <p class="specimen-label">Saturday · 10:00 · 75 min</p>
+                <h4>Paper Rocket Studio</h4>
+                <p>Fold, test, and launch a tiny fleet. We provide the paper, tape, and extremely official launch countdown.</p>
+                <ul>
+                  <li>Take-home launcher</li>
+                  <li>All materials included</li>
+                  <li>Grown-up welcome</li>
+                </ul>
+                <button class="button button--primary" type="button" data-workshop-save data-workshop-name="Paper Rocket Studio" aria-pressed="false" data-enhance disabled>Save workshop</button>
+              </div>
+            </div>
+
+            <div class="workshop-panel" id="panel-makers" role="tabpanel" aria-labelledby="tab-makers" tabindex="0">
+              <div class="workshop-panel__art workshop-panel__art--sky" aria-hidden="true">
+                <span class="workshop-panel__number">02</span>
+                <p>Cardboard<br>city</p>
+                <span class="workshop-panel__scribble">↗</span>
+              </div>
+              <div class="workshop-panel__body">
+                <p class="specimen-label">Sunday · 14:00 · 90 min</p>
+                <h4>Cardboard City Builders</h4>
+                <p>Turn rescued boxes into a neighborhood of impossible buildings. Think bridges, turrets, and one very dramatic town hall.</p>
+                <ul>
+                  <li>Team design challenge</li>
+                  <li>Reclaimed materials</li>
+                  <li>Photo keepsake</li>
+                </ul>
+                <button class="button button--primary" type="button" data-workshop-save data-workshop-name="Cardboard City Builders" aria-pressed="false" data-enhance disabled>Save workshop</button>
+              </div>
+            </div>
+
+            <div class="workshop-panel" id="panel-grownups" role="tabpanel" aria-labelledby="tab-grownups" tabindex="0">
+              <div class="workshop-panel__art workshop-panel__art--coral" aria-hidden="true">
+                <span class="workshop-panel__number">03</span>
+                <p>Clay<br>creatures</p>
+                <span class="workshop-panel__scribble">↗</span>
+              </div>
+              <div class="workshop-panel__body">
+                <p class="specimen-label">Thursday · 19:00 · 120 min</p>
+                <h4>Clay Creature Club</h4>
+                <p>Give a lump of clay a personality. A relaxed evening of playful sculpture for grown-ups who miss making things for no reason.</p>
+                <ul>
+                  <li>Beginner friendly</li>
+                  <li>Tools and clay provided</li>
+                  <li>Firing included</li>
+                </ul>
+                <button class="button button--primary" type="button" data-workshop-save data-workshop-name="Clay Creature Club" aria-pressed="false" data-enhance disabled>Save workshop</button>
+              </div>
+            </div>
+            <p class="workshop-status" id="workshop-status" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="container closing__grid">
+          <div>
+            <p class="specimen-label">The next good idea starts here</p>
+            <h2 id="closing-title">Bring the<br>good kind<br>of noise.</h2>
+          </div>
+          <div class="closing__aside">
+            <span class="closing__spark" aria-hidden="true">✳</span>
+            <p>Ruckus Lab is a fictional studio with a real belief: playful learning works best when there is room to try.</p>
+            <a class="button button--secondary" href="#top">Back to the playground <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>Ruckus Lab is fictional. The curiosity is real.</p>
+        <p>Playful / Style specimen / 2026</p>
+      </div>
+    </footer>
+  </body>
+</html>

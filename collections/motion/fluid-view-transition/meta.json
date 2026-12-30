@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "motion",
+  "slug": "fluid-view-transition",
+  "title": "Fluid View Transition",
+  "description": "An aerial research archive where selected plates expand into detailed field studies through one shared-element motion system.",
+  "tags": [
+    "view-transition",
+    "shared-element",
+    "gallery",
+    "spatial",
+    "interaction",
+    "aurora"
+  ],
+  "i18n": {
+    "zh": {
+      "title": "流体视图转场",
+      "description": "原创航拍研究档案：选中的图版通过共享元素动效展开为详细研究页面，支持原生转场与 FLIP 回退。"
+    }
+  },
+  "createdAt": "2026-12-30",
+  "stack": [
+    "html",
+    "css",
+    "javascript"
+  ],
+  "style": "aurora",
+  "category": "transition",
+  "models": [
+    "DeepSeek Harness:Step 5"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

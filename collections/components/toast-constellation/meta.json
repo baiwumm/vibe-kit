@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "components",
+  "slug": "toast-constellation",
+  "title": "Toast Constellation",
+  "description": "A calm, auto-dismissing notification stack for a fictional team workspace, with three states, per-toast progress, pause controls, and keyboard support.",
+  "category": "feedback",
+  "style": "minimal",
+  "tags": [
+    "toast",
+    "notifications",
+    "feedback",
+    "progress",
+    "collaboration",
+    "minimal",
+    "responsive",
+    "accessible"
+  ],
+  "i18n": {
+    "zh": {
+      "title": "星座 Toast 通知栈",
+      "description": "为虚构团队协作工具 Morrow 设计的极简通知栈，支持成功、信息与警告状态、逐条进度、暂停控制和键盘操作。"
+    }
+  },
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "createdAt": "2026-12-30",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "inline-svg"
+  ]
+}
