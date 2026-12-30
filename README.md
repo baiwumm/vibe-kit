@@ -95,6 +95,9 @@ npm run screenshot -- --slug components/spring-faq-accordion
 npm run screenshot -- --slug motion/aurora-mesh-shader-bg --check --verify-preview
 npm run check:gallery   # 构建后只读检查画廊页面与浏览器交互
 
+# 全量构建后刷新 README 首页截图与双语 OG 卡片
+npm run screenshot -- --site-images
+
 # 本地预览完整站点
 npm run preview
 ```
