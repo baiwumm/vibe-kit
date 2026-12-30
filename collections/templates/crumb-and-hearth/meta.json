@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "crumb-and-hearth",
+  "title": "Crumb & Hearth — Sourdough Q&A Community",
+  "description": "A local-first sourdough knowledge community for home bread bakers, with long-form answers, topic follows, a Markdown answer editor, and reputation progress.",
+  "category": "blog",
+  "style": "warm-paper",
+  "tags": [
+    "sourdough",
+    "q-and-a",
+    "community",
+    "long-form",
+    "local-first",
+    "knowledge-base"
+  ],
+  "createdAt": "2026-12-30",
+  "stack": [
+    "vite",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "motion"
+  ],
+  "models": [
+    "商汤小浣熊:Kimi K3.2 Flash"
+  ],
+  "source": {
+    "type": "inspired-by",
+    "url": "https://vibefather.ai/t/q-a-community-website"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "buildOutput": "dist"
+}

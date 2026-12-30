@@ -1,0 +1,417 @@
+@import 'tailwindcss';
+
+:root {
+  --canvas: #f3f0e8;
+  --paper: #fffdf8;
+  --ink: #202a24;
+  --muted: #68736c;
+  --forest: #234b3a;
+  --sage: #dde8d8;
+  --vermilion: #b84a32;
+  --blush: #f4ddd4;
+  --line: #d9d4c8;
+  --gold: #8a641c;
+  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-forest: var(--forest);
+  --color-sage: var(--sage);
+  --color-vermilion: var(--vermilion);
+  --color-blush: var(--blush);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-serif);
+}
+
+/* Pure font-size utilities (never alter inherited line-height). */
+@utility text-11 {
+  font-size: 11px;
+}
+@utility text-12 {
+  font-size: 12px;
+}
+@utility text-13 {
+  font-size: 13px;
+}
+@utility text-14 {
+  font-size: 14px;
+}
+@utility text-15 {
+  font-size: 15px;
+}
+@utility text-16 {
+  font-size: 16px;
+}
+@utility text-17 {
+  font-size: 17px;
+}
+@utility text-18 {
+  font-size: 18px;
+}
+@utility text-19 {
+  font-size: 19px;
+}
+@utility text-20 {
+  font-size: 20px;
+}
+@utility text-21 {
+  font-size: 21px;
+}
+@utility text-22 {
+  font-size: 22px;
+}
+@utility text-23 {
+  font-size: 23px;
+}
+@utility text-24 {
+  font-size: 24px;
+}
+@utility text-25 {
+  font-size: 25px;
+}
+@utility text-26 {
+  font-size: 26px;
+}
+@utility text-28 {
+  font-size: 28px;
+}
+@utility text-32 {
+  font-size: 32px;
+}
+@utility text-34 {
+  font-size: 34px;
+}
+@utility text-36 {
+  font-size: 36px;
+}
+@utility text-38 {
+  font-size: 38px;
+}
+@utility text-40 {
+  font-size: 40px;
+}
+@utility text-42 {
+  font-size: 42px;
+}
+@utility text-44 {
+  font-size: 44px;
+}
+@utility text-46 {
+  font-size: 46px;
+}
+
+/* Breakpoints must live in a plain @theme block so Tailwind registers the
+   rail/ / wide/ / editor/ variants as real media queries. */
+@theme {
+  --breakpoint-rail: 820px;
+  --breakpoint-wide: 1180px;
+  --breakpoint-editor: 900px;
+
+  --radius-btn: 10px;
+  --radius-card: 14px;
+  --radius-panel: 18px;
+
+  --color-forest-hover: #1b3c2e;
+  --color-vermilion-hover: #9d3c27;
+  --color-gold-soft: #f7ebd8;
+}
+
+@layer base {
+  html {
+    min-width: 320px;
+    min-height: 100%;
+    background-color: var(--canvas);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-width: 0;
+    min-height: 100vh;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vermilion);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--sage);
+    color: var(--ink);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c5c0b4 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #c5c0b4;
+    border-radius: 999px;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 820px) {
+  .workspace-grid {
+    grid-template-columns: 208px minmax(0, 1fr);
+    padding-inline: 28px;
+  }
+}
+
+@media (min-width: 1180px) {
+  .workspace-grid {
+    grid-template-columns: 208px minmax(0, 760px) 264px;
+  }
+
+  .workspace-grid.is-editor {
+    grid-template-columns: 208px minmax(0, 1fr);
+  }
+}
+
+.sticky-rail {
+  position: sticky;
+  top: 92px;
+  align-self: start;
+  max-height: calc(100dvh - 108px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sticky-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.answer-prose {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.72;
+  color: var(--ink);
+  max-width: 680px;
+  overflow-wrap: break-word;
+}
+
+.answer-prose p {
+  margin: 0 0 18px;
+}
+
+.answer-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.answer-prose h3 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 28px 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.answer-prose ul,
+.answer-prose ol {
+  margin: 0 0 20px;
+  padding-left: 26px;
+}
+
+.answer-prose ul {
+  list-style-type: disc;
+}
+
+.answer-prose ol {
+  list-style-type: decimal;
+}
+
+.answer-prose li {
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+
+.answer-prose li::marker {
+  color: var(--vermilion);
+  font-weight: 600;
+}
+
+.answer-prose blockquote {
+  margin: 24px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--vermilion);
+  font-family: var(--font-serif);
+  font-size: 23px;
+  line-height: 1.5;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--forest);
+}
+
+.answer-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  background-color: rgba(221, 232, 216, 0.7);
+  border-radius: 5px;
+  padding: 2px 5px;
+  word-break: break-word;
+}
+
+.answer-prose a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-color: var(--vermilion);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.answer-prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 639px) {
+  .answer-prose {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .answer-prose h3 {
+    font-size: 22px;
+  }
+
+  .answer-prose blockquote {
+    font-size: 20px;
+  }
+}
+
+.plot-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(221, 232, 216, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221, 232, 216, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.shadow-overlay {
+  box-shadow: 0 18px 50px rgba(32, 42, 36, 0.14);
+}
+
+textarea.answer-input {
+  resize: vertical;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+}
+
+textarea.answer-input {
+  min-height: 52dvh;
+}
+
+textarea.answer-input:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: -4px;
+  border-radius: 6px;
+}
+
+@media (min-width: 1180px) {
+  textarea.answer-input {
+    min-height: 27.5rem;
+  }
+
+  .editor-layout-grid {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+  }
+}
+
+.editor-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1180px) {
+  .editor-split-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-property: none !important;
+    scroll-behavior: auto !important;
+  }
+}
