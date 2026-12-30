@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{PAGE_TITLE}}</title>
     <meta name="description" content="{{PAGE_DESCRIPTION}}" />
-    <meta name="theme-color" content="#f1eee6" />
+    <meta name="theme-color" content="#f5f1e8" />
     <meta name="color-scheme" content="light" />
     <link rel="canonical" href="{{CANONICAL_URL}}" />
     <link rel="alternate" hreflang="en" href="{{HREFLANG_EN}}" />
@@ -63,8 +63,14 @@
             href="{{LANG_SWITCH_URL}}"
             hreflang="{{LANG_SWITCH_LANG}}"
             lang="{{LANG_SWITCH_LANG}}"
-          >{{T_NAV_LANG_SWITCH}}</a>
-          <a class="button button--small" href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">{{T_NAV_GITHUB}}</a>
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18Z"/></svg>
+            {{T_NAV_LANG_SWITCH}}
+          </a>
+          <a class="button button--small" href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            {{T_NAV_GITHUB}}
+          </a>
         </nav>
       </div>
       <nav class="wrap mobile-type-nav" aria-label="{{T_NAV_ARIA}}">{{MOBILE_TYPE_NAV}}</nav>
@@ -81,7 +87,10 @@
           <p class="footer__line">{{T_FOOTER_LINE_HTML}}</p>
         </div>
         <div class="footer__links">
-          <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">{{T_FOOTER_GITHUB}}</a>
+          <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            {{T_FOOTER_GITHUB}}
+          </a>
           <a href="{{WORKFLOW_URL}}" target="_blank" rel="noopener noreferrer">{{T_FOOTER_WORKFLOW}}</a>
           <a href="{{LICENSE_URL}}" target="_blank" rel="noopener noreferrer">{{T_FOOTER_LICENSE}}</a>
           <a href="{{ISSUES_URL}}" target="_blank" rel="noopener noreferrer">{{T_FOOTER_ISSUES}}</a>
@@ -89,6 +98,10 @@
         <p class="footer__meta">{{T_FOOTER_META}}</p>
       </div>
     </footer>
+
+    <button class="back-to-top" type="button" data-back-to-top aria-label="{{T_BACK_TO_TOP}}" title="{{T_BACK_TO_TOP}}" inert>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+    </button>
 
     {{PROMPT_DIALOG_HTML}}
   </body>
