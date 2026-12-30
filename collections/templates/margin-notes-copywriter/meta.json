@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "margin-notes-copywriter",
+  "title": "Margin Notes — Copywriter Portfolio",
+  "description": "A typography-led portfolio for fictional copywriter Tessa Marlow: before-and-after writing samples, a six-voice tone lab, service packages, quotes and sample forms.",
+  "i18n": {
+    "zh": {
+      "title": "Margin Notes 文案撰稿人作品集",
+      "description": "虚构文案撰稿人 Tessa Marlow 的字体主导型作品集：前后对照文案样例、六种语气试验台、服务套餐、客户引言，以及仅在本地的订阅与联系表单。"
+    }
+  },
+  "category": "portfolio",
+  "style": "editorial",
+  "tags": [
+    "portfolio",
+    "copywriter",
+    "typography",
+    "before-after",
+    "tone-of-voice",
+    "highlighter",
+    "react",
+    "tailwindcss"
+  ],
+  "createdAt": "2026-12-30",
+  "stack": [
+    "vite",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "motion",
+    "fontsource"
+  ],
+  "models": [
+    "TeleAgent:DeepSeek V4.1 Flash"
+  ],
+  "source": {
+    "type": "inspired-by",
+    "url": "https://vibefather.ai/t/copywriter-portfolio-website"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "buildOutput": "dist"
+}
