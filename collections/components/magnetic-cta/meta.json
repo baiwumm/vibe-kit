@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "components",
+  "slug": "magnetic-cta",
+  "title": "Magnetic CTA — Kinetic Festival Button",
+  "description": "A playful, cursor-attracted call-to-action with a traveling sheen, icon morph, press feedback, and an accessible confirmation state.",
+  "category": "buttons",
+  "style": "playful",
+  "tags": ["button", "magnetic", "cursor", "microinteraction", "festival", "accessible", "reduced-motion"],
+  "i18n": {
+    "zh": {
+      "title": "磁吸 CTA — 趣味音乐节按钮",
+      "description": "带光标磁吸、流动高光、图标形变、按压反馈和无障碍确认状态的趣味行动按钮。"
+    }
+  },
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "createdAt": "2026-12-30",
+  "stack": ["html", "css", "javascript", "inline-svg"]
+}

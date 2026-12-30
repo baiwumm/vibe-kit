@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Parapet, a fictional architecture journal, presents a cursor-led spotlight reveal of Casa Vela with original layered SVG artwork."
+    />
+    <meta name="theme-color" content="#f2eee5" />
+    <title>Parapet — Casa Vela Spotlight Study</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="journal">
+      <header class="masthead">
+        <div class="brand" aria-label="Parapet journal">
+          <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M5 31V15a13 13 0 0 1 26 0v16" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M11 31V16a7 7 0 0 1 14 0v15M5 24h26" fill="none" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <span>Parapet</span>
+        </div>
+        <p class="masthead__note">A journal of spaces, thresholds &amp; quiet light</p>
+        <p class="masthead__issue">Issue N° 07 <span aria-hidden="true">/</span> Winter 2026</p>
+      </header>
+
+      <main class="essay">
+        <section class="intro" aria-labelledby="essay-title">
+          <p class="kicker">Visual essay <span aria-hidden="true">—</span> No. 07</p>
+          <h1 id="essay-title">A house tuned to the horizon.</h1>
+          <p class="dek">
+            On a fictional stretch of the Cape Serein coast, Casa Vela turns a simple wall into
+            an instrument for light. Move across the plate to reveal the colours hidden in its
+            measured lines.
+          </p>
+
+          <dl class="facts">
+            <div>
+              <dt>Project</dt>
+              <dd>Casa Vela</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>Studio Noll</dd>
+            </div>
+            <div>
+              <dt>Setting</dt>
+              <dd>Cape Serein</dd>
+            </div>
+            <div>
+              <dt>Study</dt>
+              <dd>Light / mass / shade</dd>
+            </div>
+          </dl>
+
+          <div class="intro__actions">
+            <button class="replay-button" id="replay-button" type="button">
+              <span>Replay light</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 12a8 8 0 1 1 2.3 5.7M4 17v-5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <p class="action-note">One drawing. Two ways of seeing.</p>
+          </div>
+        </section>
+
+        <section
+          class="reveal-stage"
+          id="spotlight-stage"
+          tabindex="0"
+          role="group"
+          aria-label="Interactive architectural plate of Casa Vela"
+          aria-describedby="stage-instructions"
+        >
+          <div class="artwork-layer artwork-layer--base">
+            <svg
+              class="artwork"
+              viewBox="0 0 1200 760"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              aria-labelledby="base-art-title base-art-desc"
+            >
+              <title id="base-art-title">Casa Vela architectural line drawing</title>
+              <desc id="base-art-desc">
+                A monochrome elevation of a low coastal house with a cantilevered upper volume,
+                a tall arched opening, a shaded terrace, a reflecting pool, and cypress trees.
+              </desc>
+              <defs>
+                <pattern id="base-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+                  <path d="M48 0H0V48" fill="none" stroke="#26302b" stroke-opacity="0.09" stroke-width="1" />
+                </pattern>
+                <pattern id="base-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+                  <line x1="0" y1="0" x2="0" y2="9" stroke="#26302b" stroke-opacity="0.24" stroke-width="1" />
+                </pattern>
+                <linearGradient id="base-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f4f1e9" />
+                  <stop offset="1" stop-color="#e7e3d9" />
+                </linearGradient>
+              </defs>
+
+              <rect width="1200" height="760" fill="url(#base-sky)" />
+              <rect width="1200" height="760" fill="url(#base-grid)" />
+
+              <g fill="none" stroke="#26302b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="958" cy="142" r="64" />
+                <circle cx="958" cy="142" r="78" stroke-opacity="0.28" />
+                <path d="M958 42v-18M958 260v-18M858 142h-18M1076 142h-18M886 70l-13-13M1043 227l-13-13M886 214l-13 13M1043 57l-13 13" stroke-opacity="0.5" />
+                <path d="M0 454c154-18 274-12 406 4s259 21 394-2 259-19 400-1" stroke-opacity="0.45" />
+                <path d="M0 474c154-18 274-12 406 4s259 21 394-2 259-19 400-1" stroke-opacity="0.2" />
+                <path d="M78 602h1044M112 612h972" />
+                <path d="M154 560V354h590v206M744 354l148-48v206l-148 48" />
+                <path d="M252 354V176h478v178M730 176l148-40v178l-148 40" />
+                <path d="M238 176h506l160-43M238 184h506M144 354h628M144 364h628" />
+                <path d="M350 560V438a112 112 0 0 1 224 0v122" />
+                <path d="M374 560V440a88 88 0 0 1 176 0v120" stroke-opacity="0.42" />
+                <path d="M462 350v210M350 472h224" stroke-opacity="0.32" />
+                <rect x="620" y="398" width="84" height="132" />
+                <path d="M662 398v132M620 464h84" stroke-opacity="0.42" />
+                <path d="M286 204v132M318 204v132M682 204v132M714 204v132" stroke-opacity="0.5" />
+                <path d="M744 374l148-48M744 414l148-48M744 454l148-48M744 494l148-48" stroke-opacity="0.22" />
+                <path d="M744 354l148-48v206l-148 48Z" fill="url(#base-hatch)" stroke-opacity="0.42" />
+                <path d="M120 560h810l50 32H82Z" />
+                <path d="M82 592h898M132 580h764" stroke-opacity="0.35" />
+                <path d="M292 640h480l58 50H236Z" />
+                <path d="M268 654h526l32 24H242Z" stroke-opacity="0.38" />
+                <path d="M330 666h176M590 666h132M420 682h226" stroke-opacity="0.24" />
+                <path d="M928 560h56v32M944 560v32M960 560v32M976 560v32" stroke-opacity="0.6" />
+                <path d="M1040 602V344M1040 402c-38-8-58-42-54-82 34 5 55 36 54 82ZM1040 446c38-8 58-42 54-82-34 5-55 36-54 82ZM1040 488c-30-6-46-34-42-66 27 4 44 29 42 66Z" />
+                <path d="M118 602V410M118 452c-30-6-46-34-42-66 27 4 44 29 42 66ZM118 500c30-6 46-34 42-66-27 4-44 29-42 66Z" />
+                <path d="M566 560v-36M556 524h20M566 524l-8 18M566 524l8 18" />
+                <path d="M604 560v-28M596 532h16M604 532l-6 14M604 532l6 14" stroke-opacity="0.65" />
+                <path d="M172 154q12-12 24 0q12-12 24 0M806 92q9-9 18 0q9-9 18 0" stroke-opacity="0.55" />
+                <path d="M204 680h84M204 674v12M288 674v12" stroke-opacity="0.6" />
+              </g>
+
+              <g fill="#26302b" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" letter-spacing="1.5">
+                <text x="82" y="82">CASA VELA / SOUTH ELEVATION</text>
+                <text x="82" y="102" opacity="0.58">PLATE 01 — STUDIO NOLL</text>
+                <text x="1018" y="708" text-anchor="end" opacity="0.58">SCALE 1:200</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="artwork-layer artwork-layer--color" aria-hidden="true">
+            <svg class="artwork" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="color-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#b9cbc5" />
+                  <stop offset="0.62" stop-color="#dce0d1" />
+                  <stop offset="1" stop-color="#efe4cb" />
+                </linearGradient>
+                <linearGradient id="color-wall" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f0e2c8" />
+                  <stop offset="1" stop-color="#d9c4a2" />
+                </linearGradient>
+                <linearGradient id="color-side" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#c58d68" />
+                  <stop offset="1" stop-color="#a96349" />
+                </linearGradient>
+                <linearGradient id="color-upper" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f3e6cd" />
+                  <stop offset="1" stop-color="#e3cfad" />
+                </linearGradient>
+                <linearGradient id="color-glass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#375b58" />
+                  <stop offset="0.55" stop-color="#203f3e" />
+                  <stop offset="1" stop-color="#172f31" />
+                </linearGradient>
+                <linearGradient id="color-water" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#89b3ac" />
+                  <stop offset="1" stop-color="#477f7d" />
+                </linearGradient>
+                <linearGradient id="color-ground" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#d8c39f" />
+                  <stop offset="1" stop-color="#bfa37d" />
+                </linearGradient>
+                <pattern id="color-grain" width="26" height="26" patternUnits="userSpaceOnUse">
+                  <circle cx="4" cy="7" r="0.8" fill="#3c352b" opacity="0.12" />
+                  <circle cx="18" cy="20" r="0.65" fill="#fffaf0" opacity="0.22" />
+                </pattern>
+              </defs>
+
+              <rect width="1200" height="760" fill="url(#color-sky)" />
+              <circle cx="958" cy="142" r="78" fill="#edc879" opacity="0.2" />
+              <circle cx="958" cy="142" r="64" fill="#edc879" opacity="0.88" />
+              <path d="M0 454c154-18 274-12 406 4s259 21 394-2 259-19 400-1v92H0Z" fill="#9eb8ae" opacity="0.62" />
+              <path d="M0 474c154-18 274-12 406 4s259 21 394-2 259-19 400-1" fill="none" stroke="#eef0dc" stroke-width="2" opacity="0.62" />
+              <path d="M0 540c185-30 342-18 506 8s344 26 694-12v224H0Z" fill="url(#color-ground)" />
+
+              <g stroke="#4b4438" stroke-width="1.4" stroke-linejoin="round">
+                <path d="M154 560V354h590v206Z" fill="url(#color-wall)" />
+                <path d="M744 354l148-48v206l-148 48Z" fill="url(#color-side)" />
+                <path d="M252 354V176h478v178Z" fill="url(#color-upper)" />
+                <path d="M730 176l148-40v178l-148 40Z" fill="#b97355" />
+                <path d="M238 176h506l160-43v14L744 190H238Z" fill="#9d4f39" />
+                <path d="M154 354h590v14H154Z" fill="#b96f50" opacity="0.72" />
+                <path d="M286 204v132M318 204v132M682 204v132M714 204v132" fill="none" stroke="#8f674d" stroke-opacity="0.48" />
+                <path d="M744 374l148-48M744 414l148-48M744 454l148-48M744 494l148-48" fill="none" stroke="#783f31" stroke-opacity="0.3" />
+                <path d="M286 350h398l74-24v82l-78 26H286Z" fill="#5e4c3c" opacity="0.16" stroke="none" />
+                <path d="M350 560V438a112 112 0 0 1 224 0v122Z" fill="url(#color-glass)" />
+                <path d="M374 560V440a88 88 0 0 1 176 0v120Z" fill="#183333" stroke="#d3b07f" stroke-opacity="0.5" />
+                <path d="M462 350v210M350 472h224" fill="none" stroke="#c7a475" stroke-opacity="0.42" />
+                <path d="M396 548c14-54 48-91 87-104" fill="none" stroke="#a9c3b3" stroke-width="5" stroke-linecap="round" opacity="0.26" />
+                <rect x="620" y="398" width="84" height="132" fill="url(#color-glass)" />
+                <path d="M662 398v132M620 464h84" fill="none" stroke="#d3b07f" stroke-opacity="0.62" />
+                <path d="M120 560h810l50 32H82Z" fill="#e6d5b7" />
+                <path d="M82 592h898v10H82Z" fill="#a86c4e" opacity="0.74" />
+                <path d="M132 580h764" fill="none" stroke="#b18c64" stroke-opacity="0.46" />
+                <path d="M292 640h480l58 50H236Z" fill="#d7c5a7" />
+                <path d="M268 654h526l32 24H242Z" fill="url(#color-water)" stroke="#648f88" />
+                <path d="M330 666h176M590 666h132M420 682h226" fill="none" stroke="#d5e5d5" stroke-opacity="0.55" />
+                <path d="M928 560h56v32M944 560v32M960 560v32M976 560v32" fill="none" stroke="#6e5540" stroke-opacity="0.72" />
+              </g>
+
+              <g stroke="#3f5946" stroke-width="1.4" stroke-linejoin="round">
+                <path d="M1040 602V344" fill="none" stroke="#6f5139" stroke-width="7" />
+                <path d="M1040 402c-38-8-58-42-54-82 34 5 55 36 54 82Z" fill="#4f6b52" />
+                <path d="M1040 446c38-8 58-42 54-82-34 5-55 36-54 82Z" fill="#5d7859" />
+                <path d="M1040 488c-30-6-46-34-42-66 27 4 44 29 42 66Z" fill="#3f5b47" />
+                <path d="M118 602V410" fill="none" stroke="#6f5139" stroke-width="6" />
+                <path d="M118 452c-30-6-46-34-42-66 27 4 44 29 42 66Z" fill="#587254" />
+                <path d="M118 500c30-6 46-34 42-66-27 4-44 29-42 66Z" fill="#435f49" />
+              </g>
+
+              <g fill="#263b36">
+                <circle cx="566" cy="518" r="6" />
+                <path d="M560 526h12l3 22h-6l-3-13-3 13h-6Z" />
+                <circle cx="604" cy="528" r="5" />
+                <path d="M599 535h10l3 18h-5l-3-10-3 10h-5Z" opacity="0.78" />
+              </g>
+
+              <g fill="none" stroke="#4b5f56" stroke-width="1.5" stroke-linecap="round" opacity="0.72">
+                <path d="M172 154q12-12 24 0q12-12 24 0M806 92q9-9 18 0q9-9 18 0" />
+              </g>
+              <rect width="1200" height="760" fill="url(#color-grain)" />
+            </svg>
+          </div>
+
+          <div class="stage__topline" aria-hidden="true">
+            <span class="stage__plate">Plate 01 <span>/</span> Casa Vela</span>
+            <span class="stage__mode">Light study</span>
+          </div>
+
+          <div class="spotlight-reticle" aria-hidden="true">
+            <span></span>
+          </div>
+
+          <div class="stage__bottomline" aria-hidden="true">
+            <span class="stage__scale">0 <i></i> 5 <i></i> 10 m</span>
+            <span class="stage__coordinates">X 068 <span>/</span> Y 044</span>
+          </div>
+
+          <p class="stage__hint" aria-hidden="true">
+            <span class="hint-pointer">Move to cast light</span>
+            <span class="hint-keyboard">Arrow keys move the light</span>
+            <span class="hint-touch">Tap the plate to cast light</span>
+          </p>
+
+          <p class="sr-only" id="stage-instructions">
+            Move your pointer over the plate to reveal its colour layer. Keyboard users can focus
+            the plate and use the arrow keys to move the light, Home to centre it, and Enter or
+            Space to replay. Touch users can tap the plate. Replay is also available as a button.
+          </p>
+          <p class="sr-only" id="stage-status" role="status" aria-live="polite"></p>
+        </section>
+      </main>
+
+      <footer class="colophon">
+        <span>Parapet <span aria-hidden="true">—</span> Independent architecture journal</span>
+        <span>Fictional project / Original vector study</span>
+      </footer>
+    </div>
+  </body>
+</html>

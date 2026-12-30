@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "aurora-launch-console",
+  "title": "Aurora — Collaborative Climate Modeling Console",
+  "description": "A cinematic launch console for Aurora, a fictional collaborative climate-modeling SaaS, with an interactive polar model canvas, three product chapters, and research-team pricing.",
+  "i18n": {
+    "zh": {
+      "title": "Aurora 协作式气候建模控制台",
+      "description": "虚构协作式气候建模 SaaS 的电影感发布页：可交互极地模型画布、三个产品章节、研究团队定价与本地演示邀请表单。"
+    }
+  },
+  "category": "saas",
+  "style": "aurora",
+  "tags": [
+    "climate",
+    "collaboration",
+    "data-visualization",
+    "saas",
+    "dark",
+    "canvas",
+    "aurora"
+  ],
+  "createdAt": "2026-12-30",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "canvas"
+  ],
+  "models": [
+    "DeepSeek Harness:Step 5"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

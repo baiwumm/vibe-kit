@@ -32,7 +32,7 @@
   </a>
   <br />
   <sub>
-    20 个模板 · 9 个组件 · 4 个动效 · 4 套风格，演示跑在 EdgeOne Makers 上
+    22 个模板 · 11 个组件 · 6 个动效 · 6 套风格，演示跑在 EdgeOne Makers 上
   </sub>
 </p>
 <!-- template-showcase:end -->
