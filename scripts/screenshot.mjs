@@ -16,6 +16,7 @@ import {
 } from './lib/repo.mjs';
 import { createPreviewServer, listen } from './lib/preview-server.mjs';
 import { launchBrowser } from './lib/browser-launch.mjs';
+import { captureSiteImages } from './lib/site-images.mjs';
 import {
   COLOR_HIST_BINS_PER_CHANNEL,
   computeColorHistogram,
@@ -38,6 +39,12 @@ main().catch((error) => {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
+
+  if (options.siteImages) {
+    await captureSiteImagesWithServer(options);
+    return;
+  }
+
   const items = options.all
     ? listItemDirs()
     : options.slugs.map((slugArg) => resolveItemTarget(slugArg));
@@ -60,13 +67,7 @@ async function main() {
   }
 
   if (targets.length > 0) {
-    let chromium;
-
-    try {
-      ({ chromium } = await import('playwright-core'));
-    } catch {
-      throw new Error('playwright-core is not installed; run "npm install" at the repository root');
-    }
+    const { chromium } = await loadChromium();
 
     const server = createPreviewServer(OUTPUT_DIR, { host: HOST });
     const port = await listen(server, { port: 0, host: HOST });
@@ -97,6 +98,33 @@ async function main() {
     throw new Error(
       `${failures.length} template${failures.length === 1 ? '' : 's'} failed:\n  - ${failures.join('\n  - ')}`,
     );
+  }
+}
+
+async function captureSiteImagesWithServer(options) {
+  if (!existsSync(path.join(OUTPUT_DIR, 'index.html'))) {
+    throw new Error('_site/index.html not found; run "npm run build" before refreshing site images');
+  }
+
+  const { chromium } = await loadChromium();
+  const server = createPreviewServer(OUTPUT_DIR, { host: HOST });
+  const port = await listen(server, { port: 0, host: HOST });
+  let browser = null;
+
+  try {
+    browser = await launchBrowser(chromium);
+    await captureSiteImages(browser, { origin: `http://${HOST}:${port}`, wait: options.wait });
+  } finally {
+    if (browser) await browser.close().catch(() => {});
+    await new Promise((resolve) => server.close(resolve));
+  }
+}
+
+async function loadChromium() {
+  try {
+    return await import('playwright-core');
+  } catch {
+    throw new Error('playwright-core is not installed; run "npm install" at the repository root');
   }
 }
 
@@ -454,7 +482,7 @@ async function capture(page, context, extension) {
 }
 
 function parseArgs(argv) {
-  const options = { slugs: [], all: false, check: false, verifyPreview: false, wait: 400 };
+  const options = { slugs: [], all: false, siteImages: false, check: false, verifyPreview: false, wait: 400 };
 
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
@@ -466,6 +494,8 @@ function parseArgs(argv) {
       options.slugs.push(argument.slice('--slug='.length));
     } else if (argument === '--all') {
       options.all = true;
+    } else if (argument === '--site-images') {
+      options.siteImages = true;
     } else if (argument === '--check') {
       options.check = true;
     } else if (argument === '--verify-preview') {
@@ -477,15 +507,18 @@ function parseArgs(argv) {
     } else if (argument === '--help' || argument === '-h') {
       console.log('Usage: npm run screenshot -- --slug <type/slug-or-slug> [--check] [--verify-preview] [--wait <ms>]');
       console.log('       npm run screenshot -- --all [--check] [--verify-preview] [--wait <ms>]');
+      console.log('       npm run screenshot -- --site-images [--wait <ms>]');
       console.log();
       console.log('  --check          verify the demo renders at 1440 / 768 / 390 px without errors,');
       console.log('                   failed resources, external requests, or horizontal overflow; writes nothing');
       console.log('  --verify-preview also compare the committed preview against a fresh build screenshot');
       console.log(`                   (read-only; fails unless block diffs ≤${MAX_CHANGED_BLOCK_RATIO * 100}% (delta >${PREVIEW_BLOCK_DELTA_THRESHOLD}) or palette hist diff ≤${MAX_COLOR_HIST_DISTANCE * 100}% with mean delta ≤${MAX_FALLBACK_MEAN_BLOCK_DELTA})`);
+      console.log('  --site-images    refresh docs/assets/site-hero.png and both bilingual OG cards');
+      console.log('                   from the current catalog and built site; run "npm run build" first');
       process.exit(0);
     } else {
       throw new Error(
-        `unknown argument "${argument}"; usage: npm run screenshot -- --slug <type/slug> | --all [--check] [--wait <ms>]`,
+        `unknown argument "${argument}"; usage: npm run screenshot -- --slug <type/slug> | --all | --site-images`,
       );
     }
   }
@@ -494,7 +527,11 @@ function parseArgs(argv) {
     throw new Error('pass either --slug <type/slug> or --all, not both');
   }
 
-  if (!options.all && options.slugs.length === 0) {
+  if (options.siteImages && (options.all || options.slugs.length > 0 || options.check)) {
+    throw new Error('--site-images cannot be combined with --slug, --all, --check, or --verify-preview');
+  }
+
+  if (!options.siteImages && !options.all && options.slugs.length === 0) {
     throw new Error('pass the item target: npm run screenshot -- --slug <type/slug> (or --all)');
   }
 
