@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Serein is a tactile, three-step scent brief for an imaginary perfumery. Choose a memory, compose an accord, and name your formula."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23f3efe6'/%3E%3Cpath d='M20 5v30M5 20h30M9 9l22 22M31 9 9 31' stroke='%23424c38' stroke-width='1.4'/%3E%3Ccircle cx='20' cy='20' r='6' fill='none' stroke='%23424c38'/%3E%3C/svg%3E"
+    />
+    <title>Serein — A Personal Scent Brief</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="svg-library" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="icon-arrow" viewBox="0 0 24 24">
+          <path d="M4 12h15M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="icon-reset" viewBox="0 0 24 24">
+          <path d="M4 9a8 8 0 1 1-.2 5M4 4v5h5" />
+        </symbol>
+        <symbol id="icon-tide" viewBox="0 0 48 48">
+          <circle cx="31" cy="15" r="6" />
+          <path d="M5 25c5-4 9-4 14 0s9 4 14 0 7-3 10-1M5 33c5-4 9-4 14 0s9 4 14 0 7-3 10-1" />
+        </symbol>
+        <symbol id="icon-library" viewBox="0 0 48 48">
+          <path d="M9 38V19a15 15 0 0 1 30 0v19M15 38V20a9 9 0 0 1 18 0v18M6 38h36M20 38V23h8v15" />
+        </symbol>
+        <symbol id="icon-orchard" viewBox="0 0 48 48">
+          <path d="M24 39V18M24 27c-7 0-12-4-13-11 7-1 12 3 13 11ZM24 22c0-7 4-12 12-13 1 7-4 12-12 13Z" />
+          <circle cx="13" cy="33" r="4" />
+          <circle cx="34" cy="34" r="4" />
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4L19 6" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Serein, back to top">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32" />
+            <circle cx="20" cy="20" r="7" />
+          </svg>
+          <span>SEREIN</span>
+        </a>
+        <div class="topbar-meta" aria-label="Atelier information">
+          <span>ATELIER OLFACTIF</span>
+          <span class="meta-dot"></span>
+          <span>PARIS · EST. 2019</span>
+        </div>
+        <button class="reset-button" id="reset-button" type="button">
+          <svg aria-hidden="true"><use href="#icon-reset"></use></svg>
+          <span id="reset-label">Start over</span>
+        </button>
+      </header>
+
+      <main class="studio">
+        <section class="brief-panel" aria-labelledby="brief-title">
+          <div class="form-head">
+            <div class="step-count" aria-hidden="true">
+              <span id="step-number">01</span>
+              <span class="step-count-line"></span>
+              <span>03</span>
+            </div>
+            <nav class="step-nav" aria-label="Scent brief progress">
+              <button type="button" data-go-step="1" class="is-active" aria-current="step">
+                <span>01</span> Memory
+              </button>
+              <button type="button" data-go-step="2" disabled>
+                <span>02</span> Accord
+              </button>
+              <button type="button" data-go-step="3" disabled>
+                <span>03</span> Signature
+              </button>
+            </nav>
+          </div>
+
+          <form id="brief-form" novalidate>
+            <section class="form-step" data-step-panel="1" aria-labelledby="brief-title">
+              <p class="eyebrow">THE STARTING POINT</p>
+              <h1 id="brief-title" tabindex="-1">Begin with<br /><em>a memory.</em></h1>
+              <p class="intro">
+                Before a formula, there is a feeling. Choose the place your scent will return to.
+              </p>
+
+              <fieldset class="memory-fieldset">
+                <legend>Which place feels closest?</legend>
+                <div class="memory-grid">
+                  <label class="memory-card">
+                    <input type="radio" name="memory" value="coastal" checked />
+                    <span class="memory-card-top">
+                      <svg aria-hidden="true"><use href="#icon-tide"></use></svg>
+                      <span class="radio-mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="memory-name">Tidal morning</span>
+                    <span class="memory-description">Salt air, wet stone, a horizon still asleep.</span>
+                  </label>
+                  <label class="memory-card">
+                    <input type="radio" name="memory" value="library" />
+                    <span class="memory-card-top">
+                      <svg aria-hidden="true"><use href="#icon-library"></use></svg>
+                      <span class="radio-mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="memory-name">After-hours library</span>
+                    <span class="memory-description">Paper, warm lamps, the hush between pages.</span>
+                  </label>
+                  <label class="memory-card">
+                    <input type="radio" name="memory" value="orchard" />
+                    <span class="memory-card-top">
+                      <svg aria-hidden="true"><use href="#icon-orchard"></use></svg>
+                      <span class="radio-mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="memory-name">Orchard at dusk</span>
+                    <span class="memory-description">Green fruit, dark earth, the last light on leaves.</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="memory-title">Give the memory a name <span>(optional)</span></label>
+                <input
+                  id="memory-title"
+                  name="memoryTitle"
+                  type="text"
+                  maxlength="48"
+                  placeholder="Salt on the windowsill"
+                  autocomplete="off"
+                />
+              </div>
+            </section>
+
+            <section class="form-step" data-step-panel="2" aria-labelledby="accord-title" hidden>
+              <p class="eyebrow">THE COMPOSITION</p>
+              <h1 id="accord-title" tabindex="-1">Compose the<br /><em>accord.</em></h1>
+              <p class="intro">
+                Three notes, one atmosphere. Move the weights until the balance feels like your memory.
+              </p>
+
+              <div class="note-controls">
+                <div class="note-control">
+                  <div class="note-control-head">
+                    <span class="note-index">01</span>
+                    <div>
+                      <label for="top-weight">Top note</label>
+                      <p>The first impression</p>
+                    </div>
+                    <output id="top-output" for="top-weight">30%</output>
+                  </div>
+                  <input id="top-weight" name="topWeight" type="range" min="0" max="100" value="30" />
+                  <div class="range-caption">
+                    <span id="top-note-name">Bergamot</span>
+                    <span>bright · fleeting</span>
+                  </div>
+                </div>
+
+                <div class="note-control">
+                  <div class="note-control-head">
+                    <span class="note-index">02</span>
+                    <div>
+                      <label for="heart-weight">Heart note</label>
+                      <p>The character</p>
+                    </div>
+                    <output id="heart-output" for="heart-weight">45%</output>
+                  </div>
+                  <input id="heart-weight" name="heartWeight" type="range" min="0" max="100" value="45" />
+                  <div class="range-caption">
+                    <span id="heart-note-name">Fig leaf</span>
+                    <span>green · textured</span>
+                  </div>
+                </div>
+
+                <div class="note-control">
+                  <div class="note-control-head">
+                    <span class="note-index">03</span>
+                    <div>
+                      <label for="base-weight">Base note</label>
+                      <p>What remains</p>
+                    </div>
+                    <output id="base-output" for="base-weight">25%</output>
+                  </div>
+                  <input id="base-weight" name="baseWeight" type="range" min="0" max="100" value="25" />
+                  <div class="range-caption">
+                    <span id="base-note-name">Driftwood</span>
+                    <span>mineral · lingering</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-step" data-step-panel="3" aria-labelledby="signature-title" hidden>
+              <p class="eyebrow">THE FINISHING TOUCH</p>
+              <h1 id="signature-title" tabindex="-1">Name your<br /><em>formula.</em></h1>
+              <p class="intro">
+                Every study deserves a title. Add a note for the perfumer, then seal your brief.
+              </p>
+
+              <div class="field">
+                <label for="formula-name">Formula name <span class="required-mark">required</span></label>
+                <input
+                  id="formula-name"
+                  name="formulaName"
+                  type="text"
+                  maxlength="36"
+                  placeholder="e.g. The quiet before rain"
+                  autocomplete="off"
+                  aria-describedby="form-error"
+                  required
+                />
+              </div>
+              <div class="field field-textarea">
+                <label for="perfumer-note">A note for the perfumer <span>(optional)</span></label>
+                <textarea
+                  id="perfumer-note"
+                  name="perfumerNote"
+                  maxlength="180"
+                  rows="3"
+                  placeholder="Something to remember while composing…"
+                ></textarea>
+                <span class="character-count" id="note-count">0 / 180</span>
+              </div>
+              <p class="privacy-note">
+                <svg aria-hidden="true"><use href="#icon-check"></use></svg>
+                Nothing is sent. Your brief stays in this browser.
+              </p>
+            </section>
+
+            <section class="success-panel" id="success-panel" aria-labelledby="success-title" hidden>
+              <div class="success-seal" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <path d="M32 5v54M5 32h54M13 13l38 38M51 13 13 51" />
+                  <circle cx="32" cy="32" r="13" />
+                </svg>
+              </div>
+              <p class="eyebrow">BRIEF SEALED</p>
+              <h1 id="success-title" tabindex="-1">Your memory,<br /><em>bottled.</em></h1>
+              <p class="intro" id="success-copy">Your formula is ready for the perfumer.</p>
+              <dl class="receipt-details">
+                <div>
+                  <dt>Reference</dt>
+                  <dd id="receipt-reference">—</dd>
+                </div>
+                <div>
+                  <dt>Formula</dt>
+                  <dd id="receipt-formula">—</dd>
+                </div>
+                <div>
+                  <dt>Accord</dt>
+                  <dd id="receipt-accord">—</dd>
+                </div>
+              </dl>
+              <button class="primary-button" id="new-brief-button" type="button">
+                Begin another brief
+                <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </button>
+              <p class="local-note">A copy was saved on this device. No account, no email, no tracking.</p>
+            </section>
+
+            <div class="form-error" id="form-error" role="alert" hidden></div>
+
+            <div class="form-actions" id="form-actions">
+              <button class="back-button" id="back-button" type="button" hidden>
+                <span aria-hidden="true">←</span> Back
+              </button>
+              <span class="step-hint" id="step-hint">A place to begin.</span>
+              <button class="primary-button" id="next-button" type="button">
+                Continue
+                <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </button>
+              <button class="primary-button" id="submit-button" type="submit" hidden>
+                Seal the brief
+                <svg aria-hidden="true"><use href="#icon-check"></use></svg>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="preview-panel" aria-labelledby="preview-title">
+          <div class="preview-topline">
+            <span>LIVE FORMULA</span>
+            <span id="formula-code">TID — 001</span>
+          </div>
+
+          <div class="preview-stage">
+            <div class="orbit orbit-outer" aria-hidden="true"></div>
+            <div class="orbit orbit-inner" aria-hidden="true"></div>
+            <span class="orbit-label orbit-label-top" aria-hidden="true">MÉMOIRE</span>
+            <span class="orbit-label orbit-label-bottom" aria-hidden="true">COMPOSITION</span>
+
+            <svg class="bottle" viewBox="0 0 280 440" role="img" aria-labelledby="bottle-title bottle-desc">
+              <title id="bottle-title">Live fragrance bottle preview</title>
+              <desc id="bottle-desc">A glass bottle with a paper label that updates as you compose your scent brief.</desc>
+              <defs>
+                <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#f8f4ea" stop-opacity=".82" />
+                  <stop offset=".22" stop-color="#fffdf7" stop-opacity=".42" />
+                  <stop offset=".7" stop-color="#d8d4c6" stop-opacity=".5" />
+                  <stop offset="1" stop-color="#f4f0e5" stop-opacity=".82" />
+                </linearGradient>
+                <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#c6b77e" stop-opacity=".34" />
+                  <stop offset="1" stop-color="#8d7c45" stop-opacity=".62" />
+                </linearGradient>
+                <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#252a22" />
+                  <stop offset=".45" stop-color="#4a5142" />
+                  <stop offset="1" stop-color="#20251e" />
+                </linearGradient>
+                <filter id="bottle-shadow" x="-50%" y="-30%" width="200%" height="190%">
+                  <feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#35372d" flood-opacity=".22" />
+                </filter>
+              </defs>
+              <ellipse cx="140" cy="414" rx="91" ry="13" fill="#4b4b3f" opacity=".13" />
+              <g filter="url(#bottle-shadow)">
+                <rect x="76" y="82" width="128" height="310" rx="35" fill="url(#glass)" stroke="#8f9183" stroke-opacity=".55" />
+                <path d="M91 190h98v171a22 22 0 0 1-22 22h-54a22 22 0 0 1-22-22Z" fill="url(#liquid)" />
+                <path d="M91 190h98" stroke="#a99a67" stroke-opacity=".45" />
+                <rect x="94" y="39" width="92" height="58" rx="11" fill="url(#cap)" />
+                <rect x="103" y="30" width="74" height="15" rx="6" fill="#30362b" />
+                <path d="M105 53h70M105 62h70M105 71h70M105 80h70" stroke="#aeb39f" stroke-opacity=".16" />
+                <rect x="86" y="210" width="108" height="132" rx="2" fill="#f3eee3" stroke="#c8c1b2" />
+                <text x="140" y="237" text-anchor="middle" class="label-brand">SEREIN</text>
+                <path d="M108 248h64" stroke="#9b9a89" />
+                <text x="140" y="277" text-anchor="middle" class="label-name" id="label-name">UNNAMED</text>
+                <text x="140" y="297" text-anchor="middle" class="label-memory" id="label-memory">TIDAL MORNING</text>
+                <path d="M116 311h48" stroke="#b8b29f" />
+                <text x="140" y="327" text-anchor="middle" class="label-small">EAU DE PARFUM</text>
+                <text x="140" y="340" text-anchor="middle" class="label-small">50 ML · PARIS</text>
+                <path d="M101 112c0-11 8-19 19-19" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round" />
+                <path d="M104 359c0 13 8 22 21 24" stroke="#fff" stroke-opacity=".32" stroke-width="4" stroke-linecap="round" />
+              </g>
+            </svg>
+
+            <div class="bottle-caption">
+              <span id="memory-caption">TIDAL MORNING</span>
+              <h2 id="preview-title">Unnamed<br /><em>no. 01</em></h2>
+            </div>
+          </div>
+
+          <div class="accord-card">
+            <div class="accord-card-head">
+              <span>ACCORD PYRAMID</span>
+              <span id="balance-label">BALANCED</span>
+            </div>
+            <div class="pyramid-row" data-note="top">
+              <span class="pyramid-level">TOP</span>
+              <span class="pyramid-bar"><i id="bar-top"></i></span>
+              <strong id="pyramid-top-note">Bergamot</strong>
+              <span class="pyramid-value" id="pyramid-top-value">30%</span>
+            </div>
+            <div class="pyramid-row" data-note="heart">
+              <span class="pyramid-level">HEART</span>
+              <span class="pyramid-bar"><i id="bar-heart"></i></span>
+              <strong id="pyramid-heart-note">Fig leaf</strong>
+              <span class="pyramid-value" id="pyramid-heart-value">45%</span>
+            </div>
+            <div class="pyramid-row" data-note="base">
+              <span class="pyramid-level">BASE</span>
+              <span class="pyramid-bar"><i id="bar-base"></i></span>
+              <strong id="pyramid-base-note">Driftwood</strong>
+              <span class="pyramid-value" id="pyramid-base-value">25%</span>
+            </div>
+          </div>
+
+          <div class="preview-footer">
+            <p id="preview-poem">A bright opening, a green heart,<br />and the mineral hush of the shore.</p>
+            <div class="preview-seal" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <path d="M24 4v40M4 24h40M10 10l28 28M38 10 10 38" />
+                <circle cx="24" cy="24" r="8" />
+              </svg>
+            </div>
+          </div>
+          <div class="sealed-status" id="sealed-status" hidden>
+            <svg aria-hidden="true"><use href="#icon-check"></use></svg>
+            <span>SEALED · <span id="sealed-reference">—</span></span>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <span>SEREIN · SCENT AS A MEMORY</span>
+        <span>AN INTERACTIVE FORM STUDY</span>
+        <span>Nº 01 / WABI-SABI</span>
+      </footer>
+    </div>
+  </body>
+</html>
