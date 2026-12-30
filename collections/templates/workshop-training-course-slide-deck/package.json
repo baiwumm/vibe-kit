@@ -14,7 +14,7 @@
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "@fontsource/courier-prime": "^6.0.0",
-    "@fontsource/spectral": "^5.3.1",
+    "@fontsource/spectral": "^6.0.0",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
