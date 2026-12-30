@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en" data-motion="running">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#031C28" />
+    <meta
+      name="description"
+      content="Blueprint is an original technical-drawing design language for fictional maritime engineering tools."
+    />
+    <title>Blueprint — Maritime Engineering Design System</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to specimen</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="Blueprint specimen home">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="13"></circle>
+            <circle cx="20" cy="20" r="3"></circle>
+            <path d="M20 1v11M20 28v11M1 20h11M28 20h11"></path>
+          </svg>
+          <span class="brand__type">
+            <strong>BLUEPRINT</strong>
+            <small>MARITIME SYSTEMS</small>
+          </span>
+        </a>
+        <nav class="header-nav" aria-label="Specimen sections">
+          <a href="#color">Color</a>
+          <a href="#type">Type</a>
+          <a href="#foundations">Foundations</a>
+          <a href="#components">Components</a>
+          <a class="header-nav__download" href="tokens.json" download>
+            Tokens
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 12 12 4M5 4h7v7"></path>
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__grid" aria-hidden="true"></div>
+        <div class="shell hero__inner">
+          <div class="hero__copy">
+            <p class="eyebrow hero__eyebrow">
+              <span>STYLE SPECIMEN 01</span>
+              <span>REV. 2026.12</span>
+            </p>
+            <h1 id="hero-title">
+              <span class="hero-title__line">Draw the line.</span>
+              <span>Read the sea.</span>
+            </h1>
+            <p class="hero__lede">
+              Blueprint is a measured design language for fictional maritime engineering tools—built from
+              cyanotype depth, drafting cyan, and the quiet authority of paper.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#color">
+                Inspect the system
+                <svg viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M3 9h11M10 5l4 4-4 4"></path>
+                </svg>
+              </a>
+              <a class="button button--ghost" href="tokens.json" download>
+                Download tokens
+                <svg viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M9 2v9M5.5 7.5 9 11l3.5-3.5M3 13v3h12v-3"></path>
+                </svg>
+              </a>
+            </div>
+            <dl class="hero__facts">
+              <div>
+                <dt>DISCIPLINE</dt>
+                <dd>Technical drawing</dd>
+              </div>
+              <div>
+                <dt>DOMAIN</dt>
+                <dd>Maritime instruments</dd>
+              </div>
+              <div>
+                <dt>STATUS</dt>
+                <dd><span class="status-dot"></span> Open specification</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="drawing-sheet hero__drawing">
+            <div class="drawing-sheet__head">
+              <span>FIG. 01</span>
+              <span>TIDAL GATE / ELEVATION A–A</span>
+            </div>
+            <svg
+              class="drawing-sheet__svg"
+              viewBox="0 0 560 500"
+              role="img"
+              aria-labelledby="gate-title gate-description"
+            >
+              <title id="gate-title">Annotated tidal-gate elevation</title>
+              <desc id="gate-description">
+                A fictional tidal gate drawn in cyanotype lines, with a hoist frame, gate leaf, tidal datum,
+                overall width of 6400 millimeters, and gate height of 1850 millimeters.
+              </desc>
+              <g class="drawing-crosshairs" aria-hidden="true">
+                <path d="M36 28v24M24 40h24"></path>
+                <circle cx="36" cy="40" r="8"></circle>
+                <path d="M524 460v24M512 472h24"></path>
+                <circle cx="524" cy="472" r="8"></circle>
+              </g>
+              <g class="dwg-dimension" aria-hidden="true">
+                <path d="M115 62v58M445 62v58M115 78h330"></path>
+                <path d="m108 70 14 16M438 70l14 16"></path>
+                <rect x="251" y="66" width="68" height="24"></rect>
+                <text x="285" y="82" text-anchor="middle">6 400</text>
+              </g>
+              <g class="dwg-dimension" aria-hidden="true">
+                <path d="M445 180h50M445 370h50M486 180v190"></path>
+                <path d="m478 173 16 14M478 363l16 14"></path>
+                <rect x="474" y="254" width="24" height="62"></rect>
+                <text x="486" y="279" text-anchor="middle" transform="rotate(-90 486 285)">1 850</text>
+              </g>
+              <g class="dwg-line">
+                <path d="M94 370h372"></path>
+                <path d="M115 160h54v210h-54zM391 160h54v210h-54z"></path>
+                <path d="M169 180h222v190H169z"></path>
+                <path d="M95 125h370v35H95z"></path>
+              </g>
+              <g class="dwg-heavy">
+                <path d="M169 180h222v190H169z"></path>
+                <path d="M95 125h370v35H95z"></path>
+                <path d="M280 90v35"></path>
+                <circle cx="280" cy="90" r="17"></circle>
+                <circle cx="280" cy="90" r="5"></circle>
+              </g>
+              <g class="dwg-brace" aria-hidden="true">
+                <path d="m177 190 206 170M383 190 177 360"></path>
+                <path d="M177 208h206M177 342h206"></path>
+              </g>
+              <g class="dwg-hidden" aria-hidden="true">
+                <path d="M280 62v346"></path>
+                <path d="M70 370h420"></path>
+                <path d="M142 145v246M418 145v246"></path>
+              </g>
+              <g class="dwg-cyan" aria-hidden="true">
+                <path d="M142 145h18M373 145h18"></path>
+                <path d="M169 224h34M347 224h34M169 326h34M347 326h34"></path>
+              </g>
+              <g class="dwg-callout" aria-hidden="true">
+                <path d="M294 90h92l34-34h72"></path>
+                <circle cx="294" cy="90" r="3"></circle>
+                <text x="424" y="48">01 / HOIST FRAME</text>
+                <path d="M391 276h72l34 34h42"></path>
+                <circle cx="391" cy="276" r="3"></circle>
+                <text x="424" y="328">02 / GATE LEAF</text>
+                <path d="M115 370H72l-28 28H20"></path>
+                <circle cx="115" cy="370" r="3"></circle>
+                <text x="20" y="416">03 / TIDAL DATUM</text>
+              </g>
+              <g class="dwg-datum" aria-hidden="true">
+                <path d="m72 362 8 8-8 8"></path>
+                <text x="72" y="398" text-anchor="middle">±0.00</text>
+              </g>
+            </svg>
+            <figcaption class="drawing-sheet__caption">
+              <span><span class="status-dot"></span> ALL DIMENSIONS IN MM</span>
+              <span>SCALE 1:100</span>
+            </figcaption>
+            <span class="registration-corner registration-corner--tl" aria-hidden="true"></span>
+            <span class="registration-corner registration-corner--br" aria-hidden="true"></span>
+          </figure>
+        </div>
+        <div class="shell hero__footer">
+          <p>PRECISION IS A VISUAL PROMISE.</p>
+          <dl>
+            <div><dt>GRID</dt><dd>12 COL</dd></div>
+            <div><dt>BASE</dt><dd>4 PX</dd></div>
+            <div><dt>RULE</dt><dd>1 PX</dd></div>
+            <div><dt>RADIUS</dt><dd>0–2 PX</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <nav class="system-strip" aria-label="System index">
+        <div class="shell system-strip__inner">
+          <a href="#color"><span>01</span><strong>Color</strong><small>13 measured values</small></a>
+          <a href="#type"><span>02</span><strong>Typography</strong><small>Grotesque + mono</small></a>
+          <a href="#foundations"><span>03</span><strong>Foundations</strong><small>Grid to motion</small></a>
+          <a href="#components"><span>04</span><strong>Components</strong><small>Controls + diagrams</small></a>
+        </div>
+      </nav>
+
+      <section class="section section--paper" id="color" aria-labelledby="color-title">
+        <div class="shell">
+          <header class="section-heading">
+            <p class="section-kicker">01 / COLOR</p>
+            <div class="section-heading__body">
+              <h2 id="color-title">A limited signal palette.</h2>
+              <p>
+                Four colors carry the identity. Nine supporting values keep sheets, annotations, and states
+                in the same measured register.
+              </p>
+            </div>
+          </header>
+
+          <div class="palette-primary">
+            <article class="swatch swatch--navy">
+              <div class="swatch__head"><span>COLOR.NAVY</span><span>PRIMARY GROUND</span></div>
+              <div class="swatch__field" aria-hidden="true"><span>N 40</span><i></i></div>
+              <button
+                class="swatch__copy"
+                type="button"
+                data-copy="#0B3B4D"
+                aria-label="Copy navy color token #0B3B4D"
+              >
+                <span>#0B3B4D</span>
+                <span data-copy-feedback>Copy hex</span>
+              </button>
+            </article>
+            <article class="swatch swatch--cyan">
+              <div class="swatch__head"><span>COLOR.DRAFTING_CYAN</span><span>DRAWING LINE</span></div>
+              <div class="swatch__field" aria-hidden="true"><span>C 18</span><i></i></div>
+              <button
+                class="swatch__copy"
+                type="button"
+                data-copy="#7DE0E8"
+                aria-label="Copy drafting cyan color token #7DE0E8"
+              >
+                <span>#7DE0E8</span>
+                <span data-copy-feedback>Copy hex</span>
+              </button>
+            </article>
+            <article class="swatch swatch--paper">
+              <div class="swatch__head"><span>COLOR.PAPER</span><span>READING SHEET</span></div>
+              <div class="swatch__field" aria-hidden="true"><span>P 00</span><i></i></div>
+              <button
+                class="swatch__copy"
+                type="button"
+                data-copy="#F4F7F5"
+                aria-label="Copy paper color token #F4F7F5"
+              >
+                <span>#F4F7F5</span>
+                <span data-copy-feedback>Copy hex</span>
+              </button>
+            </article>
+            <article class="swatch swatch--amber">
+              <div class="swatch__head"><span>COLOR.SIGNAL_AMBER</span><span>DECISION SIGNAL</span></div>
+              <div class="swatch__field" aria-hidden="true"><span>A 07</span><i></i></div>
+              <button
+                class="swatch__copy"
+                type="button"
+                data-copy="#F5B942"
+                aria-label="Copy signal amber color token #F5B942"
+              >
+                <span>#F5B942</span>
+                <span data-copy-feedback>Copy hex</span>
+              </button>
+            </article>
+          </div>
+
+          <div class="palette-support" aria-label="Supporting color tokens">
+            <div class="color-chip">
+              <span class="color-chip__sample color-chip__sample--abyss"></span>
+              <div><code>abyss</code><span>#031C28</span></div>
+              <button class="token-copy" type="button" data-copy="#031C28" aria-label="Copy abyss token #031C28">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="9" height="9"></rect><path d="M12 6V3H3v9h3"></path></svg>
+                <span class="sr-only" data-copy-feedback>Copy token</span>
+              </button>
+            </div>
+            <div class="color-chip">
+              <span class="color-chip__sample color-chip__sample--lift"></span>
+              <div><code>navy_lift</code><span>#11495D</span></div>
+              <button class="token-copy" type="button" data-copy="#11495D" aria-label="Copy navy lift token #11495D">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="9" height="9"></rect><path d="M12 6V3H3v9h3"></path></svg>
+                <span class="sr-only" data-copy-feedback>Copy token</span>
+              </button>
+            </div>
+            <div class="color-chip">
+              <span class="color-chip__sample color-chip__sample--cyan-wash"></span>
+              <div><code>cyan_wash</code><span>#D9F2F3</span></div>
+              <button class="token-copy" type="button" data-copy="#D9F2F3" aria-label="Copy cyan wash token #D9F2F3">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="9" height="9"></rect><path d="M12 6V3H3v9h3"></path></svg>
+                <span class="sr-only" data-copy-feedback>Copy token</span>
+              </button>
+            </div>
+            <div class="color-chip">
+              <span class="color-chip__sample color-chip__sample--white"></span>
+              <div><code>white</code><span>#FFFFFF</span></div>
+              <button class="token-copy" type="button" data-copy="#FFFFFF" aria-label="Copy white token #FFFFFF">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="9" height="9"></rect><path d="M12 6V3H3v9h3"></path></svg>
+                <span class="sr-only" data-copy-feedback>Copy token</span>
+              </button>
+            </div>
+            <div class="color-chip">
+              <span class="color-chip__sample color-chip__sample--ink"></span>
+              <div><code>ink</code><span>#062733</span></div>
+              <button class="token-copy" type="button" data-copy="#062733" aria-label="Copy ink token #062733">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="9" height="9"></rect><path d="M12 6V3H3v9h3"></path></svg>
+                <span class="sr-only" data-copy-feedback>Copy token</span>
+              </button>
+            </div>
+            <div class="color-chip">
+              <span class="color-chip__sample color-chip__sample--slate"></span>
+              <div><code>slate</code><span>#526D78</span></div>
+              <button class="token-copy" type="button" data-copy="#526D78" aria-label="Copy slate token #526D78">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="9" height="9"></rect><path d="M12 6V3H3v9h3"></path></svg>
+                <span class="sr-only" data-copy-feedback>Copy token</span>
+              </button>
+            </div>
+            <div class="color-chip">
+              <span class="color-chip__sample color-chip__sample--rule"></span>
+              <div><code>rule</code><span>#CAD8DB</span></div>
+              <button class="token-copy" type="button" data-copy="#CAD8DB" aria-label="Copy rule token #CAD8DB">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="9" height="9"></rect><path d="M12 6V3H3v9h3"></path></svg>
+                <span class="sr-only" data-copy-feedback>Copy token</span>
+              </button>
+            </div>
+            <div class="color-chip">
+              <span class="color-chip__sample color-chip__sample--amber-wash"></span>
+              <div><code>amber_wash</code><span>#FFF0C8</span></div>
+              <button class="token-copy" type="button" data-copy="#FFF0C8" aria-label="Copy amber wash token #FFF0C8">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="9" height="9"></rect><path d="M12 6V3H3v9h3"></path></svg>
+                <span class="sr-only" data-copy-feedback>Copy token</span>
+              </button>
+            </div>
+            <div class="color-chip">
+              <span class="color-chip__sample color-chip__sample--coral"></span>
+              <div><code>signal_coral</code><span>#F07B68</span></div>
+              <button class="token-copy" type="button" data-copy="#F07B68" aria-label="Copy signal coral token #F07B68">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="9" height="9"></rect><path d="M12 6V3H3v9h3"></path></svg>
+                <span class="sr-only" data-copy-feedback>Copy token</span>
+              </button>
+            </div>
+          </div>
+          <p class="section-note"><span>NOTE 01</span> Amber is a decision signal, not decoration. Use one at a time.</p>
+        </div>
+      </section>
+
+      <section class="section section--ink" id="type" aria-labelledby="type-title">
+        <div class="shell">
+          <header class="section-heading section-heading--reverse">
+            <p class="section-kicker">02 / TYPOGRAPHY</p>
+            <div class="section-heading__body">
+              <h2 id="type-title">Grotesque structure.<br />Mono evidence.</h2>
+              <p>
+                System faces keep the specimen portable. Tight headings carry the voice; monospaced labels
+                carry the facts.
+              </p>
+            </div>
+          </header>
+
+          <div class="type-layout">
+            <div class="type-poster" aria-label="Display type specimen">
+              <div class="type-poster__meta"><span>DISPLAY / 700</span><span>LEADING 0.92</span></div>
+              <div class="type-poster__glyph" aria-hidden="true">Aa</div>
+              <div class="type-poster__baseline" aria-hidden="true"></div>
+              <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+              <p>0123456789 / ± × — §</p>
+              <code>MT-04 · 6 400 MM · REV 01</code>
+            </div>
+
+            <div class="type-scale" aria-label="Typography scale">
+              <div class="type-row type-row--display">
+                <div><code>type.display_xl</code><span>clamp(3.25rem, 7.8vw, 7rem)</span></div>
+                <p>Tide / 04</p>
+              </div>
+              <div class="type-row type-row--heading-l">
+                <div><code>type.heading_l</code><span>clamp(2rem, 3.8vw, 3rem)</span></div>
+                <p>Station overview</p>
+              </div>
+              <div class="type-row type-row--heading-m">
+                <div><code>type.heading_m</code><span>1.5rem / 1.04</span></div>
+                <p>Gate instrumentation</p>
+              </div>
+              <div class="type-row type-row--body-l">
+                <div><code>type.body_l</code><span>1.125rem / 1.65</span></div>
+                <p>Measured language for uncertain water.</p>
+              </div>
+              <div class="type-row type-row--body">
+                <div><code>type.body</code><span>1rem / 1.65</span></div>
+                <p>Quiet authority, drawn with restraint.</p>
+              </div>
+              <div class="type-row type-row--label">
+                <div><code>type.label</code><span>0.75rem / uppercase</span></div>
+                <p>DATUM / ADVISORY / NOMINAL</p>
+              </div>
+            </div>
+          </div>
+          <p class="section-note section-note--reverse"><span>NOTE 02</span> Mono is for dimensions, codes, timestamps, and token names—not paragraphs.</p>
+        </div>
+      </section>
+
+      <section class="section section--paper" id="foundations" aria-labelledby="foundations-title">
+        <div class="shell">
+          <header class="section-heading">
+            <p class="section-kicker">03 / FOUNDATIONS</p>
+            <div class="section-heading__body">
+              <h2 id="foundations-title">Everything has a measure.</h2>
+              <p>
+                The grid creates order. The spacing scale creates rhythm. Hairlines, hard shadows, and short
+                motion keep the system precise.
+              </p>
+            </div>
+          </header>
+
+          <div class="foundation-grid">
+            <article class="foundation-panel foundation-panel--grid">
+              <header class="panel-heading"><span>03.1</span><h3>12-column grid</h3><code>24px gutter</code></header>
+              <div class="grid-demo" aria-label="Twelve-column grid demonstration">
+                <div class="grid-demo__columns" aria-hidden="true">
+                  <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span>
+                  <span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span>
+                </div>
+                <div class="grid-demo__content">
+                  <div class="grid-demo__block grid-demo__block--wide"><span>7 COL / PRIMARY</span></div>
+                  <div class="grid-demo__block grid-demo__block--side"><span>5 COL / EVIDENCE</span></div>
+                </div>
+              </div>
+              <div class="panel-foot"><span>MAX 1320 PX</span><span>48 / 24 / 20 PX MARGINS</span></div>
+            </article>
+
+            <article class="foundation-panel foundation-panel--spacing">
+              <header class="panel-heading"><span>03.2</span><h3>4px spacing base</h3><code>9 steps</code></header>
+              <div class="spacing-scale">
+                <div><code>04</code><span class="space-bar space-bar--1"></span><span>4px</span></div>
+                <div><code>08</code><span class="space-bar space-bar--2"></span><span>8px</span></div>
+                <div><code>12</code><span class="space-bar space-bar--3"></span><span>12px</span></div>
+                <div><code>16</code><span class="space-bar space-bar--4"></span><span>16px</span></div>
+                <div><code>24</code><span class="space-bar space-bar--6"></span><span>24px</span></div>
+                <div><code>32</code><span class="space-bar space-bar--8"></span><span>32px</span></div>
+                <div><code>48</code><span class="space-bar space-bar--12"></span><span>48px</span></div>
+                <div><code>64</code><span class="space-bar space-bar--16"></span><span>64px</span></div>
+                <div><code>96</code><span class="space-bar space-bar--24"></span><span>96px</span></div>
+              </div>
+            </article>
+
+            <article class="foundation-panel foundation-panel--lines">
+              <header class="panel-heading"><span>03.3</span><h3>Line types</h3><code>1–2px</code></header>
+              <div class="line-specimens">
+                <div><span class="line-sample line-sample--hairline"></span><code>hairline / 1px</code></div>
+                <div><span class="line-sample line-sample--heavy"></span><code>heavy / 2px</code></div>
+                <div><span class="line-sample line-sample--dashed"></span><code>hidden / dashed</code></div>
+                <div><span class="line-sample line-sample--center"></span><code>center / long dash</code></div>
+                <div><span class="crosshair-sample" aria-hidden="true"></span><code>registration / crosshair</code></div>
+              </div>
+            </article>
+
+            <article class="foundation-panel foundation-panel--geometry">
+              <header class="panel-heading"><span>03.4</span><h3>Corners &amp; elevation</h3><code>hard offset</code></header>
+              <div class="geometry-specimens">
+                <div class="radius-sample"><span class="radius-sample__shape radius-sample__shape--square"></span><code>square / 0px</code></div>
+                <div class="radius-sample"><span class="radius-sample__shape radius-sample__shape--instrument"></span><code>instrument / 2px</code></div>
+                <div class="elevation-sample"><span class="elevation-sample__plate elevation-sample__plate--rest"></span><code>rest</code></div>
+                <div class="elevation-sample"><span class="elevation-sample__plate elevation-sample__plate--raised"></span><code>raised</code></div>
+              </div>
+            </article>
+
+            <article class="foundation-panel foundation-panel--motion">
+              <header class="panel-heading"><span>03.5</span><h3>Motion, measured</h3><code>transform + opacity</code></header>
+              <div class="motion-specimens">
+                <div class="motion-sample"><code>fast / 120ms</code><span class="motion-track"><i></i></span><span>copy feedback</span></div>
+                <div class="motion-sample"><code>base / 180ms</code><span class="motion-track"><i></i></span><span>control state</span></div>
+                <div class="motion-sample"><code>draw / 420ms</code><span class="motion-track"><i></i></span><span>line reveal</span></div>
+              </div>
+              <div class="motion-controls">
+                <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-describedby="motion-toggle-status">Pause motion</button>
+                <span class="motion-toggle__status" id="motion-toggle-status" aria-live="polite">Motion running</span>
+              </div>
+              <p class="motion-note">Pause motion stops the status pulse and every track marker. Reduced motion removes entrance, drawing, and smooth-scroll behavior.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--components" id="components" aria-labelledby="components-title">
+        <div class="shell">
+          <header class="section-heading">
+            <p class="section-kicker">04 / COMPONENTS</p>
+            <div class="section-heading__body">
+              <h2 id="components-title">Controls with a paper trail.</h2>
+              <p>
+                Components behave like instruments: explicit labels, stable footprints, readable states, and
+                no mystery between action and result.
+              </p>
+            </div>
+          </header>
+
+          <div class="component-grid">
+            <article class="component-panel component-panel--buttons">
+              <header class="panel-heading"><span>04.1</span><h3>Buttons</h3><code>44px min</code></header>
+              <div class="button-specimens">
+                <button class="button button--primary" type="button">
+                  Plot survey route
+                  <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 5l4 4-4 4"></path></svg>
+                </button>
+                <button class="button button--secondary" type="button">
+                  <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v9M5.5 7.5 9 11l3.5-3.5M3 13v3h12v-3"></path></svg>
+                  Export drawing
+                </button>
+                <button class="button button--quiet" type="button">View standards <span aria-hidden="true">↗</span></button>
+                <button class="button button--primary" type="button" disabled>Locked datum</button>
+              </div>
+              <div class="panel-foot"><span>ACTION / SECONDARY / QUIET / DISABLED</span><span>FOCUS +2PX</span></div>
+            </article>
+
+            <article class="component-panel component-panel--form">
+              <header class="panel-heading"><span>04.2</span><h3>Station identifier</h3><code>local validation</code></header>
+              <form id="station-form" class="station-form" novalidate>
+                <label for="station-code">Station code</label>
+                <div class="station-form__row">
+                  <input
+                    id="station-code"
+                    name="station-code"
+                    type="text"
+                    value="MT-04"
+                    inputmode="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="station-help station-feedback"
+                  />
+                  <button class="button button--primary" type="submit">Check code</button>
+                </div>
+                <p id="station-help" class="field-help">Two letters, a hyphen, and two numbers. Example: MT-04.</p>
+                <p id="station-feedback" class="field-feedback" role="status" aria-live="polite"></p>
+              </form>
+              <div class="panel-foot"><span>NO DATA LEAVES THE BROWSER</span><span>ARIA-INVALID</span></div>
+            </article>
+
+            <article class="component-panel component-panel--badges">
+              <header class="panel-heading"><span>04.3</span><h3>Badges</h3><code>word + mark</code></header>
+              <div class="badge-specimens">
+                <span class="badge badge--verified"><i></i> VERIFIED</span>
+                <span class="badge badge--advisory"><i></i> SURGE WATCH</span>
+                <span class="badge badge--draft"><i></i> DRAFT 0.4</span>
+                <span class="badge badge--fault"><i></i> SENSOR FAULT</span>
+              </div>
+              <p class="component-caption">Status is never communicated by color alone.</p>
+            </article>
+
+            <article class="component-panel component-panel--status">
+              <header class="panel-heading"><span>04.4</span><h3>Status card</h3><code>instrument surface</code></header>
+              <div class="status-card">
+                <div class="status-card__head">
+                  <div><span>NORTH GATE / MT-04</span><h4>Hydraulic load</h4></div>
+                  <span class="badge badge--advisory"><i></i> ADVISORY</span>
+                </div>
+                <div class="status-card__reading"><strong>62</strong><span>%</span><small>+4% / 15 MIN</small></div>
+                <svg class="status-card__chart" viewBox="0 0 420 92" role="img" aria-label="Hydraulic load trend rising gently from 54 to 62 percent">
+                  <path class="chart-grid" d="M0 23h420M0 46h420M0 69h420"></path>
+                  <path class="chart-area" d="M0 70 42 63 84 66 126 54 168 58 210 43 252 47 294 32 336 37 378 22 420 27V92H0Z"></path>
+                  <path class="chart-line" d="M0 70 42 63 84 66 126 54 168 58 210 43 252 47 294 32 336 37 378 22 420 27"></path>
+                  <circle class="chart-point" cx="420" cy="27" r="4"></circle>
+                </svg>
+                <dl class="status-card__meta">
+                  <div><dt>WATER LEVEL</dt><dd>+1.82 m</dd></div>
+                  <div><dt>GATE ANGLE</dt><dd>38.4°</dd></div>
+                  <div><dt>CALIBRATED</dt><dd>2026.12.18</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="component-panel component-panel--diagram">
+              <header class="panel-heading"><span>04.5</span><h3>Annotated diagram</h3><code>inline SVG / responsive</code></header>
+              <figure class="pump-diagram" tabindex="0" aria-label="Scrollable pump station schematic on narrow screens">
+                <svg viewBox="0 0 1080 430" role="img" aria-labelledby="pump-title pump-description">
+                  <title id="pump-title">Annotated fictional pump-station flow diagram</title>
+                  <desc id="pump-description">
+                    Sea water enters a screened intake, passes through a pump and check valve, then moves through
+                    a header toward a service manifold. Callouts identify the intake, pump, valve, and flow direction.
+                  </desc>
+                  <defs>
+                    <pattern id="pump-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <path d="M24 0H0V24" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.12"></path>
+                    </pattern>
+                    <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M0 0 10 5 0 10z" fill="#7DE0E8"></path>
+                    </marker>
+                  </defs>
+                  <rect width="1080" height="430" fill="url(#pump-grid)"></rect>
+                  <g class="pump-dimension" aria-hidden="true">
+                    <path d="M120 112v-42M940 112v-42M120 82h820"></path>
+                    <path d="m113 75 14 14M933 75l14 14"></path>
+                    <rect x="482" y="69" width="96" height="26"></rect>
+                    <text x="530" y="86" text-anchor="middle">12 600</text>
+                  </g>
+                  <g class="pump-flow" aria-hidden="true">
+                    <path d="M70 238h190"></path>
+                    <path d="M410 238h150"></path>
+                    <path d="M690 238h250"></path>
+                    <path d="M70 238h870" marker-end="url(#flow-arrow)"></path>
+                  </g>
+                  <g class="pump-equipment">
+                    <path d="M130 184h150v108H130z"></path>
+                    <path d="M150 202h110v72H150z"></path>
+                    <path d="M165 216h80M165 232h80M165 248h80"></path>
+                    <circle cx="550" cy="238" r="72"></circle>
+                    <circle cx="550" cy="238" r="52"></circle>
+                    <path d="m550 194 16 32 33 5-24 24 6 34-31-16-31 16 6-34-24-24 33-5z"></path>
+                    <path d="M754 190h70v96h-70zM784 166v24"></path>
+                    <path d="m768 204 52 68M820 204l-52 68"></path>
+                    <path d="M900 190h40v96h-40zM900 214h40M900 262h40"></path>
+                  </g>
+                  <g class="pump-centerline" aria-hidden="true">
+                    <path d="M90 238h900"></path>
+                    <path d="M550 142v192"></path>
+                  </g>
+                  <g class="pump-labels" aria-hidden="true">
+                    <path d="M205 184v-48h-70"></path>
+                    <text x="135" y="126" text-anchor="middle">01 / SCREENED INTAKE</text>
+                    <path d="M550 166v-42h104"></path>
+                    <text x="664" y="116">02 / PUMP P-04</text>
+                    <path d="M789 190v-48h104"></path>
+                    <text x="903" y="134" text-anchor="middle">03 / CHECK VALVE</text>
+                    <path d="M920 286v58h104"></path>
+                    <text x="1024" y="332" text-anchor="end">04 / SERVICE HEADER</text>
+                    <text x="70" y="282">SEA WATER</text>
+                    <text x="930" y="282">TO MANIFOLD</text>
+                  </g>
+                  <g class="pump-registration" aria-hidden="true">
+                    <path d="M34 30v24M22 42h24"></path>
+                    <circle cx="34" cy="42" r="8"></circle>
+                    <path d="M1046 388v24M1034 400h24"></path>
+                    <circle cx="1046" cy="400" r="8"></circle>
+                  </g>
+                </svg>
+                <figcaption><span>FIG. 02 — PUMP STATION / FLOW SCHEMATIC</span><span>NOT TO SCALE</span></figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="shell closing__inner">
+          <div>
+            <p class="section-kicker">END OF SPECIMEN / REV 01</p>
+            <h2 id="closing-title">Build with a steady hand.</h2>
+          </div>
+          <div class="closing__exports">
+            <p>Take the language with you. The complete token set and original design notes ship with the item.</p>
+            <a class="button button--primary" href="tokens.json" download>
+              Download tokens
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v9M5.5 7.5 9 11l3.5-3.5M3 13v3h12v-3"></path></svg>
+            </a>
+            <a class="button button--ghost" href="DESIGN.md" download>Read DESIGN.md</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell site-footer__inner">
+        <span>BLUEPRINT / FICTIONAL MARITIME SYSTEMS</span>
+        <span>ORIGINAL SPECIMEN · MIT · 2026</span>
+        <a href="#top">BACK TO DATUM ↑</a>
+      </div>
+    </footer>
+
+    <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+  </body>
+</html>

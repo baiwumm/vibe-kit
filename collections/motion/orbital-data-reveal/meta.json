@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "motion",
+  "slug": "orbital-data-reveal",
+  "title": "Orbital Data Reveal — Satellite Telemetry Motion",
+  "description": "A blueprint-style satellite telemetry reveal with three orbital strokes, six animated metric nodes, a live pass ledger, and three switchable datasets.",
+  "i18n": {
+    "zh": {
+      "title": "轨道数据揭幕 — 卫星遥测动效",
+      "description": "蓝图风格的卫星遥测揭幕动效：三条轨道描边、六个指标节点、实时过境台账与三组可切换数据集。"
+    }
+  },
+  "category": "data-viz",
+  "style": "blueprint",
+  "tags": ["telemetry", "satellite", "orbital", "data-viz", "blueprint", "svg", "motion"],
+  "createdAt": "2026-12-30",
+  "stack": ["html", "css", "javascript"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

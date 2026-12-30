@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Wabi-Sabi is an original quiet-material design system for fictional slow hospitality tools.">
+    <meta name="theme-color" content="#F2EEE3">
+    <title>Wabi-Sabi — Quiet Material System</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to the specimen</a>
+
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M7 6h11v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 4v11m-4-4 4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-leaf" viewBox="0 0 24 24">
+        <path d="M19 4C10 3 5 8 5 14c0 3 2 5 5 5 6 0 9-6 9-15Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M4 21c2-6 6-10 12-14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+    </svg>
+
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="container masthead__inner">
+        <a class="wordmark" href="#top" aria-label="Wabi-Sabi, back to top">
+          <span class="wordmark__seal" aria-hidden="true">w.</span>
+          <span class="wordmark__name">Wabi—Sabi<small>quiet material system</small></span>
+        </a>
+        <nav class="masthead__nav" aria-label="Specimen sections">
+          <a href="#palette">Palette</a>
+          <a href="#typography">Type</a>
+          <a href="#materials">Materials</a>
+          <a href="#components">Components</a>
+        </nav>
+        <div class="masthead__actions">
+          <a class="text-link" href="tokens.json" download>
+            Tokens
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+          </a>
+          <a class="text-link" href="DESIGN.md" download>
+            Design notes
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">A material language for slow hospitality</p>
+            <h1 id="hero-title">Make room<br>for the<br><em>unfinished.</em></h1>
+            <p class="hero__lede">Wabi-Sabi is a quiet design system for tea rooms, guestbooks, and tools that believe a little less interface leaves more room for the visit.</p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#palette">
+                Explore the materials
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </a>
+              <a class="button button--quiet" href="#components">View components</a>
+            </div>
+            <p class="hero__footnote"><span aria-hidden="true"></span> Original static specimen · No external assets</p>
+          </div>
+
+          <div class="hero__material">
+            <figure class="material-study" aria-labelledby="material-caption">
+              <div class="material-study__sun" aria-hidden="true"></div>
+              <div class="material-study__stone" aria-hidden="true"></div>
+              <div class="material-study__vessel" aria-hidden="true"><span></span></div>
+              <svg class="material-study__sprig" viewBox="0 0 160 220" aria-hidden="true">
+                <path d="M29 208C59 164 74 111 103 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M63 151C36 148 21 131 19 109c24 2 40 17 44 42ZM76 116c24-5 39-21 41-43-23 5-38 20-41 43ZM88 82C66 78 54 63 53 43c21 4 33 18 35 39ZM99 48c18-7 28-20 28-37-18 6-27 19-28 37Z" fill="currentColor" opacity=".78"/>
+                <path d="M51 173c19-4 33-17 36-35-20 4-33 16-36 35Z" fill="currentColor" opacity=".52"/>
+              </svg>
+              <span class="material-study__number" aria-hidden="true">Material study<br>No. 01</span>
+            </figure>
+            <figcaption id="material-caption">Clay, ash, and moss. Surfaces that ask to be touched.</figcaption>
+            <div class="hero__aside">
+              <p class="label">Design position</p>
+              <p>Useful calm, honest grain, and one beautifully unfinished edge.</p>
+            </div>
+          </div>
+        </div>
+        <div class="container hero__baseline">
+          <span>Rice paper / Sumi ink / Moss / Clay / Ash</span>
+          <span>Specimen 01 — 2026</span>
+        </div>
+      </section>
+
+      <section class="section" id="palette" aria-labelledby="palette-title">
+        <div class="container">
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow">01 / Palette</p>
+              <h2 id="palette-title">Five materials.<br>Eleven tones.</h2>
+            </div>
+            <div class="section-heading__intro">
+              <p>A small palette with a long memory: warm paper for the ground, sumi ink for language, and quieter mineral tones for everything between.</p>
+              <p class="hint">Select a swatch to copy its exact hex value.</p>
+            </div>
+          </header>
+
+          <div class="pigment-grid">
+            <button class="pigment" type="button" data-copy="#F2EEE3" data-copy-label="Rice paper · #F2EEE3" aria-label="Copy Rice paper hex #F2EEE3">
+              <span class="pigment__swatch" style="--pigment: #F2EEE3; --pigment-ink: #262B24;">
+                <span class="pigment__number">01</span>
+                <span class="pigment__copy"><svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>Copy</span>
+              </span>
+              <span class="pigment__meta">
+                <span class="pigment__name">Rice paper</span>
+                <code>#F2EEE3</code>
+                <span class="pigment__role">Ground</span>
+              </span>
+            </button>
+            <button class="pigment" type="button" data-copy="#262B24" data-copy-label="Sumi ink · #262B24" aria-label="Copy Sumi ink hex #262B24">
+              <span class="pigment__swatch" style="--pigment: #262B24; --pigment-ink: #FAF8F1;">
+                <span class="pigment__number">02</span>
+                <span class="pigment__copy"><svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>Copy</span>
+              </span>
+              <span class="pigment__meta">
+                <span class="pigment__name">Sumi ink</span>
+                <code>#262B24</code>
+                <span class="pigment__role">Language</span>
+              </span>
+            </button>
+            <button class="pigment" type="button" data-copy="#A96346" data-copy-label="Clay · #A96346" aria-label="Copy Clay hex #A96346">
+              <span class="pigment__swatch" style="--pigment: #A96346; --pigment-ink: #FFFFFF;">
+                <span class="pigment__number">03</span>
+                <span class="pigment__copy"><svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>Copy</span>
+              </span>
+              <span class="pigment__meta">
+                <span class="pigment__name">Clay</span>
+                <code>#A96346</code>
+                <span class="pigment__role">Warmth</span>
+              </span>
+            </button>
+            <button class="pigment" type="button" data-copy="#566548" data-copy-label="Moss · #566548" aria-label="Copy Moss hex #566548">
+              <span class="pigment__swatch" style="--pigment: #566548; --pigment-ink: #FAF8F1;">
+                <span class="pigment__number">04</span>
+                <span class="pigment__copy"><svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>Copy</span>
+              </span>
+              <span class="pigment__meta">
+                <span class="pigment__name">Moss</span>
+                <code>#566548</code>
+                <span class="pigment__role">Ritual</span>
+              </span>
+            </button>
+            <button class="pigment" type="button" data-copy="#A9AC9E" data-copy-label="Ash · #A9AC9E" aria-label="Copy Ash hex #A9AC9E">
+              <span class="pigment__swatch" style="--pigment: #A9AC9E; --pigment-ink: #262B24;">
+                <span class="pigment__number">05</span>
+                <span class="pigment__copy"><svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>Copy</span>
+              </span>
+              <span class="pigment__meta">
+                <span class="pigment__name">Ash</span>
+                <code>#A9AC9E</code>
+                <span class="pigment__role">Stone</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="tone-strip">
+            <p class="label">Supporting tones</p>
+            <div class="tone-strip__list">
+              <button type="button" class="tone-chip" data-copy="#E4DECF" data-copy-label="Paper, deep · #E4DECF" aria-label="Copy Paper deep hex #E4DECF"><span style="--tone: #E4DECF;"></span>Paper deep <code>#E4DECF</code></button>
+              <button type="button" class="tone-chip" data-copy="#FAF8F1" data-copy-label="Sheet · #FAF8F1" aria-label="Copy Sheet hex #FAF8F1"><span style="--tone: #FAF8F1;"></span>Sheet <code>#FAF8F1</code></button>
+              <button type="button" class="tone-chip" data-copy="#555C50" data-copy-label="Ink, soft · #555C50" aria-label="Copy Ink soft hex #555C50"><span style="--tone: #555C50;"></span>Ink soft <code>#555C50</code></button>
+              <button type="button" class="tone-chip" data-copy="#666E5D" data-copy-label="Ash, deep · #666E5D" aria-label="Copy Ash deep hex #666E5D"><span style="--tone: #666E5D;"></span>Ash deep <code>#666E5D</code></button>
+              <button type="button" class="tone-chip" data-copy="#874A33" data-copy-label="Clay, deep · #874A33" aria-label="Copy Clay deep hex #874A33"><span style="--tone: #874A33;"></span>Clay deep <code>#874A33</code></button>
+              <button type="button" class="tone-chip" data-copy="#D7DDCA" data-copy-label="Moss, pale · #D7DDCA" aria-label="Copy Moss pale hex #D7DDCA"><span style="--tone: #D7DDCA;"></span>Moss pale <code>#D7DDCA</code></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--band" id="typography" aria-labelledby="typography-title">
+        <div class="container">
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow">02 / Typography</p>
+              <h2 id="typography-title">Set, not assembled.</h2>
+            </div>
+            <div class="section-heading__intro">
+              <p>A literary serif gives the system its voice; a humanist sans keeps the working parts legible. Both come from the reader’s machine.</p>
+            </div>
+          </header>
+
+          <div class="type-layout">
+            <aside class="type-note" aria-label="Typography rules">
+              <p class="label">The working pair</p>
+              <dl>
+                <div><dt>Display</dt><dd>Iowan Old Style<br>Palatino Linotype<br>Book Antiqua<br>Palatino · Georgia</dd></div>
+                <div><dt>Text</dt><dd>Avenir Next<br>Avenir · Segoe UI<br>Helvetica Neue · Arial</dd></div>
+                <div><dt>Label</dt><dd>SFMono · Consolas<br>Liberation Mono</dd></div>
+              </dl>
+              <p class="type-note__measure">52–66 characters<br><span>comfortable measure</span></p>
+            </aside>
+
+            <div class="type-scale">
+              <div class="type-row type-row--hero">
+                <div class="type-row__meta"><span>01 / Hero</span><code>font_size.hero</code></div>
+                <p class="type-sample type-sample--hero">Unfinished,<br><em>on purpose.</em></p>
+              </div>
+              <div class="type-row type-row--section">
+                <div class="type-row__meta"><span>02 / Section</span><code>font_size.section</code></div>
+                <p class="type-sample type-sample--section">A place to pause.</p>
+              </div>
+              <div class="type-row type-row--card">
+                <div class="type-row__meta"><span>03 / Card</span><code>font_size.card</code></div>
+                <p class="type-sample type-sample--card">Tea, without hurry.</p>
+              </div>
+              <div class="type-row type-row--body">
+                <div class="type-row__meta"><span>04 / Body</span><code>font_size.body · 1.7</code></div>
+                <p class="type-sample type-sample--body">The room is ready before anyone arrives: paper on the table, a cup within reach, and enough silence for the kettle to be heard in the next room.</p>
+              </div>
+              <div class="type-row type-row--label">
+                <div class="type-row__meta"><span>05 / Label</span><code>font_size.label · 0.12em</code></div>
+                <p class="type-sample type-sample--label">Reservations · rituals · small gatherings</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="materials" aria-labelledby="materials-title">
+        <div class="container">
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow">03 / Working materials</p>
+              <h2 id="materials-title">Rules you can feel.</h2>
+            </div>
+            <div class="section-heading__intro">
+              <p>Spacing, geometry, texture, elevation, and motion are one material vocabulary. Select a spacing value to copy it.</p>
+              <a class="text-link" href="tokens.json" download>Export all tokens <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg></a>
+            </div>
+          </header>
+
+          <div class="token-grid">
+            <article class="token-panel token-panel--spacing" aria-labelledby="spacing-title">
+              <header class="token-panel__header"><div><p class="label">space</p><h3 id="spacing-title">A four-pixel breath</h3></div><span class="token-panel__index">01</span></header>
+              <div class="spacing-list">
+                <button type="button" data-copy="4px" data-copy-label="space.1 · 4px" aria-label="Copy space.1, 4 pixels"><code>space.1</code><span class="spacing-track"><span style="width: 4px;"></span></span><span>4px</span></button>
+                <button type="button" data-copy="8px" data-copy-label="space.2 · 8px" aria-label="Copy space.2, 8 pixels"><code>space.2</code><span class="spacing-track"><span style="width: 8px;"></span></span><span>8px</span></button>
+                <button type="button" data-copy="12px" data-copy-label="space.3 · 12px" aria-label="Copy space.3, 12 pixels"><code>space.3</code><span class="spacing-track"><span style="width: 12px;"></span></span><span>12px</span></button>
+                <button type="button" data-copy="16px" data-copy-label="space.4 · 16px" aria-label="Copy space.4, 16 pixels"><code>space.4</code><span class="spacing-track"><span style="width: 16px;"></span></span><span>16px</span></button>
+                <button type="button" data-copy="24px" data-copy-label="space.5 · 24px" aria-label="Copy space.5, 24 pixels"><code>space.5</code><span class="spacing-track"><span style="width: 24px;"></span></span><span>24px</span></button>
+                <button type="button" data-copy="32px" data-copy-label="space.6 · 32px" aria-label="Copy space.6, 32 pixels"><code>space.6</code><span class="spacing-track"><span style="width: 32px;"></span></span><span>32px</span></button>
+                <button type="button" data-copy="48px" data-copy-label="space.7 · 48px" aria-label="Copy space.7, 48 pixels"><code>space.7</code><span class="spacing-track"><span style="width: 48px;"></span></span><span>48px</span></button>
+                <button type="button" data-copy="72px" data-copy-label="space.8 · 72px" aria-label="Copy space.8, 72 pixels"><code>space.8</code><span class="spacing-track"><span style="width: 72px;"></span></span><span>72px</span></button>
+                <button type="button" data-copy="96px" data-copy-label="space.9 · 96px" aria-label="Copy space.9, 96 pixels"><code>space.9</code><span class="spacing-track"><span style="width: 96px;"></span></span><span>96px</span></button>
+              </div>
+            </article>
+
+            <article class="token-panel token-panel--radius" aria-labelledby="radius-title">
+              <header class="token-panel__header"><div><p class="label">radius</p><h3 id="radius-title">Softly unequal</h3></div><span class="token-panel__index">02</span></header>
+              <div class="radius-list">
+                <div class="radius-sample"><span class="radius-sample__shape radius-sample__shape--small"></span><code>small</code><span>6px</span></div>
+                <div class="radius-sample"><span class="radius-sample__shape radius-sample__shape--medium"></span><code>medium</code><span>14px</span></div>
+                <div class="radius-sample"><span class="radius-sample__shape radius-sample__shape--large"></span><code>large</code><span>28px</span></div>
+                <div class="radius-sample"><span class="radius-sample__shape radius-sample__shape--organic"></span><code>organic</code><span>58 / 42 / 47 / 53</span></div>
+              </div>
+              <p class="token-panel__note">One irregular edge per composition. Pills stay with compact controls.</p>
+            </article>
+
+            <article class="token-panel token-panel--elevation" aria-labelledby="elevation-title">
+              <header class="token-panel__header"><div><p class="label">elevation</p><h3 id="elevation-title">Barely off the table</h3></div><span class="token-panel__index">03</span></header>
+              <div class="elevation-list">
+                <div class="elevation-sample elevation-sample--inset"><span>Pressed</span><code>inset</code></div>
+                <div class="elevation-sample elevation-sample--sheet"><span>Sheet</span><code>sheet</code></div>
+                <div class="elevation-sample elevation-sample--raised"><span>Lifted</span><code>raised</code></div>
+              </div>
+              <p class="token-panel__note">Warm shadows, no gloss. Borders carry more hierarchy than depth.</p>
+            </article>
+
+            <article class="token-panel token-panel--texture" aria-labelledby="texture-title">
+              <header class="token-panel__header"><div><p class="label">texture</p><h3 id="texture-title">Paper with a memory</h3></div><span class="token-panel__index">04</span></header>
+              <div class="texture-study">
+                <div class="texture-study__sheet"><span>Fiber, not noise.</span></div>
+                <div class="texture-study__recipe">
+                  <code>grain_opacity · 0.26</code>
+                  <code>fiber_size · 180px</code>
+                  <p>Layered radial and linear gradients, fixed above the page and multiplied into the surface. No image files.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="token-panel token-panel--motion" aria-labelledby="motion-title">
+              <header class="token-panel__header"><div><p class="label">motion</p><h3 id="motion-title">A change in room light</h3></div><span class="token-panel__index">05</span></header>
+              <div class="motion-study">
+                <div class="motion-study__cup" aria-hidden="true">
+                  <span class="steam steam--one"></span><span class="steam steam--two"></span><span class="steam steam--three"></span>
+                  <span class="motion-cup"></span>
+                </div>
+                <button class="button button--quiet button--small" id="motion-toggle" type="button" aria-pressed="false">Pause steam</button>
+              </div>
+              <dl class="motion-values">
+                <div><dt>fast</dt><dd>180ms</dd></div>
+                <div><dt>base</dt><dd>480ms</dd></div>
+                <div><dt>slow</dt><dd>1200ms</dd></div>
+                <div><dt>steam</dt><dd>6s</dd></div>
+                <div><dt>easing</dt><dd>cubic-bezier(0.22,1,0.36,1)</dd></div>
+              </dl>
+              <p class="token-panel__note">Reduced-motion preferences hide steam and remove entrance movement.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--band" id="components" aria-labelledby="components-title">
+        <div class="container">
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow">04 / Component folio</p>
+              <h2 id="components-title" tabindex="-1">Quiet, still usable.</h2>
+            </div>
+            <div class="section-heading__intro">
+              <p>A small working set for the fictional hospitality suite: invitations, fields, notes, and one tea ritual. Nothing here sends data anywhere.</p>
+            </div>
+          </header>
+
+          <div class="component-grid">
+            <article class="component-panel component-panel--controls" aria-labelledby="controls-title">
+              <header class="folio-label"><span>A / Controls</span><span>01</span></header>
+              <h3 id="controls-title">A gentle invitation.</h3>
+              <p>Actions are direct, labels are visible, and the primary button borrows the warmth of fired clay.</p>
+              <div class="button-stack" aria-label="Button samples">
+                <button class="button button--primary" type="button">Begin a ritual <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+                <button class="button button--secondary" type="button">Keep for later</button>
+                <button class="button button--quiet" type="button">Read the house rules</button>
+              </div>
+              <form class="ritual-form" id="ritual-form" novalidate>
+                <div class="field-heading"><label for="sitting-name">Name this sitting</label><span>40 characters</span></div>
+                <input id="sitting-name" name="sitting" type="text" maxlength="40" placeholder="The window table" autocomplete="off" aria-describedby="field-hint form-status" required>
+                <p class="field-hint" id="field-hint">Kept only for this visit. No account, no server.</p>
+                <div class="form-actions">
+                  <button class="button button--primary button--small" type="submit">Keep note</button>
+                  <button class="button button--quiet button--small" type="reset">Clear</button>
+                </div>
+                <p class="field-status" id="form-status" role="status" aria-live="polite"></p>
+              </form>
+            </article>
+
+            <article class="component-panel component-panel--ritual" aria-labelledby="ritual-title">
+              <header class="folio-label"><span>B / Tea ritual</span><span>02</span></header>
+              <div class="ritual-card" id="ritual-card">
+                <div class="ritual-card__top"><span>House ritual</span><span>06 min</span></div>
+                <div class="tea-illustration" aria-hidden="true">
+                  <span class="steam steam--one"></span><span class="steam steam--two"></span><span class="steam steam--three"></span>
+                  <span class="tea-saucer"></span>
+                  <span class="tea-cup"><span></span></span>
+                </div>
+                <p class="ritual-card__kicker">Hōjicha at dusk</p>
+                <h3 id="ritual-title">A small, warm pause.</h3>
+                <p>Roasted tea, a low lamp, and six minutes with nowhere else to be.</p>
+                <dl class="ritual-meta">
+                  <div><dt>Leaf</dt><dd>Hōjicha</dd></div>
+                  <div><dt>Water</dt><dd>80°C</dd></div>
+                  <div><dt>Steep</dt><dd>06 min</dd></div>
+                </dl>
+                <button class="button button--sheet" id="select-ritual" type="button" aria-pressed="false">
+                  <span>Choose this ritual</span>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+                </button>
+              </div>
+            </article>
+
+            <div class="component-panel component-panel--aside">
+              <figure class="quote-card" aria-labelledby="quote-citation">
+                <span class="quote-card__mark" aria-hidden="true">“</span>
+                <blockquote>The bowl is not incomplete. It is ready for what comes next.</blockquote>
+                <figcaption id="quote-citation">House note No. 04</figcaption>
+              </figure>
+              <aside class="notice" id="notice" aria-labelledby="notice-title">
+                <span class="notice__icon" aria-hidden="true"><svg class="icon"><use href="#icon-leaf"></use></svg></span>
+                <div>
+                  <h3 id="notice-title">A slower default</h3>
+                  <p>Leave the last five minutes of a sitting unplanned.</p>
+                </div>
+                <button class="icon-button" id="dismiss-notice" type="button" aria-label="Dismiss the slower default notice"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="label">Wabi-Sabi / Material system 01</p>
+          <h2>Leave one edge<br><em>unmended.</em></h2>
+        </div>
+        <div class="footer__notes">
+          <p>An original language for tools that make room: honest surfaces, patient type, and enough space for a person to arrive.</p>
+          <div class="footer__links">
+            <a class="text-link" href="tokens.json" download>tokens.json <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg></a>
+            <a class="text-link" href="DESIGN.md" download>DESIGN.md <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg></a>
+            <a class="text-link" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer__baseline"><span>Original work · MIT</span><span>System type · CSS texture · Inline SVG</span></div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

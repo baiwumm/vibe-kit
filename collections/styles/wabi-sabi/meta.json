@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "styles",
+  "slug": "wabi-sabi",
+  "style": "wabi-sabi",
+  "title": "Wabi-Sabi",
+  "description": "An original quiet-material design system for slow hospitality tools, built on rice paper, clay, moss, and patient typography.",
+  "i18n": {
+    "zh": {
+      "title": "侘寂",
+      "description": "为茶室、宾客簿与慢仪式工具打造的原创静谧材质设计系统，以米纸、陶土、苔藓与从容的排版为基底。"
+    }
+  },
+  "tags": [
+    "quiet-material",
+    "slow-hospitality",
+    "paper-grain",
+    "organic-geometry",
+    "editorial-typography"
+  ],
+  "createdAt": "2026-12-30",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "design-tokens",
+    "inline-svg"
+  ],
+  "models": [
+    "DeepSeek Harness:Step 5"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An original blueprint-style satellite telemetry reveal with orbital strokes, animated metric nodes, and three switchable datasets."
+    />
+    <meta name="theme-color" content="#07111c" />
+    <title>Orbital Data Reveal — Satellite Telemetry Motion</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="Orbital Data Reveal">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false">
+              <circle cx="20" cy="20" r="4" />
+              <ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-28 20 20)" />
+              <ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(38 20 20)" />
+              <circle class="brand__satellite" cx="33" cy="11" r="2.2" />
+            </svg>
+          </span>
+          <span class="brand__copy">
+            <strong>Orbital</strong>
+            <small>Data reveal / 07</small>
+          </span>
+        </div>
+
+        <div class="topbar__meta" aria-label="Demo metadata">
+          <span>Motion study</span>
+          <span>Telemetry / 03 datasets</span>
+        </div>
+
+        <div class="status-chip" id="status-chip" data-state="acquiring">
+          <span class="status-chip__dot" aria-hidden="true"></span>
+          <span id="status-text">Acquiring</span>
+        </div>
+      </header>
+
+      <main class="workspace" id="main">
+        <section class="visual-panel" aria-labelledby="page-title">
+          <header class="panel-heading">
+            <div class="panel-heading__copy">
+              <p class="eyebrow">Orbital mechanics · live reveal</p>
+              <h1 id="page-title">Orbital Data Reveal</h1>
+              <p class="lede">
+                A pass of telemetry resolves from three orbital traces into one readable instrument.
+              </p>
+            </div>
+            <div class="coordinate-block" aria-label="Current dataset coordinates">
+              <span id="coordinate-code">AST-7 / 42108</span>
+              <span id="coordinate-orbit">LEO relay · 53.2°</span>
+              <span>Frame 001—006</span>
+            </div>
+          </header>
+
+          <div class="orbit-viewport" id="orbit-viewport">
+            <div class="orbit-tilt" id="orbit-tilt">
+              <svg
+                class="orbit-svg"
+                viewBox="0 0 800 680"
+                role="presentation"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <defs>
+                  <pattern id="small-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M32 0H0V32" fill="none" stroke="currentColor" stroke-width="0.55" />
+                  </pattern>
+                  <pattern id="major-grid" width="160" height="160" patternUnits="userSpaceOnUse">
+                    <rect width="160" height="160" fill="url(#small-grid)" />
+                    <path d="M160 0H0V160" fill="none" stroke="currentColor" stroke-width="0.9" />
+                  </pattern>
+                  <radialGradient id="field-glow" cx="50%" cy="48%" r="58%">
+                    <stop offset="0%" stop-color="#16374a" stop-opacity="0.48" />
+                    <stop offset="58%" stop-color="#0a1b2a" stop-opacity="0.2" />
+                    <stop offset="100%" stop-color="#07111c" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#67e8f2" stop-opacity="0.16" />
+                    <stop offset="70%" stop-color="#67e8f2" stop-opacity="0.04" />
+                    <stop offset="100%" stop-color="#67e8f2" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <rect class="svg-field" x="24" y="24" width="752" height="632" rx="2" />
+                <rect class="svg-grid" x="24" y="24" width="752" height="632" rx="2" />
+                <rect class="svg-vignette" x="24" y="24" width="752" height="632" rx="2" />
+
+                <path
+                  class="svg-registration"
+                  d="M24 78V24H78M722 24H776V78M776 602V656H722M78 656H24V602"
+                />
+                <path class="svg-axis" d="M400 58V622M76 340H724" />
+                <path class="svg-axis-tick" d="M400 50V66M400 614V630M68 340H84M716 340H732" />
+
+                <g class="orbit-guides">
+                  <ellipse cx="400" cy="340" rx="306" ry="196" transform="rotate(-12 400 340)" />
+                  <ellipse cx="400" cy="340" rx="246" ry="152" transform="rotate(38 400 340)" />
+                  <ellipse cx="400" cy="340" rx="176" ry="116" transform="rotate(78 400 340)" />
+                </g>
+
+                <g class="orbit-strokes">
+                  <ellipse
+                    class="orbit-stroke orbit-stroke--cyan"
+                    data-orbit
+                    pathLength="1"
+                    cx="400"
+                    cy="340"
+                    rx="306"
+                    ry="196"
+                    transform="rotate(-12 400 340)"
+                  />
+                  <ellipse
+                    class="orbit-stroke orbit-stroke--amber"
+                    data-orbit
+                    pathLength="1"
+                    cx="400"
+                    cy="340"
+                    rx="246"
+                    ry="152"
+                    transform="rotate(38 400 340)"
+                  />
+                  <ellipse
+                    class="orbit-stroke orbit-stroke--cool"
+                    data-orbit
+                    pathLength="1"
+                    cx="400"
+                    cy="340"
+                    rx="176"
+                    ry="116"
+                    transform="rotate(78 400 340)"
+                  />
+                </g>
+
+                <g class="orbit-labels">
+                  <text x="112" y="188" transform="rotate(-12 112 188)">ORBIT 01 / LEO</text>
+                  <text x="594" y="472" transform="rotate(38 594 472)">ORBIT 02 / POLAR</text>
+                  <text x="528" y="238" transform="rotate(78 528 238)">ORBIT 03 / HIGH</text>
+                </g>
+
+                <g class="satellite satellite--cyan" data-satellite transform="translate(640 224) rotate(-18)">
+                  <rect x="-8" y="-6" width="16" height="12" rx="1.5" />
+                  <path d="M-8-3H-28V3H-8M8-3H28V3H8" />
+                  <path d="M-23-3V3M-18-3V3M18-3V3M23-3V3" />
+                  <circle cx="0" cy="0" r="2" />
+                </g>
+                <g class="satellite satellite--amber" data-satellite transform="translate(226 486) rotate(24)">
+                  <rect x="-7" y="-5" width="14" height="10" rx="1.5" />
+                  <path d="M-7-2H-24V3H-7M7-2H24V3H7" />
+                  <circle cx="0" cy="0" r="1.8" />
+                </g>
+                <g class="satellite satellite--cool" data-satellite transform="translate(548 454) rotate(-8)">
+                  <rect x="-6" y="-4" width="12" height="8" rx="1.5" />
+                  <path d="M-6-2H-21V2H-6M6-2H21V2H6" />
+                  <circle cx="0" cy="0" r="1.6" />
+                </g>
+
+                <g class="core-rings">
+                  <circle cx="400" cy="340" r="126" />
+                  <circle class="core-rings__dashed" cx="400" cy="340" r="108" />
+                  <circle cx="400" cy="340" r="88" />
+                  <path d="M400 204V224M400 456V476M264 340H284M516 340H536" />
+                </g>
+
+                <g class="timeline-rule">
+                  <path d="M104 630H696" />
+                  <path class="timeline-rule__ticks" d="M104 626V634M252 627V633M400 625V635M548 627V633M696 626V634" />
+                  <line
+                    class="timeline-rule__progress"
+                    data-timeline-progress
+                    x1="104"
+                    y1="630"
+                    x2="696"
+                    y2="630"
+                    pathLength="1"
+                  />
+                </g>
+
+                <g class="replay-guide">
+                  <rect x="346" y="602" width="108" height="40" rx="20" />
+                  <path d="M367 622A9 9 0 1 1 374 629M367 614V622H375" />
+                </g>
+              </svg>
+
+              <div class="central-readout" id="central-readout">
+                <span class="central-readout__orbit" aria-hidden="true"></span>
+                <span class="central-readout__eyebrow">Selected channel</span>
+                <span class="central-readout__label" id="central-label">Signal</span>
+                <span class="central-readout__number">
+                  <span id="central-value">98.4</span>
+                  <small id="central-unit">%</small>
+                </span>
+                <span class="central-readout__meta" id="central-meta">Downlink stability</span>
+                <span class="central-readout__lock" id="central-lock">
+                  <span aria-hidden="true"></span>
+                  <span id="central-lock-text">Locked</span>
+                </span>
+              </div>
+
+              <button
+                class="metric-node metric-node--velocity"
+                type="button"
+                data-metric="velocity"
+                aria-pressed="false"
+                style="--node-x: 73%; --node-top: 19%"
+              >
+                <span class="metric-node__top">
+                  <span>01</span>
+                  <span>VEL</span>
+                </span>
+                <span class="metric-node__label">Velocity</span>
+                <span class="metric-node__reading">
+                  <span data-node-value>7.66</span>
+                  <small>km/s</small>
+                </span>
+              </button>
+
+              <button
+                class="metric-node metric-node--altitude"
+                type="button"
+                data-metric="altitude"
+                aria-pressed="false"
+                style="--node-x: 84%; --node-top: 50%"
+              >
+                <span class="metric-node__top">
+                  <span>02</span>
+                  <span>ALT</span>
+                </span>
+                <span class="metric-node__label">Altitude</span>
+                <span class="metric-node__reading">
+                  <span data-node-value>548</span>
+                  <small>km</small>
+                </span>
+              </button>
+
+              <button
+                class="metric-node metric-node--inclination"
+                type="button"
+                data-metric="inclination"
+                aria-pressed="false"
+                style="--node-x: 68%; --node-top: 78%"
+              >
+                <span class="metric-node__top">
+                  <span>03</span>
+                  <span>INC</span>
+                </span>
+                <span class="metric-node__label">Inclination</span>
+                <span class="metric-node__reading">
+                  <span data-node-value>53.2</span>
+                  <small>deg</small>
+                </span>
+              </button>
+
+              <button
+                class="metric-node metric-node--signal is-selected"
+                type="button"
+                data-metric="signal"
+                aria-pressed="true"
+                style="--node-x: 32%; --node-top: 78%"
+              >
+                <span class="metric-node__top">
+                  <span>04</span>
+                  <span>SIG</span>
+                </span>
+                <span class="metric-node__label">Signal</span>
+                <span class="metric-node__reading">
+                  <span data-node-value>98.4</span>
+                  <small>%</small>
+                </span>
+              </button>
+
+              <button
+                class="metric-node metric-node--power"
+                type="button"
+                data-metric="power"
+                aria-pressed="false"
+                style="--node-x: 16%; --node-top: 50%"
+              >
+                <span class="metric-node__top">
+                  <span>05</span>
+                  <span>PWR</span>
+                </span>
+                <span class="metric-node__label">Power</span>
+                <span class="metric-node__reading">
+                  <span data-node-value>86</span>
+                  <small>%</small>
+                </span>
+              </button>
+
+              <button
+                class="metric-node metric-node--thermal"
+                type="button"
+                data-metric="thermal"
+                aria-pressed="false"
+                style="--node-x: 27%; --node-top: 19%"
+              >
+                <span class="metric-node__top">
+                  <span>06</span>
+                  <span>TMP</span>
+                </span>
+                <span class="metric-node__label">Thermal</span>
+                <span class="metric-node__reading">
+                  <span data-node-value>42.6</span>
+                  <small>°C</small>
+                </span>
+              </button>
+
+              <button class="replay-button" id="replay-button" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                  <path d="M4.2 7.2A6.4 6.4 0 1 1 3.8 12M4.2 7.2V2.8M4.2 7.2H8.6" />
+                </svg>
+                <span>Replay reveal</span>
+              </button>
+            </div>
+          </div>
+
+          <footer class="stage-footer">
+            <div class="stage-footer__legend" aria-label="Trace legend">
+              <span><i class="legend-dot legend-dot--cyan"></i>Primary trace</span>
+              <span><i class="legend-dot legend-dot--amber"></i>Pass anomaly</span>
+            </div>
+            <span class="stage-footer__hint">Fine pointer tilt · 2° max</span>
+            <span class="stage-footer__time">
+              <span id="elapsed-value">2.8</span>s / 2.8s
+            </span>
+          </footer>
+        </section>
+
+        <aside class="sidebar" aria-label="Telemetry controls and ledger">
+          <section class="side-panel dataset-panel" aria-labelledby="dataset-heading">
+            <div class="side-panel__heading">
+              <h2 id="dataset-heading">Dataset</h2>
+              <span>03 available</span>
+            </div>
+            <div class="dataset-switcher" role="group" aria-label="Telemetry dataset">
+              <button type="button" data-dataset="aster" aria-pressed="true">
+                <span>01</span>
+                <strong>Aster-7</strong>
+                <small>LEO relay</small>
+              </button>
+              <button type="button" data-dataset="nereid" aria-pressed="false">
+                <span>02</span>
+                <strong>Nereid-12</strong>
+                <small>Polar pass</small>
+              </button>
+              <button type="button" data-dataset="helios" aria-pressed="false">
+                <span>03</span>
+                <strong>Helios-4</strong>
+                <small>High orbit</small>
+              </button>
+            </div>
+            <div class="dataset-meta">
+              <span id="dataset-code">AST-7 / 42108</span>
+              <span id="dataset-epoch">14:32:08 UTC</span>
+            </div>
+          </section>
+
+          <section class="side-panel ledger-panel" aria-labelledby="ledger-heading">
+            <div class="side-panel__heading">
+              <h2 id="ledger-heading">Pass ledger</h2>
+              <span id="ledger-count">06 / 06</span>
+            </div>
+            <ol class="ledger-list">
+              <li class="ledger-row" data-ledger="velocity">
+                <span class="ledger-row__index">01</span>
+                <div class="ledger-row__body">
+                  <div class="ledger-row__label">
+                    <span>Velocity</span>
+                    <small data-ledger-delta>+0.04</small>
+                  </div>
+                  <div class="ledger-row__track"><span data-ledger-bar style="--bar-level: 0.82"></span></div>
+                </div>
+                <span class="ledger-row__value" data-ledger-value>7.66</span>
+              </li>
+              <li class="ledger-row" data-ledger="altitude">
+                <span class="ledger-row__index">02</span>
+                <div class="ledger-row__body">
+                  <div class="ledger-row__label">
+                    <span>Altitude</span>
+                    <small data-ledger-delta>+1.2</small>
+                  </div>
+                  <div class="ledger-row__track"><span data-ledger-bar style="--bar-level: 0.68"></span></div>
+                </div>
+                <span class="ledger-row__value" data-ledger-value>548</span>
+              </li>
+              <li class="ledger-row" data-ledger="inclination">
+                <span class="ledger-row__index">03</span>
+                <div class="ledger-row__body">
+                  <div class="ledger-row__label">
+                    <span>Inclination</span>
+                    <small data-ledger-delta>±0.0</small>
+                  </div>
+                  <div class="ledger-row__track"><span data-ledger-bar style="--bar-level: 0.54"></span></div>
+                </div>
+                <span class="ledger-row__value" data-ledger-value>53.2</span>
+              </li>
+              <li class="ledger-row" data-ledger="signal">
+                <span class="ledger-row__index">04</span>
+                <div class="ledger-row__body">
+                  <div class="ledger-row__label">
+                    <span>Signal</span>
+                    <small data-ledger-delta>+0.8</small>
+                  </div>
+                  <div class="ledger-row__track"><span data-ledger-bar style="--bar-level: 0.98"></span></div>
+                </div>
+                <span class="ledger-row__value" data-ledger-value>98.4</span>
+              </li>
+              <li class="ledger-row" data-ledger="power">
+                <span class="ledger-row__index">05</span>
+                <div class="ledger-row__body">
+                  <div class="ledger-row__label">
+                    <span>Power</span>
+                    <small data-ledger-delta>−0.3</small>
+                  </div>
+                  <div class="ledger-row__track"><span data-ledger-bar style="--bar-level: 0.86"></span></div>
+                </div>
+                <span class="ledger-row__value" data-ledger-value>86</span>
+              </li>
+              <li class="ledger-row" data-ledger="thermal">
+                <span class="ledger-row__index">06</span>
+                <div class="ledger-row__body">
+                  <div class="ledger-row__label">
+                    <span>Thermal</span>
+                    <small data-ledger-delta>+0.2</small>
+                  </div>
+                  <div class="ledger-row__track"><span data-ledger-bar style="--bar-level: 0.46"></span></div>
+                </div>
+                <span class="ledger-row__value" data-ledger-value>42.6</span>
+              </li>
+            </ol>
+          </section>
+
+          <section class="side-panel note-panel" aria-labelledby="note-heading">
+            <div class="note-panel__heading">
+              <h2 id="note-heading">Pass note</h2>
+              <span aria-hidden="true">↗</span>
+            </div>
+            <p id="pass-note">
+              Clean acquisition after the northern handoff. The downlink is holding above its target window.
+            </p>
+            <div class="note-panel__footer">
+              <span>Signal confidence</span>
+              <strong id="confidence-value">98%</strong>
+            </div>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <span>Original motion specimen · fictional telemetry · local-only</span>
+        <span>Shared rAF timeline / SVG + HTML controls</span>
+      </footer>
+    </div>
+
+    <p class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></p>
+    <script src="./script.js" defer></script>
+  </body>
+</html>

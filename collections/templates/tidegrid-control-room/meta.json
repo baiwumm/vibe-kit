@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "tidegrid-control-room",
+  "title": "Tidegrid Control Room",
+  "description": "A paper-and-cyanotype dispatch console for six tidal turbines, live telemetry, and shift anomalies.",
+  "category": "dashboard",
+  "style": "blueprint",
+  "tags": ["tidal-energy", "dispatch", "dashboard", "cyanotype", "editorial", "simulation", "inline-svg"],
+  "createdAt": "2026-12-30",
+  "stack": ["html", "css", "javascript"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "i18n": {
+    "zh": {
+      "title": "潮汐调度控制室",
+      "description": "以纸面与蓝晒图风格呈现六台潮汐机组的调度控制台，支持实时遥测与班次异常记录。"
+    }
+  }
+}

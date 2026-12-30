@@ -180,13 +180,14 @@ async function runInteractions(browser, base, failures) {
     }
 
     // 2. Copy failure shows inline error, never opens a popup.
+    // Style cards also expose DESIGN copy buttons, so target prompt buttons explicitly.
     await page.route('**/prompts/**', (route) => route.abort());
-    const failBtn = page.locator('.card-copy[data-copy-url]').nth(1);
+    const failBtn = page.locator('.card-copy[data-copy-url^="/prompts/"]').nth(1);
     const popupsBefore = popups;
     await failBtn.click();
     try {
       await page.waitForFunction(
-        () => document.querySelectorAll('.card-copy[data-copy-url]')[1]?.classList.contains('is-error'),
+        () => document.querySelectorAll('.card-copy[data-copy-url^="/prompts/"]')[1]?.classList.contains('is-error'),
         null,
         { timeout: 5000 },
       );
