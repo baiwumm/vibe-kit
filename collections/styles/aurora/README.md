@@ -64,3 +64,4 @@ The preview is intentionally produced by the repository screenshot workflow at 1
 
 - 2026-12-30 — Original Aurora implementation by `DeepSeek Harness:Step 5`, built from the Aurora style card. Topic selected by the agent without maintainer confirmation; topic not confirmed. The standalone prompt was written from the final implementation. No third-party prompt, source, or assets were used.
 - 2026-12-30 — Review polish: restored keyboard focus after the clipboard fallback and raised compact tab targets to 44px to match the documented accessibility contract.
+- 2026-12-30 — Topic proposed by the agent, selected by the maintainer; accepted after review. `prompt.md` regenerated from the final implementation.

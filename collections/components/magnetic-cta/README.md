@@ -30,3 +30,4 @@ All graphics, icons, textures, and motion are original CSS or inline SVG created
 ## Build history
 
 - 2026-12-30: Initial original build. Topic selected by the agent without maintainer confirmation; final prompt to be calibrated after acceptance.
+- 2026-12-30 — Topic proposed by the agent, selected by the maintainer; accepted after review. `prompt.md` regenerated from the final implementation.

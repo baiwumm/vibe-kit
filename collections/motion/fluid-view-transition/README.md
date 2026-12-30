@@ -60,3 +60,4 @@ The item is MIT licensed. See the repository license for the full text.
 ## Build history
 
 - 2026-12-30 — Implemented from an agent-proposed card in the maintainer-authorized second batch. Topic selected by the agent without maintainer confirmation; topic not confirmed. No original prompt existed; `prompt.md` was written after the final implementation and calibrated to the item acceptance criteria. Initial model: DeepSeek Harness Step 5.
+- 2026-12-30 — Topic proposed by the agent, selected by the maintainer; accepted after review. `prompt.md` regenerated from the final implementation.

@@ -92,3 +92,4 @@ The climate values are intentionally illustrative sample data for a fictional pr
 
 - 2026-12-30: Initial original implementation selected by the agent. Topic not confirmed by a maintainer.
 - 2026-12-30: Final implementation review normalized the frozen Aurora concept, corrected model-control semantics, and aligned the documentation with the shipped interactions. The root workflow owns preview generation; no `preview.webp` is created by this item task.
+- 2026-12-30 — Topic proposed by the agent, selected by the maintainer; accepted after review. `prompt.md` regenerated from the final implementation.

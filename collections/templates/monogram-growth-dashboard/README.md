@@ -70,3 +70,4 @@ The demo is self-contained and makes no network requests. It does not use cookie
 ## Build history
 
 - **2026-12-30:** Initial static implementation by DeepSeek Harness Step 5 from an original delegated brief. Topic selected by the agent without maintainer confirmation; topic not confirmed. Added the responsive dashboard, three local datasets, animated SVG revenue exploration, channel table, activity rail, and reduced-motion/keyboard support.
+- 2026-12-30 — Topic proposed by the agent, selected by the maintainer; accepted after review. `prompt.md` regenerated from the final implementation.
