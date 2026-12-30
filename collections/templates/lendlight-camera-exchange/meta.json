@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "lendlight-camera-exchange",
+  "title": "Lendlight — Camera Lending Library",
+  "description": "A warm editorial camera-lending storefront for independent filmmakers, with a filterable gear shelf, mount compatibility configurator, and local reservation drawer.",
+  "i18n": {
+    "zh": {
+      "title": "Lendlight — 独立电影人相机租赁库",
+      "description": "面向独立电影人的温暖编辑风相机租赁店：可筛选器材清单、卡口兼容配置器与本地预约抽屉。"
+    }
+  },
+  "category": "ecommerce",
+  "style": "minimal",
+  "tags": ["camera-lending", "filmmaking", "ecommerce", "configurator", "minimal", "inline-svg"],
+  "createdAt": "2026-12-30",
+  "stack": ["html", "css", "javascript"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

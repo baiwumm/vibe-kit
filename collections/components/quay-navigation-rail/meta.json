@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "components",
+  "slug": "quay-navigation-rail",
+  "title": "Quay Navigation Rail",
+  "description": "A keyboard-first harbor operations rail with five destinations, a sliding signal marker, and a live content preview in a precise Swiss layout.",
+  "i18n": {
+    "zh": {
+      "title": "Quay 码头导航栏",
+      "description": "面向虚构港口运营工作台的键盘优先导航栏，包含五个目的地、滑动信号标记、实时内容预览与严格的瑞士网格布局。"
+    }
+  },
+  "category": "navigation",
+  "style": "swiss",
+  "tags": ["navigation", "keyboard", "swiss", "harbor", "dashboard", "transit"],
+  "createdAt": "2026-12-30",
+  "stack": ["html", "css", "javascript", "inline-svg"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Quay is a keyboard-first navigation rail for a fictional harbor operations workspace."
+    />
+    <title>Quay — Harbor Operations</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#destination-region">Skip to current destination</a>
+
+    <div class="quay-shell">
+      <header class="quay-header">
+        <div class="brand" role="group" aria-label="Quay harbor operations">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M4 7h24M4 16h24M4 25h24" />
+            <path d="M9 4v24M23 4v24" />
+          </svg>
+          <span class="brand__word">QUAY</span>
+          <span class="brand__descriptor">Harbor operations</span>
+        </div>
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li>North basin</li>
+            <li>Terminal 04</li>
+            <li><span data-breadcrumb-current aria-current="page">Overview</span></li>
+          </ol>
+        </nav>
+
+        <div class="header-meta">
+          <span>Harbor time</span>
+          <time datetime="2026-12-30T06:40:00Z">06:40 UTC</time>
+        </div>
+      </header>
+
+      <main class="quay-workspace" id="main-content">
+        <aside class="quay-rail" data-quay-nav aria-label="Workspace destinations">
+          <div class="quay-rail__heading">
+            <span class="workspace-mark" aria-hidden="true">NQ</span>
+            <div>
+              <p class="workspace-name">North Quay</p>
+              <p class="workspace-meta">Terminal 04 · Online</p>
+            </div>
+            <span class="status-dot" aria-hidden="true"></span>
+          </div>
+
+          <nav class="quay-rail__nav" aria-label="Harbor workspace">
+            <div class="quay-rail__track">
+              <span class="quay-rail__indicator" aria-hidden="true"></span>
+              <ul class="quay-rail__list" data-quay-list>
+                <li>
+                  <button
+                    class="quay-rail__item"
+                    id="destination-overview"
+                    type="button"
+                    data-destination="overview"
+                    data-label="Overview"
+                    aria-current="page"
+                    aria-controls="panel-overview"
+                    tabindex="0"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
+                    </svg>
+                    <span class="quay-rail__label">Overview</span>
+                    <span class="quay-rail__index" aria-hidden="true">01</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="quay-rail__item"
+                    id="destination-berths"
+                    type="button"
+                    data-destination="berths"
+                    data-label="Berths"
+                    aria-controls="panel-berths"
+                    tabindex="-1"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 3v13M8 7h8M5 12H2v4a10 10 0 0 0 20 0v-4h-3M9 21h6" />
+                    </svg>
+                    <span class="quay-rail__label">Berths</span>
+                    <span class="quay-rail__index" aria-hidden="true">02</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="quay-rail__item"
+                    id="destination-vessels"
+                    type="button"
+                    data-destination="vessels"
+                    data-label="Vessels"
+                    aria-controls="panel-vessels"
+                    tabindex="-1"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 15h18l-3 5H6zM7 15V9h10v6M10 9V5h4v4M2 22c2-1 4-1 6 0 2-1 4-1 6 0 2-1 4-1 6 0" />
+                    </svg>
+                    <span class="quay-rail__label">Vessels</span>
+                    <span class="quay-rail__index" aria-hidden="true">03</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="quay-rail__item"
+                    id="destination-cargo"
+                    type="button"
+                    data-destination="cargo"
+                    data-label="Cargo"
+                    aria-controls="panel-cargo"
+                    tabindex="-1"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 7h16v14H4zM2 3h20v4H2zM9 11h6M12 7v14" />
+                    </svg>
+                    <span class="quay-rail__label">Cargo</span>
+                    <span class="quay-rail__index" aria-hidden="true">04</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="quay-rail__item"
+                    id="destination-signals"
+                    type="button"
+                    data-destination="signals"
+                    data-label="Signals"
+                    aria-controls="panel-signals"
+                    tabindex="-1"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 21v-8M8 21h8M8 13a6 6 0 0 1 8 0M5 10a10 10 0 0 1 14 0M12 3v2" />
+                      <circle cx="12" cy="11" r="1.5" />
+                    </svg>
+                    <span class="quay-rail__label">Signals</span>
+                    <span class="quay-rail__index" aria-hidden="true">05</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
+          <div class="quay-rail__footer">
+            <span class="rail-code">RQ–04</span>
+            <span>Local workspace</span>
+          </div>
+        </aside>
+
+        <section
+          class="destination-region"
+          id="destination-region"
+          aria-labelledby="destination-overview"
+          tabindex="-1"
+        >
+          <h1 class="sr-only">Quay harbor operations workspace</h1>
+
+          <section class="quay-panel" id="panel-overview" data-panel="overview" aria-labelledby="destination-overview">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">01 / Daily brief</p>
+                <h2 class="panel-title">A clear morning at North Quay.</h2>
+              </div>
+              <div class="live-chip"><span aria-hidden="true"></span>Live / 06:40 UTC</div>
+            </div>
+
+            <div class="metrics" role="group" aria-label="Current harbor metrics">
+              <div class="metric">
+                <span class="metric__label">Berths occupied</span>
+                <strong class="metric__value">4<small>/8</small></strong>
+                <span class="metric__note">2 open · 2 reserved</span>
+              </div>
+              <div class="metric">
+                <span class="metric__label">Vessels expected</span>
+                <strong class="metric__value">08</strong>
+                <span class="metric__note">Next at 07:10</span>
+              </div>
+              <div class="metric">
+                <span class="metric__label">On-time departure</span>
+                <strong class="metric__value">96<small>%</small></strong>
+                <span class="metric__note">+2 pts this week</span>
+              </div>
+            </div>
+
+            <div class="overview-grid">
+              <figure class="map-card">
+                <div class="card-heading">
+                  <span>Berth occupancy</span>
+                  <span class="mono">B01–B06 · 4 / 6</span>
+                </div>
+                <svg class="harbor-map" viewBox="0 0 620 250" role="img" aria-labelledby="harbor-map-title">
+                  <title id="harbor-map-title">Schematic of North Quay with four occupied berths and two open berths</title>
+                  <rect x="1" y="1" width="618" height="248" class="map-frame" />
+                  <rect x="2" y="2" width="616" height="62" class="map-land" />
+                  <path d="M2 64h616M100 64v146M220 64v146M340 64v146M460 64v146M580 64v146" class="map-pier" />
+                  <text x="18" y="25" class="map-label">NORTH QUAY / TERMINAL 04</text>
+                  <text x="18" y="46" class="map-label map-label--muted">SCHEMATIC · NOT FOR NAVIGATION</text>
+                  <g class="map-vessel">
+                    <rect x="112" y="92" width="96" height="30" />
+                    <rect x="232" y="142" width="96" height="30" />
+                    <rect x="352" y="92" width="96" height="30" />
+                    <rect x="472" y="142" width="96" height="30" />
+                  </g>
+                  <g class="map-berth">
+                    <rect x="112" y="142" width="96" height="30" />
+                    <rect x="472" y="92" width="96" height="30" />
+                  </g>
+                  <g class="map-label">
+                    <text x="142" y="82">B02</text>
+                    <text x="262" y="132">B03</text>
+                    <text x="382" y="82">B04</text>
+                    <text x="502" y="132">B05</text>
+                    <text x="142" y="204">B01</text>
+                    <text x="502" y="82">B06</text>
+                  </g>
+                  <path d="M18 226h90M18 220v12M108 220v12" class="map-scale" />
+                  <text x="126" y="230" class="map-label map-label--muted">50 M</text>
+                </svg>
+                <figcaption>Signal red marks occupied berths. Open slips remain outlined.</figcaption>
+              </figure>
+
+              <div class="agenda-card">
+                <div class="card-heading">
+                  <span>Next movements</span>
+                  <span class="mono">03</span>
+                </div>
+                <ol class="agenda-list">
+                  <li>
+                    <time datetime="2026-12-30T07:10:00Z">07:10</time>
+                    <div><strong>MV Kestrel</strong><span>Berth 03 · Arrival</span></div>
+                    <span class="tag tag--green">On time</span>
+                  </li>
+                  <li>
+                    <time datetime="2026-12-30T07:35:00Z">07:35</time>
+                    <div><strong>FV Halcyon</strong><span>Berth 06 · Departure</span></div>
+                    <span class="tag">Loading</span>
+                  </li>
+                  <li>
+                    <time datetime="2026-12-30T08:05:00Z">08:05</time>
+                    <div><strong>MT Arlo</strong><span>Berth 01 · Arrival</span></div>
+                    <span class="tag tag--green">On time</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <section class="quay-panel" id="panel-berths" data-panel="berths" aria-labelledby="destination-berths" hidden>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">02 / Berth plan</p>
+                <h2 class="panel-title">Every berth, in sequence.</h2>
+              </div>
+              <div class="live-chip live-chip--open"><span aria-hidden="true"></span>02 open</div>
+            </div>
+
+            <div class="berth-grid" role="group" aria-label="Berth status">
+              <article class="berth-card berth-card--occupied">
+                <div class="berth-card__top"><span>B01</span><span class="tag tag--red">Occupied</span></div>
+                <strong>MT Arlo</strong>
+                <p>Outbound · 08:05</p>
+              </article>
+              <article class="berth-card berth-card--occupied">
+                <div class="berth-card__top"><span>B02</span><span class="tag tag--red">Occupied</span></div>
+                <strong>MV Kestrel</strong>
+                <p>Inbound · 07:10</p>
+              </article>
+              <article class="berth-card berth-card--occupied">
+                <div class="berth-card__top"><span>B03</span><span class="tag tag--red">Occupied</span></div>
+                <strong>FV Halcyon</strong>
+                <p>Loading · 07:35</p>
+              </article>
+              <article class="berth-card berth-card--occupied">
+                <div class="berth-card__top"><span>B04</span><span class="tag tag--red">Occupied</span></div>
+                <strong>CS Nord</strong>
+                <p>Unloading · 09:20</p>
+              </article>
+              <article class="berth-card berth-card--open">
+                <div class="berth-card__top"><span>B05</span><span class="tag tag--green">Open</span></div>
+                <strong>Available</strong>
+                <p>Depth 14.2 m</p>
+              </article>
+              <article class="berth-card berth-card--open">
+                <div class="berth-card__top"><span>B06</span><span class="tag tag--green">Open</span></div>
+                <strong>Available</strong>
+                <p>Depth 12.8 m</p>
+              </article>
+              <article class="berth-card berth-card--reserved">
+                <div class="berth-card__top"><span>B07</span><span class="tag">Reserved</span></div>
+                <strong>MV Sable</strong>
+                <p>Inbound · 10:15</p>
+              </article>
+              <article class="berth-card berth-card--reserved">
+                <div class="berth-card__top"><span>B08</span><span class="tag">Reserved</span></div>
+                <strong>FV Morrow</strong>
+                <p>Inbound · 11:40</p>
+              </article>
+            </div>
+
+            <div class="capacity-strip">
+              <div><span>Occupied</span><strong>50%</strong></div>
+              <div class="capacity-strip__bar" aria-hidden="true"><span></span></div>
+              <p>Two berths are ready; two more are reserved for the next tide window.</p>
+            </div>
+          </section>
+
+          <section class="quay-panel" id="panel-vessels" data-panel="vessels" aria-labelledby="destination-vessels" hidden>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">03 / Vessel traffic</p>
+                <h2 class="panel-title">Eight arrivals. One shared horizon.</h2>
+              </div>
+              <div class="live-chip"><span aria-hidden="true"></span>08 expected</div>
+            </div>
+
+            <div class="schedule-card">
+              <div class="schedule-head" aria-hidden="true">
+                <span>Vessel</span><span>Origin</span><span>ETA</span><span>Status</span>
+              </div>
+              <ol class="vessel-list">
+                <li>
+                  <div class="vessel-name"><span class="vessel-index">01</span><strong>MV Kestrel</strong></div>
+                  <span class="vessel-origin">East Channel</span>
+                  <time datetime="2026-12-30T07:10:00Z">07:10</time>
+                  <span class="tag tag--green">On time</span>
+                </li>
+                <li>
+                  <div class="vessel-name"><span class="vessel-index">02</span><strong>FV Halcyon</strong></div>
+                  <span class="vessel-origin">North Basin</span>
+                  <time datetime="2026-12-30T07:35:00Z">07:35</time>
+                  <span class="tag">Departing</span>
+                </li>
+                <li>
+                  <div class="vessel-name"><span class="vessel-index">03</span><strong>MT Arlo</strong></div>
+                  <span class="vessel-origin">Outer Roads</span>
+                  <time datetime="2026-12-30T08:05:00Z">08:05</time>
+                  <span class="tag tag--green">On time</span>
+                </li>
+                <li>
+                  <div class="vessel-name"><span class="vessel-index">04</span><strong>MV Sable</strong></div>
+                  <span class="vessel-origin">West Pier</span>
+                  <time datetime="2026-12-30T10:15:00Z">10:15</time>
+                  <span class="tag">Reserved</span>
+                </li>
+                <li>
+                  <div class="vessel-name"><span class="vessel-index">05</span><strong>FV Morrow</strong></div>
+                  <span class="vessel-origin">North Basin</span>
+                  <time datetime="2026-12-30T11:40:00Z">11:40</time>
+                  <span class="tag">Reserved</span>
+                </li>
+              </ol>
+            </div>
+
+            <p class="panel-footnote">Traffic sequence is fictional and shown in harbor local time.</p>
+          </section>
+
+          <section class="quay-panel" id="panel-cargo" data-panel="cargo" aria-labelledby="destination-cargo" hidden>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">04 / Cargo manifest</p>
+                <h2 class="panel-title">Move freight without friction.</h2>
+              </div>
+              <div class="live-chip live-chip--open"><span aria-hidden="true"></span>Manifest synced</div>
+            </div>
+
+            <div class="cargo-layout">
+              <div class="cargo-total">
+                <span class="metric__label">Today's throughput</span>
+                <strong>1,284<small>TEU</small></strong>
+                <p>42 inbound · 38 outbound<br />Cleared before 06:30</p>
+              </div>
+              <div class="cargo-breakdown">
+                <div class="cargo-row">
+                  <div><span>Container</span><strong>72%</strong></div>
+                  <div class="cargo-bar" aria-hidden="true"><span style="--bar-value: 72%"></span></div>
+                </div>
+                <div class="cargo-row">
+                  <div><span>Bulk</span><strong>18%</strong></div>
+                  <div class="cargo-bar" aria-hidden="true"><span style="--bar-value: 18%"></span></div>
+                </div>
+                <div class="cargo-row">
+                  <div><span>Reefer</span><strong>10%</strong></div>
+                  <div class="cargo-bar" aria-hidden="true"><span style="--bar-value: 10%"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="manifest-note">
+              <span class="manifest-note__index">M–284</span>
+              <div><strong>No holds on the morning manifest.</strong><p>Customs, crane plan, and gate dispatch are aligned for the first departure window.</p></div>
+              <span class="tag tag--green">Cleared</span>
+            </div>
+          </section>
+
+          <section class="quay-panel" id="panel-signals" data-panel="signals" aria-labelledby="destination-signals" hidden>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">05 / Harbor signals</p>
+                <h2 class="panel-title">The harbor is listening.</h2>
+              </div>
+              <div class="live-chip live-chip--open"><span aria-hidden="true"></span>Channel clear</div>
+            </div>
+
+            <div class="signal-layout">
+              <ol class="signal-log">
+                <li>
+                  <time datetime="2026-12-30T06:38:00Z">06:38</time>
+                  <span class="signal-log__dot" aria-hidden="true"></span>
+                  <div><strong>Pilot 2 departed North Quay.</strong><p>MV Kestrel cleared the outer marker.</p></div>
+                  <span class="tag tag--green">Received</span>
+                </li>
+                <li>
+                  <time datetime="2026-12-30T06:31:00Z">06:31</time>
+                  <span class="signal-log__dot" aria-hidden="true"></span>
+                  <div><strong>Crane 04 returned to standby.</strong><p>Berth 03 loading plan complete.</p></div>
+                  <span class="tag">Logged</span>
+                </li>
+                <li>
+                  <time datetime="2026-12-30T06:24:00Z">06:24</time>
+                  <span class="signal-log__dot" aria-hidden="true"></span>
+                  <div><strong>Tide window confirmed.</strong><p>Next safe departure at 07:35 UTC.</p></div>
+                  <span class="tag tag--green">Received</span>
+                </li>
+                <li>
+                  <time datetime="2026-12-30T06:15:00Z">06:15</time>
+                  <span class="signal-log__dot" aria-hidden="true"></span>
+                  <div><strong>Morning radio check complete.</strong><p>All five terminal channels responding.</p></div>
+                  <span class="tag">Logged</span>
+                </li>
+              </ol>
+
+              <aside class="channel-card" aria-label="Radio channel">
+                <span class="eyebrow">Working channel</span>
+                <strong>16</strong>
+                <p>Port operations<br />VHF · Simplex</p>
+                <div><span class="status-dot" aria-hidden="true"></span>Monitoring</div>
+              </aside>
+            </div>
+          </section>
+
+          <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-selection-status>Overview selected</p>
+        </section>
+      </main>
+
+      <footer class="quay-footer">
+        <p class="shortcut-hint">
+          <kbd>↑</kbd><kbd>↓</kbd><span>Move</span>
+          <kbd>Home</kbd><kbd>End</kbd><span>Jump</span>
+          <kbd>Tab</kbd><span>Leave rail</span>
+        </p>
+        <p class="footer-note">Fictional harbor · Local demo</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "styles",
+  "slug": "blueprint",
+  "title": "Blueprint — Maritime Engineering Design System",
+  "description": "An original technical-drawing design language for fictional maritime tools, with cyanotype surfaces, drafting grids, measured type, and exportable tokens.",
+  "i18n": {
+    "zh": {
+      "title": "蓝图 — 海洋工程设计体系",
+      "description": "面向虚构航海工具的原创技术制图设计语言，以蓝晒深蓝、制图青、精密网格、克制的字体层级与可导出令牌构成。"
+    }
+  },
+  "style": "blueprint",
+  "tags": ["technical-drawing", "maritime", "cyanotype", "grid", "design-system", "tokens", "documentation"],
+  "createdAt": "2026-12-30",
+  "stack": ["html", "css", "javascript"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

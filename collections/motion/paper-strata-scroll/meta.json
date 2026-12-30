@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "motion",
+  "slug": "paper-strata-scroll",
+  "title": "Strata — A Paper-Cut River Journey",
+  "description": "A scroll-driven paper-cut landscape that follows a river through five habitats, with layered parallax, evolving light, chapter captions, and accessible playback controls.",
+  "i18n": {
+    "zh": {
+      "title": "Strata — 纸质剪纸河流之旅",
+      "description": "滚动驱动的纸质剪纸风景，沿河流穿越五处生境，以分层视差、变化的光线、章节文案和无障碍播放控制展开叙事。"
+    }
+  },
+  "category": "scroll",
+  "style": "warm-paper",
+  "tags": ["paper-cut", "landscape", "parallax", "river", "scroll", "inline-svg", "reduced-motion"],
+  "createdAt": "2026-12-30",
+  "stack": ["html", "css", "javascript", "inline-svg"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}
