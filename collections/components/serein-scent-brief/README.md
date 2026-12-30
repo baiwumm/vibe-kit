@@ -51,3 +51,4 @@ All bottle artwork, botanical line icons, grain, and brand marks are original in
 
 - 2026-12-30: Initial build by DeepSeek Harness · Step 5. Topic proposed by the agent in the coarse-directive flow and selected by the maintainer (`serein-scent-brief`).
 - 2026-12-30: Review pass — locked post-submit navigation, added non-negative largest-remainder normalization, fixed note-field sizing, raised small-text contrast to WCAG AA, and made the brand link non-destructive.
+- 2026-12-30: Maintainer accepted the agent-proposed topic and authorized the final PR workflow.
