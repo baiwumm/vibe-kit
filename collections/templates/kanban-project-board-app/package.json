@@ -12,7 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
     "@fontsource/space-mono": "^6.0.0",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
