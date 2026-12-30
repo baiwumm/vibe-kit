@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "components",
+  "slug": "serein-scent-brief",
+  "title": "Serein — A Personal Scent Brief",
+  "description": "A tactile three-step fragrance brief for an imaginary perfumery, with a live formula label and accord pyramid.",
+  "category": "forms",
+  "style": "wabi-sabi",
+  "tags": [
+    "forms",
+    "fragrance",
+    "form",
+    "interactive"
+  ],
+  "createdAt": "2026-12-30",
+  "stack": [
+    "html",
+    "css",
+    "javascript"
+  ],
+  "models": [
+    "DeepSeek Harness:Step 5"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}
