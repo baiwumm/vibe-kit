@@ -32,7 +32,7 @@
   </a>
   <br />
   <sub>
-    16 templates · 6 components · 2 motion · 2 styles, live on EdgeOne Makers
+    17 templates · 6 components · 2 motion · 2 styles, live on EdgeOne Makers
   </sub>
 </p>
 <!-- template-showcase:end -->
@@ -154,3 +154,5 @@ Use the [Item idea](https://github.com/baiwumm/vibe-kit/issues/new?template=temp
 ## License
 
 [MIT](LICENSE) for this repository's code, unless an entry declares otherwise inside its own folder.
+
+> AI生成
