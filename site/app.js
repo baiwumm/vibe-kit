@@ -1,10 +1,17 @@
 import { parseInlineTokens, parsePromptMarkdown } from './prompt-markdown.js';
 
+// One motion language for the whole gallery: these curves and durations mirror the
+// tokens in styles.css so script-driven transitions match CSS-driven ones.
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const motionAllowed = () => !reducedMotionQuery.matches;
+const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
+const EASE_IN_OUT = 'cubic-bezier(0.4, 0, 0.2, 1)';
+const EASE_EXIT = 'cubic-bezier(0.4, 0, 1, 1)';
+
 // Declared before initGallery runs so unloadCardPreview can always reference them
 // even when deep-linked filters hide cards during initial page setup (no TDZ).
 const canHover =
-  window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotionQuery.matches;
 const hoverTimers = new WeakMap();
 
 // Ticker fill: repeat the group until the track is wider than viewport + one group.
@@ -44,23 +51,32 @@ function initStyleSelect(rootEl, onChange) {
   let activeIndex = 0;
   let typeahead = '';
   let typeaheadTimer = 0;
+  let expanded = false;
+  let closeTimer = 0;
 
-  const isOpen = () => !menu.hidden;
+  const isOpen = () => expanded;
   const optionLabel = (option) =>
     option.querySelector('.style-select__option-label')?.textContent ?? option.textContent.trim();
 
   const render = () => {
     const selectedIndex = Math.max(0, values.indexOf(value));
-    valueEl.textContent = optionLabel(options[selectedIndex]);
+    const nextLabel = optionLabel(options[selectedIndex]);
+    if (nextLabel !== valueEl.textContent && valueEl.textContent && motionAllowed()) {
+      valueEl.animate(
+        [{ opacity: 0.35, transform: 'translateY(2px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 160, easing: EASE_OUT },
+      );
+    }
+    valueEl.textContent = nextLabel;
     options.forEach((option, index) => {
       const selected = index === selectedIndex;
       option.classList.toggle('is-selected', selected);
       option.classList.toggle('is-active', isOpen() && index === activeIndex);
       option.setAttribute('aria-selected', String(selected));
     });
-    rootEl.classList.toggle('is-open', isOpen());
-    trigger.setAttribute('aria-expanded', String(isOpen()));
-    if (isOpen() && options[activeIndex]) {
+    rootEl.classList.toggle('is-open', expanded);
+    trigger.setAttribute('aria-expanded', String(expanded));
+    if (expanded && options[activeIndex]) {
       trigger.setAttribute('aria-activedescendant', options[activeIndex].id);
     } else {
       trigger.removeAttribute('aria-activedescendant');
@@ -69,19 +85,37 @@ function initStyleSelect(rootEl, onChange) {
 
   const scrollActiveIntoView = () => options[activeIndex]?.scrollIntoView({ block: 'nearest' });
 
+  const finishClose = () => {
+    window.clearTimeout(closeTimer);
+    closeTimer = 0;
+    menu.hidden = true;
+    menu.removeAttribute('data-closing');
+  };
+
   const open = () => {
     if (isOpen()) return;
+    window.clearTimeout(closeTimer);
+    closeTimer = 0;
+    menu.removeAttribute('data-closing');
     activeIndex = Math.max(0, values.indexOf(value));
     menu.hidden = false;
+    expanded = true;
     render();
     scrollActiveIntoView();
   };
 
   const close = ({ refocus = false } = {}) => {
     if (!isOpen()) return;
-    menu.hidden = true;
+    expanded = false;
     render();
     if (refocus) trigger.focus();
+    if (!motionAllowed()) {
+      finishClose();
+      return;
+    }
+    menu.setAttribute('data-closing', 'true');
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(finishClose, 120);
   };
 
   const setValue = (next) => {
@@ -224,6 +258,11 @@ function initGallery(root) {
       })
     : null;
 
+  const MOTION_ID = 'gallery-motion';
+  const pendingLeaves = new Map();
+  let motionSeq = 0;
+  let initialized = false;
+
   const syncButtons = () => {
     for (const button of filterButtons) {
       const kind = button.dataset.filterKind ?? 'category';
@@ -236,20 +275,93 @@ function initGallery(root) {
     if (searchInput && searchInput.value !== state.query) searchInput.value = state.query;
   };
 
-  const applyFilters = () => {
+  const cancelCardMotion = (card) => {
+    for (const animation of card.getAnimations()) {
+      if (animation.id === MOTION_ID) animation.cancel();
+    }
+  };
+
+  // Finish any in-flight leave animations so a new filter change always starts from a
+  // clean, measurable layout (interruptions never leave a card stuck mid-fade).
+  const flushPendingLeaves = () => {
+    for (const [card, entry] of pendingLeaves) {
+      window.clearTimeout(entry.timer);
+      card.hidden = true;
+      card.classList.remove('is-leaving');
+      entry.animation.cancel();
+    }
+    pendingLeaves.clear();
+  };
+
+  const animateEmptyMessage = () => {
+    if (!emptyMessage || !motionAllowed()) return;
+    for (const animation of emptyMessage.getAnimations()) {
+      if (animation.id === MOTION_ID) animation.cancel();
+    }
+    emptyMessage.animate(
+      [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 180, easing: EASE_OUT, id: MOTION_ID },
+    );
+  };
+
+  const applyFilters = ({ motion = 'full' } = {}) => {
     const normalizedQuery = state.query.trim().toLowerCase();
+    const animate = initialized && motion !== 'none' && motionAllowed();
+    const seq = ++motionSeq;
+
+    for (const card of cards) cancelCardMotion(card);
+    flushPendingLeaves();
+
+    const before = new Map();
+    if (animate) {
+      for (const card of cards) {
+        if (!card.hidden) before.set(card, card.getBoundingClientRect());
+      }
+    }
+
     let visible = 0;
+    const leaving = [];
+    const entering = [];
+    const staying = [];
 
     for (const card of cards) {
+      const wasVisible = !card.hidden;
       const matchesType = state.type === 'all' || card.dataset.type === state.type;
       const matchesCategory = state.category === 'all' || card.dataset.category === state.category;
       const matchesStyle = state.style === 'all' || card.dataset.style === state.style;
       const matchesQuery = !normalizedQuery || (card.dataset.search ?? '').includes(normalizedQuery);
       const show = matchesType && matchesCategory && matchesStyle && matchesQuery;
 
-      card.hidden = !show;
-      if (!show) unloadCardPreview(card);
-      if (show) visible += 1;
+      if (show) {
+        card.hidden = false;
+        visible += 1;
+        if (animate) {
+          if (wasVisible) staying.push(card);
+          else entering.push(card);
+        }
+      } else {
+        unloadCardPreview(card);
+        if (animate && wasVisible && motion === 'full') {
+          card.classList.add('is-leaving');
+          const animation = card.animate(
+            [
+              { opacity: 1, transform: 'translateY(0) scale(1)' },
+              { opacity: 0, transform: 'translateY(4px) scale(0.985)' },
+            ],
+            { duration: 140, easing: EASE_EXIT, fill: 'forwards', id: MOTION_ID },
+          );
+          const timer = window.setTimeout(() => {
+            pendingLeaves.delete(card);
+            card.hidden = true;
+            card.classList.remove('is-leaving');
+            animation.cancel();
+          }, 140);
+          pendingLeaves.set(card, { timer, animation });
+          leaving.push(card);
+        } else {
+          card.hidden = true;
+        }
+      }
     }
 
     if (status) {
@@ -257,7 +369,59 @@ function initGallery(root) {
         .replaceAll('{visible}', String(visible))
         .replaceAll('{total}', String(total));
     }
-    if (emptyMessage) emptyMessage.hidden = visible !== 0;
+
+    const showEmpty = visible === 0;
+    const deferEmpty = showEmpty && animate && motion === 'full' && leaving.length > 0;
+    if (emptyMessage) {
+      if (deferEmpty) {
+        emptyMessage.hidden = true;
+      } else {
+        const wasHidden = emptyMessage.hidden;
+        emptyMessage.hidden = !showEmpty;
+        if (showEmpty && wasHidden && animate) animateEmptyMessage();
+      }
+    }
+
+    const settle = () => {
+      if (seq !== motionSeq) return;
+      flushPendingLeaves();
+      if (deferEmpty && emptyMessage) {
+        emptyMessage.hidden = false;
+        animateEmptyMessage();
+      }
+      if (!animate) return;
+
+      const moveDuration = motion === 'quick' ? 190 : 280;
+      for (const card of staying) {
+        const first = before.get(card);
+        if (!first) continue;
+        const last = card.getBoundingClientRect();
+        const dx = first.left - last.left;
+        const dy = first.top - last.top;
+        if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) continue;
+        card.animate(
+          [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
+          { duration: moveDuration, easing: EASE_IN_OUT, id: MOTION_ID },
+        );
+      }
+      const enterDuration = motion === 'quick' ? 150 : 220;
+      entering.forEach((card, index) => {
+        const delay = motion === 'quick' ? 0 : Math.min(index * 16, 96);
+        card.animate(
+          [
+            { opacity: 0, transform: 'translateY(10px) scale(0.985)' },
+            { opacity: 1, transform: 'translateY(0) scale(1)' },
+          ],
+          { duration: enterDuration, delay, easing: EASE_OUT, fill: 'backwards', id: MOTION_ID },
+        );
+      });
+    };
+
+    if (animate && motion === 'full' && leaving.length > 0) {
+      window.setTimeout(settle, 140);
+    } else {
+      settle();
+    }
   };
 
   const syncUrl = () => {
@@ -274,9 +438,9 @@ function initGallery(root) {
     }
   };
 
-  const update = ({ syncUrl: shouldSyncUrl = true } = {}) => {
+  const update = ({ syncUrl: shouldSyncUrl = true, motion = 'full' } = {}) => {
     syncButtons();
-    applyFilters();
+    applyFilters({ motion });
     if (shouldSyncUrl) syncUrl();
   };
 
@@ -290,7 +454,7 @@ function initGallery(root) {
 
   searchInput?.addEventListener('input', (event) => {
     state.query = event.target.value;
-    applyFilters();
+    applyFilters({ motion: 'quick' });
     syncUrl();
   });
 
@@ -298,7 +462,7 @@ function initGallery(root) {
     if (event.key === 'Escape' && state.query) {
       event.preventDefault();
       state.query = '';
-      applyFilters();
+      applyFilters({ motion: 'quick' });
       syncUrl();
     }
   });
@@ -332,7 +496,8 @@ function initGallery(root) {
   const q = params.get('q');
   if (q) state.query = q;
 
-  update({ syncUrl: false });
+  update({ syncUrl: false, motion: 'none' });
+  initialized = true;
 
   return {
     setFilter(kind, value) {
@@ -369,7 +534,9 @@ document.addEventListener('click', (event) => {
   const target = galleries.get(trigger.dataset.targetGallery);
   if (!target) return;
   target.setFilter('style', trigger.dataset.setStyle || 'all');
-  document.getElementById(trigger.dataset.targetGallery)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document
+    .getElementById(trigger.dataset.targetGallery)
+    ?.scrollIntoView({ behavior: motionAllowed() ? 'smooth' : 'auto', block: 'start' });
 });
 
 // Copy-to-clipboard buttons (prompt.md and DESIGN.md), with a non-secure-context fallback.
@@ -395,6 +562,17 @@ const promptCache = new Map();
 const copyBusy = new WeakSet();
 const copyTimers = new WeakMap();
 let copyLiveRegion = null;
+
+function pulseFeedback(button) {
+  if (!motionAllowed()) return;
+  button.animate(
+    [
+      { opacity: 0.45, transform: 'scale(0.94)' },
+      { opacity: 1, transform: 'scale(1)' },
+    ],
+    { duration: 220, easing: EASE_OUT },
+  );
+}
 
 function announceCopy(message) {
   if (!copyLiveRegion) {
@@ -436,10 +614,12 @@ document.addEventListener('click', async (event) => {
     await copyText(text);
     button.textContent = copiedLabel;
     button.classList.add('is-copied');
+    pulseFeedback(button);
     announceCopy(copiedLabel);
   } catch {
     button.textContent = errorLabel;
     button.classList.add('is-error');
+    pulseFeedback(button);
     announceCopy(errorLabel);
   } finally {
     copyBusy.delete(button);
@@ -499,6 +679,7 @@ function mountLiveFrame(card, interactive) {
     // allow-scripts WITHOUT allow-same-origin: opaque origin prevents the demo from
     // reading or mutating parent gallery DOM even when interactive.
     frame.setAttribute('sandbox', 'allow-scripts');
+    frame.addEventListener('load', () => frame.classList.add('is-loaded'), { once: true });
     stage.append(frame);
   }
   if (interactive) {
@@ -564,7 +745,14 @@ document.addEventListener('click', (event) => {
 if (canHover) {
   for (const card of liveCards) {
     card.addEventListener('pointerenter', () => {
-      if (card.hidden || card.dataset.livePinned === 'true' || findLiveFrame(card)) return;
+      if (
+        card.hidden ||
+        card.classList.contains('is-leaving') ||
+        card.dataset.livePinned === 'true' ||
+        findLiveFrame(card)
+      ) {
+        return;
+      }
       window.clearTimeout(hoverTimers.get(card));
       const timer = window.setTimeout(() => {
         if (!card.matches(':hover') || !card.getClientRects().length) return;
@@ -605,6 +793,23 @@ function initPromptDrawer() {
   const statsTemplate = dialog.dataset.statsTemplate ?? '{lines} lines · {chars} chars';
   let activeItem = null;
   let requestSeq = 0;
+  let closing = false;
+  let closeTimer = 0;
+
+  const cancelBodyAnimations = () => {
+    for (const animation of bodyEl.getAnimations()) animation.cancel();
+  };
+
+  const animateBodyIn = (duration = 220) => {
+    if (!motionAllowed()) return;
+    bodyEl.animate(
+      [
+        { opacity: 0, transform: 'translateY(6px)' },
+        { opacity: 1, transform: 'translateY(0)' },
+      ],
+      { duration, easing: EASE_OUT },
+    );
+  };
 
   const appendInline = (parent, text) => {
     for (const token of parseInlineTokens(text)) {
@@ -629,6 +834,7 @@ function initPromptDrawer() {
   };
 
   const renderBody = () => {
+    cancelBodyAnimations();
     bodyEl.replaceChildren();
     if (!activeItem) return;
     bodyEl.removeAttribute('aria-busy');
@@ -643,6 +849,7 @@ function initPromptDrawer() {
       code.textContent = activeItem.text;
       pre.append(code);
       bodyEl.append(pre);
+      animateBodyIn();
       return;
     }
 
@@ -684,14 +891,17 @@ function initPromptDrawer() {
     }
     bodyEl.append(fragment);
     bodyEl.scrollTop = 0;
+    animateBodyIn();
   };
 
   const showMessage = (message, extraClass = '') => {
+    cancelBodyAnimations();
     bodyEl.replaceChildren();
     const el = document.createElement('p');
     el.className = `prompt-drawer__status${extraClass ? ` ${extraClass}` : ''}`;
     el.textContent = message;
     bodyEl.append(el);
+    animateBodyIn(180);
   };
 
   const setMode = (mode, { rerender = true } = {}) => {
@@ -727,15 +937,29 @@ function initPromptDrawer() {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const text = await response.text();
       promptCache.set(url, text);
-      if (seq !== requestSeq || !dialog.open || activeItem?.url !== url) return;
+      if (seq !== requestSeq || !dialog.open || closing || activeItem?.url !== url) return;
       activeItem.text = text;
       renderBody();
     } catch {
-      if (seq !== requestSeq || !dialog.open || activeItem?.url !== url) return;
+      if (seq !== requestSeq || !dialog.open || closing || activeItem?.url !== url) return;
       bodyEl.removeAttribute('aria-busy');
       showMessage(errorLabel, 'prompt-drawer__status--error');
       retryBtn.hidden = false;
     }
+  };
+
+  const closeDrawer = () => {
+    if (!dialog.open || closing) return;
+    if (!motionAllowed()) {
+      dialog.close();
+      return;
+    }
+    closing = true;
+    dialog.dataset.closing = 'true';
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => {
+      if (dialog.open) dialog.close();
+    }, 180);
   };
 
   document.addEventListener('click', (event) => {
@@ -758,6 +982,10 @@ function initPromptDrawer() {
     copyBtn.textContent = copyBtn.dataset.label ?? '';
     copyBtn.dataset.copyUrl = url;
 
+    window.clearTimeout(closeTimer);
+    closeTimer = 0;
+    closing = false;
+    dialog.removeAttribute('data-closing');
     if (!dialog.open) dialog.showModal();
     document.documentElement.classList.add('is-drawer-open');
     closeBtn.focus();
@@ -767,26 +995,75 @@ function initPromptDrawer() {
   for (const button of modeButtons) {
     button.addEventListener('click', () => setMode(button.dataset.promptMode ?? 'preview'));
   }
-  closeBtn.addEventListener('click', () => dialog.close());
+  closeBtn.addEventListener('click', () => closeDrawer());
   retryBtn.addEventListener('click', () => loadActivePrompt());
+
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeDrawer();
+  });
 
   dialog.addEventListener('click', (event) => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
-      dialog.close();
+      closeDrawer();
     }
   });
 
   dialog.addEventListener('close', () => {
+    window.clearTimeout(closeTimer);
+    closeTimer = 0;
+    closing = false;
+    dialog.removeAttribute('data-closing');
     // Native close events are dispatched asynchronously; if the dialog was already
     // reopened for another item before this event ran, leave the new session intact.
     if (dialog.open) return;
     requestSeq += 1;
     activeItem = null;
+    cancelBodyAnimations();
     bodyEl.replaceChildren();
     document.documentElement.classList.remove('is-drawer-open');
   });
 }
 
 initPromptDrawer();
+
+// Back-to-top: appears once the page hero has scrolled away, returns smoothly, and
+// moves focus to the brand link so keyboard users are not left on a hidden control.
+function initBackToTop() {
+  const button = document.querySelector('[data-back-to-top]');
+  if (!button) return;
+  const sentinel = document.querySelector('main .hero, main .page-hero') ?? document.querySelector('main');
+  let visible = false;
+
+  const setVisible = (next) => {
+    if (next === visible) return;
+    visible = next;
+    button.classList.toggle('is-visible', visible);
+    button.inert = !visible;
+  };
+
+  if ('IntersectionObserver' in window && sentinel) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+        }
+      },
+      { threshold: 0 },
+    );
+    observer.observe(sentinel);
+  } else {
+    const update = () => setVisible(window.scrollY > 600);
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  button.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: motionAllowed() ? 'smooth' : 'auto' });
+    document.querySelector('.brand')?.focus({ preventScroll: true });
+  });
+}
+
+initBackToTop();

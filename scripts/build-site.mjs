@@ -42,6 +42,17 @@ const mainBranch = 'main';
 // EdgeOne Makers, the host, accepts at most this many redirects in edgeone.json.
 const EDGEONE_REDIRECT_LIMIT = 100;
 
+const STROKE_ICON = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+const TYPE_ICONS = {
+  templates: `<svg ${STROKE_ICON} width="18" height="18"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg>`,
+  components: `<svg ${STROKE_ICON} width="18" height="18"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg>`,
+  motion: `<svg ${STROKE_ICON} width="18" height="18"><path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7L11 3.5Z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z"/></svg>`,
+  styles: `<svg ${STROKE_ICON} width="18" height="18"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.4-1.2-1.8-1.2-3 0-1 .8-1.7 2-1.7H16a5 5 0 0 0 5-5c0-3.9-4-6.5-9-6.5Z"/><circle cx="8" cy="11" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7.8" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+};
+const GITHUB_ICON_PATH = 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z';
+const githubIcon = (size = 14) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="${GITHUB_ICON_PATH}"/></svg>`;
+
 const EXCLUDED_STATIC_DIRS = new Set([
   'node_modules',
   '.git',
@@ -581,7 +592,7 @@ export function renderHomeMain(items, { locale, homeBase, latestDate }) {
     (type) => `
             <a class="portal-card portal-card--${type}" href="${homeBase}${type}/">
               <div class="portal-card__top">
-                <span>${escapeHtml(locale.typeLabels[type])}</span>
+                <span class="portal-card__kind"><span class="portal-card__icon" aria-hidden="true">${TYPE_ICONS[type] ?? ''}</span>${escapeHtml(locale.typeLabels[type])}</span>
                 <span class="portal-card__count">${counts[type]}</span>
               </div>
               <h3 class="portal-card__title">${escapeHtml(m.types[type].title)}</h3>
@@ -909,6 +920,7 @@ function renderGallery(items, { galleryId, locale, kind, filterItems = items, re
             <div class="gallery-toolbar">
               <label class="search">
                 <span class="sr-only">${escapeHtml(labels.search_label)}</span>
+                <svg class="search__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
                 <input class="js-search" type="search" placeholder="${escapeHtml(labels.search_placeholder)}" autocomplete="off" />
               </label>
               <div class="toolbar-side">
@@ -1055,19 +1067,19 @@ function renderPromptDialog(locale) {
           <h2 class="prompt-drawer__title" id="prompt-drawer-title"></h2>
           <p class="prompt-drawer__meta" id="prompt-drawer-meta"></p>
         </div>
-        <button class="prompt-drawer__close" type="button" data-prompt-close aria-label="${escapeHtml(labels.prompt_close)}" title="${escapeHtml(labels.prompt_close)}">×</button>
+        <button class="prompt-drawer__close" type="button" data-prompt-close aria-label="${escapeHtml(labels.prompt_close)}" title="${escapeHtml(labels.prompt_close)}"><svg ${STROKE_ICON} width="16" height="16"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="prompt-drawer__toolbar">
         <div class="prompt-drawer__modes" role="group" aria-label="${escapeHtml(labels.prompt_view_label)}">
-          <button class="prompt-mode is-active" type="button" data-prompt-mode="preview" aria-pressed="true">${escapeHtml(labels.prompt_mode_preview)}</button>
-          <button class="prompt-mode" type="button" data-prompt-mode="raw" aria-pressed="false">${escapeHtml(labels.prompt_mode_raw)}</button>
+          <button class="prompt-mode is-active" type="button" data-prompt-mode="preview" aria-pressed="true"><svg ${STROKE_ICON} width="14" height="14"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>${escapeHtml(labels.prompt_mode_preview)}</button>
+          <button class="prompt-mode" type="button" data-prompt-mode="raw" aria-pressed="false"><svg ${STROKE_ICON} width="14" height="14"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>${escapeHtml(labels.prompt_mode_raw)}</button>
         </div>
-        <a class="prompt-drawer__github" href="" target="_blank" rel="noreferrer" data-prompt-github>${escapeHtml(labels.prompt_github)}<span class="sr-only"> (${escapeHtml(labels.new_window)})</span></a>
+        <a class="prompt-drawer__github" href="" target="_blank" rel="noreferrer" data-prompt-github>${githubIcon(14)}${escapeHtml(labels.prompt_github)}<span class="sr-only"> (${escapeHtml(labels.new_window)})</span></a>
       </div>
       <div class="prompt-drawer__body" id="prompt-drawer-body" data-prompt-body tabindex="0"></div>
       <div class="prompt-drawer__footer">
         <button class="button button--small prompt-drawer__copy" type="button" data-prompt-copy data-label="${escapeHtml(labels.copy_prompt)}" data-copied-label="${escapeHtml(labels.copied)}" data-error-label="${escapeHtml(labels.copy_failed)}">${escapeHtml(labels.copy_prompt)}</button>
-        <a class="prompt-drawer__download" href="" download="prompt.md" data-prompt-download>${escapeHtml(labels.prompt_download)}</a>
+        <a class="prompt-drawer__download" href="" download="prompt.md" data-prompt-download><svg ${STROKE_ICON} width="15" height="15"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>${escapeHtml(labels.prompt_download)}</a>
         <button class="card-copy prompt-drawer__retry" type="button" data-prompt-retry hidden>${escapeHtml(labels.prompt_retry)}</button>
       </div>
     </dialog>`;
