@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "components",
+  "slug": "lowwater-ferry-window",
+  "title": "Lowwater Ferry — Tide Window Picker",
+  "description": "A warm-paper departure-window picker for a fictional island ferry, with a draggable tide ribbon, availability states, keyboard controls, and a local crossing receipt.",
+  "i18n": {
+    "zh": {
+      "title": "Lowwater Ferry — 潮汐航班选择",
+      "description": "为虚构海岛渡轮设计的暖纸风航班选择组件：可拖拽潮汐时间带、实时可用状态、键盘操作与本地确认回执。"
+    }
+  },
+  "tags": [
+    "forms",
+    "ferry",
+    "tide",
+    "schedule",
+    "warm-paper",
+    "keyboard",
+    "local-only",
+    "inline-svg"
+  ],
+  "category": "forms",
+  "style": "warm-paper",
+  "createdAt": "2026-12-31",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "models": [
+    "DeepSeek Harness:Step 5"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

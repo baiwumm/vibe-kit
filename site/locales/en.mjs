@@ -21,6 +21,7 @@ export default {
     tactile: 'Tactile',
     'wabi-sabi': 'Wabi-Sabi',
     'warm-paper': 'Warm Paper',
+    loom: 'Loom',
     patchbay: 'Patchbay',
   },
   messages: {
