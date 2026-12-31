@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "styles",
+  "slug": "loom",
+  "title": "Loom — Woven Structure Design System",
+  "description": "An original static design-system specimen for planar weaving, with interlaced bands, dye palettes, an accessible swatch composer, and exportable tokens.",
+  "i18n": {
+    "zh": {
+      "title": "织构 — 交织结构设计系统",
+      "description": "原创静态设计系统样板：以交织带、染料色谱、可访问织物编排器和可导出令牌呈现平面编织结构。"
+    }
+  },
+  "style": "loom",
+  "tags": ["loom", "weaving", "pattern", "typography", "design-system", "tokens"],
+  "createdAt": "2026-12-31",
+  "stack": ["html", "css", "javascript", "design-tokens"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

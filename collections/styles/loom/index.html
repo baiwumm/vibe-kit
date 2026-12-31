@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Loom is an original woven-structure design system with interlaced bands, dye tokens, an accessible swatch composer, and exportable DTCG tokens." />
+    <meta name="theme-color" content="#E7E8DF" />
+    <title>Loom — Woven Structure Design System</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to specimen</a>
+
+    <header class="topbar">
+      <a class="brand" href="#top" translate="no">Loom <span>/ Woven system</span></a>
+      <nav class="topbar__nav" aria-label="Specimen sections">
+        <a href="#color">Color</a>
+        <a href="#type">Type</a>
+        <a href="#composer">Composer</a>
+        <a href="#bands">Bands</a>
+        <a href="#controls">Controls</a>
+        <a href="#motion">Motion</a>
+      </nav>
+      <div class="topbar__actions">
+        <a class="button button--small button--outline" href="./DESIGN.md" download>DESIGN.md</a>
+        <a class="button button--small button--dark" href="./tokens.json" download>Tokens</a>
+      </div>
+    </header>
+
+  <main id="main" tabindex="-1">
+      <section id="top" class="hero container" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <p class="meta">Original design system · 2026</p>
+          <h1 id="hero-title">Structure,<br /><span>woven in.</span></h1>
+          <p class="lede">
+            Loom is a planar design language built from warp, weft, and deliberate
+            crossings. Bands interlock instead of floating in cards, while a restrained
+            dye palette gives every section a place in the cloth.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--weft" href="#composer">Open the swatch composer</a>
+            <a class="text-link" href="#motion">Study the shuttle</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-weave" role="img" aria-label="Indigo warp threads crossed by madder and saffron weft bands">
+            <span class="hero-weave__warp"></span>
+            <span class="hero-weave__weft hero-weave__weft--one"></span>
+            <span class="hero-weave__weft hero-weave__weft--two"></span>
+            <span class="hero-weave__weft hero-weave__weft--three"></span>
+          </div>
+          <figcaption>
+            <span>Warp / indigo</span>
+            <span>Weft / madder + saffron</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="color" class="section container" aria-labelledby="color-title">
+        <div class="section-head">
+          <div>
+            <p class="meta">Palette</p>
+            <h2 id="color-title">Six dyes, one cloth</h2>
+          </div>
+          <p>Color is structural. Indigo carries the ground, madder marks action, and saffron or moss separates secondary bands.</p>
+        </div>
+        <div class="swatches">
+          <button class="swatch" type="button" data-hex="#E7E8DF">
+            <span class="swatch__color" style="--swatch: #E7E8DF"></span>
+            <span class="swatch__name">Ground</span><code>#E7E8DF</code>
+          </button>
+          <button class="swatch" type="button" data-hex="#202A38">
+            <span class="swatch__color" style="--swatch: #202A38"></span>
+            <span class="swatch__name">Ink</span><code>#202A38</code>
+          </button>
+          <button class="swatch" type="button" data-hex="#294C7E">
+            <span class="swatch__color" style="--swatch: #294C7E"></span>
+            <span class="swatch__name">Warp</span><code>#294C7E</code>
+          </button>
+          <button class="swatch" type="button" data-hex="#C14F42">
+            <span class="swatch__color" style="--swatch: #C14F42"></span>
+            <span class="swatch__name">Weft</span><code>#C14F42</code>
+          </button>
+          <button class="swatch" type="button" data-hex="#E0B13E">
+            <span class="swatch__color" style="--swatch: #E0B13E"></span>
+            <span class="swatch__name">Saffron</span><code>#E0B13E</code>
+          </button>
+          <button class="swatch" type="button" data-hex="#607356">
+            <span class="swatch__color" style="--swatch: #607356"></span>
+            <span class="swatch__name">Moss</span><code>#607356</code>
+          </button>
+        </div>
+        <p class="section-note">Select a swatch to copy its hex value.</p>
+      </section>
+
+      <section id="type" class="section container" aria-labelledby="type-title">
+        <div class="section-head">
+          <div>
+            <p class="meta">Typography</p>
+            <h2 id="type-title">Geometric, not fragile</h2>
+          </div>
+          <p>Geometric display type supplies rhythm. System body type keeps long copy readable. Narrow numerals behave like woven identifiers.</p>
+        </div>
+        <div class="type-list">
+          <div class="type-row">
+            <span class="type-row__label">Display · Avenir Next · 600</span>
+            <p class="type-sample type-sample--display">Hold the pattern.</p>
+          </div>
+          <div class="type-row">
+            <span class="type-row__label">Heading · Avenir Next · 600</span>
+            <p class="type-sample type-sample--heading">Every crossing has a consequence.</p>
+          </div>
+          <div class="type-row">
+            <span class="type-row__label">Body · Segoe UI · 400</span>
+            <p class="type-sample type-sample--body">
+              A woven interface should stay calm enough to read. Repeat the structure,
+              vary the dye with purpose, and let clean selvedges define where one band
+              ends and the next begins.
+            </p>
+          </div>
+          <div class="type-row">
+            <span class="type-row__label">Numeric · Arial Narrow · 600</span>
+            <p class="type-sample type-sample--numeric">WARP 14 · WEFT 10 · DYE LOT 06 · 2026</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="composer" class="section container" aria-labelledby="composer-title">
+        <div class="section-head">
+          <div>
+            <p class="meta">Interactive specimen</p>
+            <h2 id="composer-title">Swatch composer</h2>
+          </div>
+          <p>Choose warp and weft dyes, set the band density, then weave a row. The composer state is reflected in the URL.</p>
+        </div>
+
+        <div class="composer-layout">
+          <div id="weave-preview" class="weave-preview show-guides" style="--warp: #294C7E; --weft: #C14F42; --columns: 14; --shuttle-travel: 1400%">
+            <div id="weave-grid" class="weave-grid" role="img" aria-label="Fourteen indigo warp threads crossed by ten madder weft bands"></div>
+            <span class="shuttle" aria-hidden="true"></span>
+          </div>
+
+          <div class="composer-controls">
+            <fieldset>
+              <legend>Warp dye</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="warp" value="warp" checked /><span><i style="--dye: #294C7E" aria-hidden="true"></i>Indigo</span></label>
+                <label class="choice"><input type="radio" name="warp" value="ink" /><span><i style="--dye: #202A38" aria-hidden="true"></i>Ink</span></label>
+                <label class="choice"><input type="radio" name="warp" value="moss" /><span><i style="--dye: #607356" aria-hidden="true"></i>Moss</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Weft dye</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="weft" value="weft" checked /><span><i style="--dye: #C14F42" aria-hidden="true"></i>Madder</span></label>
+                <label class="choice"><input type="radio" name="weft" value="saffron" /><span><i style="--dye: #E0B13E" aria-hidden="true"></i>Saffron</span></label>
+                <label class="choice"><input type="radio" name="weft" value="moss" /><span><i style="--dye: #607356" aria-hidden="true"></i>Moss</span></label>
+              </div>
+            </fieldset>
+            <label class="range-label" for="density">
+              <span>Weft bands</span>
+              <output id="density-output" for="density">10</output>
+            </label>
+            <input id="density" name="density" type="range" min="6" max="16" value="10" />
+            <button id="weave-row" class="button button--weft" type="button">Weave a row</button>
+            <p id="weave-status" class="status" role="status" aria-live="polite">Ready to weave.</p>
+          </div>
+        </div>
+
+        <div class="preset-row" aria-label="Swatch presets">
+          <span>Presets</span>
+          <button class="preset" type="button" data-preset="current" aria-pressed="false">Indigo current</button>
+          <button class="preset" type="button" data-preset="strike" aria-pressed="false">Madder strike</button>
+          <button class="preset" type="button" data-preset="border" aria-pressed="false">Moss border</button>
+        </div>
+      </section>
+
+      <section id="bands" class="section container" aria-labelledby="bands-title">
+        <div class="section-head">
+          <div>
+            <p class="meta">Content structure</p>
+            <h2 id="bands-title">Bands, not boxes</h2>
+          </div>
+          <p>Lists and editorial content terminate at a selvedge. Dye identifies the category; the words remain primary.</p>
+        </div>
+        <ol class="band-list">
+          <li class="band-list__item">
+            <span class="band-list__dye" style="--band: #294C7E" aria-hidden="true"></span>
+            <div><h3>Warp studies</h3><p>Sixteen small trials in tension, spacing, and repeated rhythm.</p></div>
+            <span class="band-list__meta">Archive 01 · 2026</span>
+          </li>
+          <li class="band-list__item">
+            <span class="band-list__dye" style="--band: #C14F42" aria-hidden="true"></span>
+            <div><h3>Madder field notes</h3><p>A practical record of dye lots, over-under patterns, and edge behavior.</p></div>
+            <span class="band-list__meta">Workshop 04 · 2026</span>
+          </li>
+          <li class="band-list__item">
+            <span class="band-list__dye" style="--band: #607356" aria-hidden="true"></span>
+            <div><h3>Moss border system</h3><p>A modular selvedge for long-form indexes and collection listings.</p></div>
+            <span class="band-list__meta">System 07 · 2026</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="controls" class="section container" aria-labelledby="controls-title">
+        <div class="section-head">
+          <div>
+            <p class="meta">Components</p>
+            <h2 id="controls-title">Woven controls</h2>
+          </div>
+          <p>Native controls keep the system accessible. The visual layer adds dye and selvedge, never a new interaction model.</p>
+        </div>
+        <div class="control-grid">
+          <div class="control-panel">
+            <p class="control-title">Actions</p>
+            <div class="button-row">
+              <button class="button button--warp" type="button">Save swatch</button>
+              <button class="button button--outline" type="button">Duplicate</button>
+              <button class="button button--text" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="control-panel">
+            <label class="field-label" for="swatch-name">Swatch name</label>
+            <input id="swatch-name" name="swatch-name" type="text" value="Indigo current" autocomplete="off" spellcheck="false" />
+            <p class="control-help">A local demonstration field. Nothing is stored or transmitted.</p>
+          </div>
+          <div class="control-panel">
+            <label class="switch" for="show-guides">
+              <input id="show-guides" name="show-guides" type="checkbox" checked />
+              <span class="switch__track" aria-hidden="true"></span>
+              <span>Show crossing guides</span>
+            </label>
+            <p class="control-help">Adds a fine outline around each over-under crossing in the composer.</p>
+          </div>
+          <div class="control-panel control-panel--ink">
+            <p class="control-title">Selection state</p>
+            <p class="selection-copy">Madder strike is selected. The checked state uses a label and inset edge as well as dye.</p>
+            <div class="button-row">
+              <button class="button button--saffron" type="button" aria-pressed="true">Madder</button>
+              <button class="button button--outline" type="button" aria-pressed="false">Saffron</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="motion" class="section container" aria-labelledby="motion-title">
+        <div class="section-head">
+          <div>
+            <p class="meta">Motion</p>
+            <h2 id="motion-title">One shuttle, one pass</h2>
+          </div>
+          <p>Motion shows a row being woven. It never loops, drifts, or competes with reading.</p>
+        </div>
+        <div class="motion-stage">
+          <div class="motion-swatch" aria-hidden="true">
+            <span class="motion-swatch__band"></span>
+            <span class="motion-swatch__shuttle"></span>
+          </div>
+          <div class="motion-copy">
+            <dl class="motion-specs">
+              <div><dt>Hover</dt><dd>140ms · acknowledge the control</dd></div>
+              <div><dt>Shuttle</dt><dd>420ms · cross the warp</dd></div>
+              <div><dt>Interlace</dt><dd>520ms · settle the new band</dd></div>
+            </dl>
+            <button id="motion-run" class="button button--dark" type="button">Run shuttle pass</button>
+            <p id="motion-status" class="status" role="status" aria-live="polite">Ready.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span translate="no">Loom · Original Vibe Kit design system · MIT</span>
+        <span>Static HTML/CSS/JS · No external assets</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
