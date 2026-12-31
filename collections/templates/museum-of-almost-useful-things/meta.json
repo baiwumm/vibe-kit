@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "museum-of-almost-useful-things",
+  "title": "Museum of Almost Useful Things",
+  "description": "A playful exhibition deck about a fictional cabinet of wonderfully inadequate inventions.",
+  "category": "presentation",
+  "style": "playful",
+  "tags": ["museum", "playful", "exhibition", "interactive", "svg", "storytelling"],
+  "createdAt": "2026-12-31",
+  "stack": ["html", "css", "javascript", "svg"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "i18n": {
+    "zh": {
+      "title": "几乎无用之物博物馆",
+      "description": "以轻松有趣的展览形式，介绍一座虚构的“差一点就有用”发明博物馆。"
+    }
+  }
+}
