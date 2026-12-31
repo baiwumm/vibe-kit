@@ -45,14 +45,16 @@ The page includes:
 | Locked | Mint carrier at 247 degrees inside the recovery corridor with the wide sweep sector parked across that carrier bearing | 100% | −61 dBm | Signal locked. Balloon B-17 is inside the recovery corridor. |
 | Lost | Faint clay carrier | 100% | No carrier | Signal lost. Try another sweep. |
 
-Use deterministic outcomes: the first acquisition locks, the second loses the signal, and later attempts alternate. Normal timing reaches the weak state after 850 ms and the terminal state after 2700 ms. Under `prefers-reduced-motion`, use 160 ms and 520 ms without animated sweep or pulse effects.
+Sweep angles and opacities are exact: Standby keeps the scope quiet (`data-state="idle"`); Weak signal holds the sweep at `rotate(247deg)` with opacity `0.2` around the amber pulsing carrier at 247°; Locked parks the wide sweep sector at `rotate(225deg)` with opacity `0.12` framing the 247° mint carrier; Lost rests the sweep at `rotate(95deg)` with opacity `0.08`. States set `scope.dataset.state` (`idle`, `scanning`, `weak`, `locked`, `lost`), the state badge and signal block `data-state`, and `aria-current="step"` on the matching five-state sequence item together.
+
+Use deterministic outcomes: odd-numbered attempts (first, third, …) lock, and even-numbered attempts (second, fourth, …) lose the signal. Initial page state is Standby (`data-state="idle"`), `aria-disabled="false"` on the **Reacquire signal** button, `aria-busy="false"` on the scope, and `aria-current="step"` on the Standby list item. Normal timing reaches the weak state after 850 ms and the terminal state after 2700 ms. Under `prefers-reduced-motion`, use 160 ms and 520 ms without animated sweep or pulse effects.
 
 ## Interaction requirements
 
 - The native **Reacquire signal** button starts one acquisition.
 - During acquisition, set `aria-disabled="true"`, change the label to **Scanning…**, and ignore repeat activation while preserving focus.
 - Update the scope, badge, signal strength, progress, status message, and `aria-current` state together.
-- On lock, change the action to **Reacquire again**. On loss, change it to **Try again**.
+- On lock, change the action to **Reacquire again**. On loss, change it to **Try again**. In both terminal states reset the button `aria-disabled` to `"false"` and scope `aria-busy` to `"false"`.
 - If reduced-motion preference changes during acquisition, finish the pending deterministic result immediately.
 - Do not use random outcomes, per-frame layout reads, network requests, storage, or server calls.
 
@@ -71,6 +73,55 @@ Use deterministic outcomes: the first acquisition locks, the second loses the si
 
 Set `type` to `components`, `slug` to `balloon-reacquisition-beacon`, `category` to `feedback`, `style` to `blueprint`, `createdAt` to `2026-12-31`, `stack` to `html`, `css`, `javascript`, and `svg`, `models` to `DeepSeek Harness:Step 5`, `source.type` to `original`, `license` to `MIT`, `entry` to `index.html`, and `preview` to `preview.webp`. Include Chinese `i18n.zh` title and description copy.
 
+## Metadata and provenance
+
+`meta.json` must set `"$schema": "../../../schema/template.schema.json"` and otherwise match these exact fields and values (including `title`, `description`, `tags`, `i18n.zh`, `stack`, and `models`):
+
+```json
+{
+  "type": "components",
+  "slug": "balloon-reacquisition-beacon",
+  "title": "Aerostat Lab — Reacquisition Beacon",
+  "description": "A blueprint-style feedback component for a fictional research-balloon ground station, with one-button signal acquisition, progress, weak-signal, locked, and lost states.",
+  "i18n": {
+    "zh": {
+      "title": "Aerostat Lab — 信号重捕获信标",
+      "description": "为虚构高空气球地面站设计的蓝图风反馈组件：一键重捕获信号，包含进度、弱信号、锁定与丢失状态。"
+    }
+  },
+  "tags": [
+    "feedback",
+    "progress",
+    "radar",
+    "blueprint",
+    "accessible",
+    "reduced-motion",
+    "local-only",
+    "inline-svg"
+  ],
+  "category": "feedback",
+  "style": "blueprint",
+  "createdAt": "2026-12-31",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "models": [
+    "DeepSeek Harness:Step 5"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}
+```
+
+The initial build model in `meta.models` stays `["DeepSeek Harness:Step 5"]`; later refinements must not append to it. `meta.models` uses canonical `host:model` display names as shown.
+
 ## Acceptance criteria
 - One button starts a complete, deterministic acquisition sequence.
 - Standby, scanning, weak, locked, and lost states are visually distinct and available as text.
@@ -79,3 +130,7 @@ Set `type` to `components`, `slug` to `balloon-reacquisition-beacon`, `category`
 - Reduced-motion users receive the same outcomes without animated sweep or pulse effects.
 - The page has no external assets, network calls, new dependencies, random outcomes, or placeholder content.
 - The radar remains the visual focus at desktop and mobile sizes.
+- - README `## Build history` must document the initial build (`DeepSeek Harness:Step 5`), the pre-acceptance self-review and cross-platform fixes, and final maintainer review. It must record `topic proposed by the agent, selected by the maintainer` (accepted after review on 2026-12-31; 选题由 Agent 提案、维护者选定，brief 构建后按成品校准) and state that `prompt.md` was regenerated from the final accepted implementation and acceptance criteria.
+- - `meta.json`, `README.md`, and `prompt.md` must tell the same story (identical title, description, tags, style/category, models, and provenance).
+- - `preview.webp` must be committed at 1440×900 (under 1 MB, target), captured by `npm run screenshot -- --slug components/balloon-reacquisition-beacon` from the built demo and never hand-drawn, hand-cropped, or hand-edited.
+- - `npm run validate` and `npm test` pass, and `npm run build -- --slug components/balloon-reacquisition-beacon` followed by `npm run screenshot -- --slug components/balloon-reacquisition-beacon --check --verify-preview` confirms the committed preview matches a fresh render at 1440/768/390 with zero page errors, console errors, failed resources, external requests, or horizontal overflow.
