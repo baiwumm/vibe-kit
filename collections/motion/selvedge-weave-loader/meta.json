@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "motion",
+  "slug": "selvedge-weave-loader",
+  "title": "Selvedge Weave Loader",
+  "description": "A tactile plain-weave loader for a fictional dye studio, where a shuttle builds an 18-pick swatch with pause, replay, and reduced-motion support.",
+  "category": "loader",
+  "style": "tactile",
+  "tags": ["loader", "textile", "weaving", "progress", "tactile"],
+  "createdAt": "2026-12-31",
+  "stack": ["html", "css", "javascript", "svg"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": { "type": "original" },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "i18n": {
+    "zh": {
+      "title": "Selvedge 织纹加载器",
+      "description": "虚构染坊的触感平纹加载器：梭子往返织成 18 行色线样本，支持暂停、继续、重播与减少动态效果。"
+    }
+  }
+}

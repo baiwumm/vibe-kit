@@ -32,7 +32,7 @@
   </a>
   <br />
   <sub>
-    25 templates · 13 components · 6 motion · 6 styles, live on EdgeOne Makers
+    25 templates · 13 components · 7 motion · 6 styles, live on EdgeOne Makers
   </sub>
 </p>
 <!-- template-showcase:end -->
