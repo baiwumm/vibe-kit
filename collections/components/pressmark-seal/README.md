@@ -47,9 +47,10 @@ The open-book emblem, favicon, stamp impression, seal ring, paper grain, and all
 
 - The request desk is a fictional demonstration; no request is stored, sent, or logged.
 - Slip numbers advance only in memory and restart at 0417 on reload.
-- English is the demo and gallery card language.
+- The demo is in English; the gallery card carries a Chinese localization through `i18n.zh`.
 - The stamp's ink texture uses SVG filters; browsers without SVG filter support show the stamp as clean vector shapes.
 
 ## Build history
 
-- 2027-01-01: Initial build by StepCode · DeepSeek V4.1 Flash. Topic proposed by the agent in the coarse-directive flow and selected by the maintainer (`pressmark-seal`); built from the selected card. Awaiting maintainer acceptance.
+- 2027-01-01: Initial build by StepCode · DeepSeek V4.1 Flash. Topic proposed by the agent in the coarse-directive flow and selected by the maintainer (`pressmark-seal`); built from the selected card.
+- 2027-01-01: Maintainer accepted the demo and requested finalization. `prompt.md` was calibrated against the final build and acceptance criteria (ring captions, responsive details, `i18n.zh` card copy, preview commands), and the draft PR was marked ready for review.

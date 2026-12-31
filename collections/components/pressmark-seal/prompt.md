@@ -38,15 +38,20 @@ Build `pressmark-seal`, a single-screen component-stage demo for a **hold-to-con
 - Native `<button>` for the seal with a stable accessible name; inner visual text is `aria-hidden`; the visible status line is a polite live region (`role="status"` `aria-live="polite"`) updated only at state transitions, never per frame; the keyboard hint is wired via `aria-describedby`.
 - Visible `:focus-visible` outlines on the seal (circular, offset 6 px) and reset button; focus moves to the reset button after stamping and back to the seal after resetting.
 - Semantic landmarks and headings (`header`, `main`, `section`, `article`, `aside`, `footer`; one `h1`, slip `h2`, legend `h2`s), description list for slip fields, decorative SVGs hidden from assistive technology.
-- Responsive at 1440 / 768 / 390 px with no horizontal overflow: two-column grid above 1080 px, single centred column below; at ≤720 px the masthead wraps, headline clamps down, and the seal scales; at ≤420 px the slip number moves to its own masthead line.
+- Responsive at 1440 / 768 / 390 px with no horizontal overflow: two-column grid above 1080 px, single centred column below; at ≤720 px the masthead wraps, headline clamps down, and the seal scales; at ≤420 px the slip number moves to its own masthead line and the slip fields drop to two columns.
 - `prefers-reduced-motion: reduce`: transitions collapse, hover lift is removed, the stamp appears at its final rotation without scale-in, and the ring drain is instant; ring progress itself still reports the hold.
 
 ### Technical constraints
 
 - All files live in `collections/components/pressmark-seal/`: `index.html`, `styles.css`, `app.js`, `meta.json`, `README.md`, `prompt.md`, `preview.webp`.
 - No dependencies, no external fonts/images/scripts, no network requests, no storage, no analytics; favicon is an inline SVG data URI.
-- `meta.json`: type `components`, category `buttons`, style `editorial`, tags `buttons`, `hold-to-confirm`, `letterpress`, `seal`, `interaction`, stack `html`, `css`, `javascript`, source `original`, license `MIT`.
-- Generate the preview with the repository screenshot command after building; it must be 1440×900 WebP.
+- `meta.json`: type `components`, category `buttons`, style `editorial`, tags `buttons`, `hold-to-confirm`, `letterpress`, `seal`, `interaction`, stack `html`, `css`, `javascript`, source `original`, license `MIT`, and optional `i18n.zh` gallery-card copy (Chinese title `Pressmark — 古籍阅览室按住盖印按钮` and a matching one-sentence description).
+- Generate the preview with the repository screenshot commands after building; it must be 1440×900 WebP:
+
+  ```bash
+  npm run build -- --slug components/pressmark-seal
+  npm run screenshot -- --slug components/pressmark-seal
+  ```
 
 ## Acceptance checks
 
