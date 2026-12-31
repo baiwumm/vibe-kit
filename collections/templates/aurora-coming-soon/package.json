@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@fontsource/bebas-neue": "^6.0.0",
-    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
     "@fontsource/source-serif-4": "^6.0.0",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
