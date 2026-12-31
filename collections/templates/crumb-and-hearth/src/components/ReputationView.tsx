@@ -10,6 +10,7 @@ import {
   uiCopy,
   type BadgeId,
 } from '../content.ts'
+import { badgeForPoints } from '../lib/filters.ts'
 import { hrefFor, navigate } from '../lib/router.ts'
 import { useCommunity } from '../store.tsx'
 import { BadgeEmblem, Portrait } from './Artwork.tsx'
@@ -18,7 +19,7 @@ import { BadgeLabel, Pill } from './ui.tsx'
 export function ReputationView({ onAskReset }: { onAskReset: () => void }) {
   const { totalPoints, state } = useCommunity()
   const reduced = useReducedMotion()
-  const currentBadge = badgeById('helpful-hand')
+  const currentBadge = badgeById(badgeForPoints(totalPoints))
   const remaining = Math.max(0, brand.trustedGuidePoints - totalPoints)
   const progress = Math.min(100, Math.round((totalPoints / brand.trustedGuidePoints) * 100))
   const guest = contributorById('guest')
@@ -107,7 +108,7 @@ export function ReputationView({ onAskReset }: { onAskReset: () => void }) {
               transition={{ duration: 0.18 }}
               className="flex flex-col items-center gap-3"
             >
-              <BadgeComposition />
+              <BadgeComposition points={totalPoints} />
               <p className="max-w-[30ch] text-center font-sans text-13 leading-snug text-forest">
                 {uiCopy.reputationHeroNote}
               </p>
@@ -131,7 +132,7 @@ export function ReputationView({ onAskReset }: { onAskReset: () => void }) {
               <article
                 key={badge.id}
                 className={`flex min-w-0 flex-col rounded-card border p-4 ${
-                  badge.id === 'helpful-hand'
+                  badge.id === currentBadge.id
                     ? 'border-forest/30 bg-paper ring-1 ring-forest/15'
                     : 'border-line bg-paper'
                 }`}
@@ -330,8 +331,10 @@ export function ReputationView({ onAskReset }: { onAskReset: () => void }) {
   )
 }
 
-function BadgeComposition() {
-  const ids: BadgeId[] = ['helpful-hand', 'trusted-guide']
+function BadgeComposition({ points }: { points: number }) {
+  const current = badgeForPoints(points)
+  const next = badges.find((badge) => badge.threshold > points)
+  const ids: BadgeId[] = next ? [current, next.id] : [current]
   return (
     <div className="relative flex size-36 items-center justify-center">
       <div className="absolute inset-0 rounded-full border border-forest/15" />

@@ -12,7 +12,14 @@ export function parseHash(hash: string): Route {
   if (clean === '' || clean === '/' || clean === '/index.html') return { name: 'feed' }
   const trimmed = clean.startsWith('/') ? clean.slice(1) : clean
   const [section, slugPart] = trimmed.split('/')
-  const slug = slugPart ? decodeURIComponent(slugPart) : null
+  let slug: string | null = null
+  if (slugPart) {
+    try {
+      slug = decodeURIComponent(slugPart)
+    } catch {
+      slug = null
+    }
+  }
   switch (section) {
     case 'question':
       return { name: 'question', slug }
@@ -39,6 +46,26 @@ export function navigate(path: string): void {
   } else {
     window.location.hash = target
   }
+}
+
+let publishedQuestionFocus: { slug: string; expiresAt: number } | null = null
+
+export function markPublishedQuestion(slug: string): void {
+  publishedQuestionFocus = { slug, expiresAt: Date.now() + 5000 }
+}
+
+export function hasPublishedQuestionFocus(slug: string): boolean {
+  if (!publishedQuestionFocus || publishedQuestionFocus.expiresAt < Date.now()) {
+    publishedQuestionFocus = null
+    return false
+  }
+  return publishedQuestionFocus.slug === slug
+}
+
+export function consumePublishedQuestionFocus(slug: string): boolean {
+  if (!hasPublishedQuestionFocus(slug)) return false
+  publishedQuestionFocus = null
+  return true
 }
 
 export function useHashRoute(): Route {

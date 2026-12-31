@@ -4,13 +4,13 @@
   --canvas: #f3f0e8;
   --paper: #fffdf8;
   --ink: #202a24;
-  --muted: #68736c;
+  --muted: #626d66;
   --forest: #234b3a;
   --sage: #dde8d8;
-  --vermilion: #b84a32;
+  --vermilion: #a83f29;
   --blush: #f4ddd4;
   --line: #d9d4c8;
-  --gold: #8a641c;
+  --gold: #7a5716;
   --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
   color-scheme: light;
@@ -228,10 +228,13 @@
   .workspace-grid {
     grid-template-columns: 208px minmax(0, 760px) 264px;
   }
+}
 
-  .workspace-grid.is-editor {
-    grid-template-columns: 208px minmax(0, 1fr);
-  }
+.workspace-grid.is-editor {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto;
 }
 
 .sticky-rail {

@@ -14,7 +14,12 @@ import {
 } from '../content.ts'
 import { sortAnswers } from '../lib/filters.ts'
 import { SafeMarkdown } from '../lib/markdown.tsx'
-import { hrefFor, navigate } from '../lib/router.ts'
+import {
+  consumePublishedQuestionFocus,
+  hasPublishedQuestionFocus,
+  hrefFor,
+  navigate,
+} from '../lib/router.ts'
 import { useCommunity } from '../store.tsx'
 import { Portrait } from './Artwork.tsx'
 import { BadgeLabel, Pill, TopicChip, UpvoteButton } from './ui.tsx'
@@ -23,18 +28,19 @@ export function QuestionView({ slug }: { slug: string | null }) {
   const question = questionBySlug(slug)
   const { displayVotes, isCollapsed, dispatch, answerFor, selectedAuthor, setSelectedAuthor } =
     useCommunity()
+  const reduced = useReducedMotion()
   const [order, setOrder] = useState<'helpful' | 'original'>('helpful')
   const localAnswers = answerFor(question.slug)
+  const visibleAuthorId = localAnswers[0] ? 'guest' : question.answers[0]?.authorId
 
-  // Keep the author panel in sync with the question being viewed.
+  // Keep the author panel in sync with the answers actually visible for this question.
   useEffect(() => {
-    const first = question.answers[0]
-    if (first) setSelectedAuthor(first.authorId)
-  }, [question.slug, question.answers, setSelectedAuthor])
+    if (visibleAuthorId) setSelectedAuthor(visibleAuthorId)
+  }, [visibleAuthorId, setSelectedAuthor])
 
-  // When returning from the editor with a newly published answer, focus it gently.
+  // Only the publish flow requests this scroll; ordinary revisits stay at the top.
   useEffect(() => {
-    if (localAnswers.length === 0) return
+    if (localAnswers.length === 0 || !hasPublishedQuestionFocus(question.slug)) return
     const timer = window.setTimeout(() => {
       const target = document.getElementById('published-on-device')
       target?.scrollIntoView({
@@ -43,9 +49,10 @@ export function QuestionView({ slug }: { slug: string | null }) {
           : 'smooth',
         block: 'center',
       })
+      consumePublishedQuestionFocus(question.slug)
     }, 120)
     return () => window.clearTimeout(timer)
-  }, [localAnswers.length])
+  }, [localAnswers.length, question.slug])
 
   const sorted = useMemo(() => {
     const withVotes = question.answers.map((answer) => ({
@@ -161,7 +168,7 @@ export function QuestionView({ slug }: { slug: string | null }) {
                   <select
                     value={order}
                     onChange={(event) => setOrder(event.target.value as 'helpful' | 'original')}
-                    className="h-11 appearance-none rounded-btn border border-line bg-paper pl-3 pr-9 font-sans text-13 font-semibold text-ink outline-none focus-visible:ring-2 focus-visible:ring-sage"
+                    className="h-11 appearance-none rounded-btn border border-line bg-paper pl-3 pr-9 font-sans text-13 font-semibold text-ink outline-none focus-visible:ring-2 focus-visible:ring-forest"
                   >
                     <option value="helpful">{uiCopy.mostHelpful}</option>
                     <option value="original">{uiCopy.originalOrder}</option>
@@ -208,7 +215,7 @@ export function QuestionView({ slug }: { slug: string | null }) {
                     .map((record) => (
                       <motion.div
                         key={record.id}
-                        initial={{ opacity: 0, y: 8 }}
+                        initial={reduced ? false : { opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.22 }}
                         className="rounded-card border border-forest/20 bg-sage/25 p-4 sm:p-5"
@@ -258,19 +265,29 @@ export function QuestionView({ slug }: { slug: string | null }) {
               )}
 
               <div className="divide-y divide-line">
-                {sorted.map((answer) => (
-                  <AnswerArticle
-                    key={answer.id}
-                    question={question}
-                    answer={answer}
-                    isCollapsed={isCollapsed(answer.id)}
-                    onToggleCollapse={() =>
-                      dispatch({ type: 'toggle-collapse', answerId: answer.id })
-                    }
-                    onSelectAuthor={() => setSelectedAuthor(answer.authorId)}
-                    selectedAuthor={selectedAuthor}
-                  />
-                ))}
+                <AnimatePresence initial={false} mode="popLayout">
+                  {sorted.map((answer) => (
+                    <motion.div
+                      key={answer.id}
+                      layout={!reduced}
+                      initial={reduced ? false : { opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: reduced ? 0 : 0.16 }}
+                    >
+                      <AnswerArticle
+                        question={question}
+                        answer={answer}
+                        isCollapsed={isCollapsed(answer.id)}
+                        onToggleCollapse={() =>
+                          dispatch({ type: 'toggle-collapse', answerId: answer.id })
+                        }
+                        onSelectAuthor={() => setSelectedAuthor(answer.authorId)}
+                        selectedAuthor={selectedAuthor}
+                      />
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
               </div>
             </div>
           )}
@@ -280,7 +297,13 @@ export function QuestionView({ slug }: { slug: string | null }) {
         <ClosingPanel question={question} />
       </div>
 
-      <AuthorPanel question={question} authorId={selectedAuthor} />
+      {visibleAuthorId && (
+        <AuthorPanel
+          question={question}
+          authorId={selectedAuthor}
+          hasLocalAnswer={localAnswers.length > 0}
+        />
+      )}
     </div>
   )
 }
@@ -306,7 +329,6 @@ function AnswerArticle({
   const badge = badgeById(author.badgeId)
   const voteId = `a:${question.slug}:${answer.id}`
   const votes = displayVotes(answer.votes, voteId)
-  const firstParagraph = answer.blocks.find((block) => block.type === 'paragraph')!
 
   return (
     <article className="py-7 first:pt-0 last:pb-0" aria-labelledby={`answer-${answer.id}`}>
@@ -361,7 +383,7 @@ function AnswerArticle({
               type="button"
               onClick={onToggleCollapse}
               aria-expanded={!isCollapsed}
-              aria-controls={`answer-body-${answer.id}`}
+              aria-controls={isCollapsed ? undefined : `answer-body-${answer.id}`}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-btn border border-line px-3 font-sans text-13 font-semibold text-muted transition-colors hover:bg-sage/50 hover:text-ink"
             >
               {isCollapsed ? (
@@ -403,11 +425,11 @@ function AnswerArticle({
           </AnimatePresence>
 
           <span className="sr-only" id={`answer-${answer.id}`}>
-            {author.name} answers: {answerPlainText(answer).slice(0, 90)}
+            {author.name} answers
+            {!isCollapsed && `: ${answerPlainText(answer).slice(0, 90)}`}
           </span>
         </div>
       </div>
-      {firstParagraph ? null : null}
     </article>
   )
 }
@@ -498,13 +520,17 @@ function InlineAuthorCard({ authorId }: { authorId: Parameters<typeof contributo
 function AuthorPanel({
   question,
   authorId,
+  hasLocalAnswer,
 }: {
   question: Question
   authorId: Parameters<typeof contributorById>[0]
+  hasLocalAnswer: boolean
 }) {
   const reduced = useReducedMotion()
   const author = contributorById(authorId)
-  const answeredThis = question.answers.some((answer) => answer.authorId === authorId)
+  const answeredThis =
+    question.answers.some((answer) => answer.authorId === authorId) ||
+    (authorId === 'guest' && hasLocalAnswer)
 
   return (
     <aside aria-label="Answer author" className="hidden wide:block">

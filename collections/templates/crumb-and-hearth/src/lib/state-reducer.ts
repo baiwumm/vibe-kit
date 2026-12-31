@@ -43,11 +43,13 @@ export function reducer(state: VisitorState, action: Action): VisitorState {
     case 'set-draft':
       return { ...state, drafts: { ...state.drafts, [action.questionSlug]: action.text } }
     case 'clear-draft': {
-      const nextDrafts = { ...state.drafts }
-      delete nextDrafts[action.questionSlug]
-      return { ...state, drafts: nextDrafts }
+      return {
+        ...state,
+        drafts: { ...state.drafts, [action.questionSlug]: '' },
+      }
     }
-    case 'publish-answer':
+    case 'publish-answer': {
+      if (state.publishedAnswers.some((answer) => answer.id === action.record.id)) return state
       return {
         ...state,
         publishedAnswers: [
@@ -57,6 +59,7 @@ export function reducer(state: VisitorState, action: Action): VisitorState {
         localPoints: state.localPoints + brand.localPublishPoints,
         lastPublishedAt: Date.now(),
       }
+    }
     case 'reset':
       return { ...emptyVisitor }
     default:

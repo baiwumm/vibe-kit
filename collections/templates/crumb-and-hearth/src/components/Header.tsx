@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
   Award,
@@ -22,26 +22,102 @@ import { Dialog } from './Overlays.tsx'
 interface HeaderProps {
   route: Route
   onOpenTopics: () => void
-  onAskReset: () => void
+  onAskReset: (returnFocus?: HTMLElement | null) => void
+  menuTriggerRef: RefObject<HTMLElement | null>
+  contributorsTriggerRef: RefObject<HTMLElement | null>
+  aboutTriggerRef: RefObject<HTMLElement | null>
 }
 
-export function Header({ route, onOpenTopics, onAskReset }: HeaderProps) {
+export function Header({
+  route,
+  onOpenTopics,
+  onAskReset,
+  menuTriggerRef,
+  contributorsTriggerRef,
+  aboutTriggerRef,
+}: HeaderProps) {
   const {
     query,
     setQuery,
     searchInputRef,
-    focusSearch,
+    drawer,
     setDrawer,
     aboutOpen,
     setAboutOpen,
     persistent,
+    mobileSearchOpen,
+    setMobileSearchOpen,
+    publishedAnswers,
   } = useCommunity()
   const reduced = useReducedMotion()
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
+  const [isDesktop, setIsDesktop] = useState(
+    () => window.matchMedia('(min-width: 1024px)').matches,
+  )
+  const desktopSearchRef = useRef<HTMLInputElement>(null)
+  const mobileSearchRef = useRef<HTMLInputElement>(null)
+  const searchToggleRef = useRef<HTMLButtonElement>(null)
+  const [searchDismissed, setSearchDismissed] = useState(false)
 
-  const results = useMemo(() => searchCommunity(query, questions, topics), [query])
-  const open = query.trim().length > 0
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1024px)')
+    const onChange = () => {
+      setIsDesktop(media.matches)
+      if (media.matches) {
+        setMobileSearchOpen(false)
+        setDrawer(null)
+      }
+    }
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [setMobileSearchOpen])
+
+  useEffect(() => {
+    const activeInput = isDesktop ? desktopSearchRef.current : mobileSearchRef.current
+    searchInputRef.current = activeInput
+    return () => {
+      if (searchInputRef.current === activeInput) searchInputRef.current = null
+    }
+  }, [isDesktop, mobileSearchOpen, searchInputRef])
+
+  useEffect(() => {
+    if (mobileSearchOpen && !isDesktop) searchInputRef.current?.focus()
+  }, [isDesktop, mobileSearchOpen, searchInputRef])
+
+  useEffect(() => {
+    if (!mobileSearchOpen || isDesktop) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      if (document.querySelector('[aria-modal="true"]')) return
+      setMobileSearchOpen(false)
+      searchToggleRef.current?.focus()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isDesktop, mobileSearchOpen, setMobileSearchOpen])
+
+  const results = useMemo(
+    () => searchCommunity(query, questions, topics, publishedAnswers),
+    [publishedAnswers, query],
+  )
+
+  useEffect(() => {
+    setSearchDismissed(false)
+  }, [query])
+
+  const open = query.trim().length > 0 && !searchDismissed
   const total = results.questions.length + results.topics.length
+
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target
+      if (target instanceof Element && !target.closest('[data-global-search]')) {
+        setSearchDismissed(true)
+      }
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [open])
 
   const selectResult = (action: () => void) => {
     setQuery('')
@@ -116,21 +192,29 @@ export function Header({ route, onOpenTopics, onAskReset }: HeaderProps) {
               id="global-search"
               query={query}
               setQuery={setQuery}
-              inputRef={searchInputRef}
+              inputRef={desktopSearchRef}
               placeholder={brand.searchPlaceholder}
               results={results}
               total={total}
               open={open}
               reduced={reduced}
               onSelect={selectResult}
+              onDismiss={() => setSearchDismissed(true)}
+              onActivate={() => setSearchDismissed(false)}
             />
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
             <button
               type="button"
-              onClick={() => setDrawer('contributors')}
+              onClick={(event) => {
+                contributorsTriggerRef.current = event.currentTarget
+                setDrawer('contributors')
+              }}
               aria-label={uiCopy.contributors}
+              aria-haspopup="dialog"
+              aria-expanded={drawer === 'contributors'}
+              aria-controls="contributors-drawer-title-panel"
               className="hidden h-11 items-center gap-1.5 rounded-btn border border-line px-3 font-sans text-13 font-semibold text-ink transition-colors hover:bg-sage/50 lg:inline-flex"
             >
               <Users size={16} aria-hidden="true" />
@@ -138,23 +222,28 @@ export function Header({ route, onOpenTopics, onAskReset }: HeaderProps) {
             </button>
             <button
               type="button"
-              onClick={() => setAboutOpen(true)}
+              onClick={(event) => {
+                aboutTriggerRef.current = event.currentTarget
+                setAboutOpen(true)
+              }}
               aria-label={uiCopy.aboutDemo}
+              aria-haspopup="dialog"
+              aria-expanded={aboutOpen}
+              aria-controls="about-demo-title-panel"
               className="hidden h-11 items-center gap-1.5 rounded-btn border border-line px-3 font-sans text-13 font-semibold text-ink transition-colors hover:bg-sage/50 lg:inline-flex"
             >
               <Info size={16} aria-hidden="true" />
             </button>
             <button
+              ref={searchToggleRef}
               type="button"
-              onClick={() => {
-                setMobileSearchOpen((value) => !value)
-                window.setTimeout(() => focusSearch(), 30)
-              }}
+              onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
               aria-label={uiCopy.search}
-              aria-expanded={mobileSearchOpen}
+              aria-expanded={mobileSearchOpen && !isDesktop}
+              aria-controls={mobileSearchOpen && !isDesktop ? 'mobile-search-panel' : undefined}
               className="inline-flex size-11 items-center justify-center rounded-btn border border-line text-ink lg:hidden"
             >
-              {mobileSearchOpen ? (
+              {mobileSearchOpen && !isDesktop ? (
                 <X size={18} aria-hidden="true" />
               ) : (
                 <Search size={18} aria-hidden="true" />
@@ -163,8 +252,14 @@ export function Header({ route, onOpenTopics, onAskReset }: HeaderProps) {
 
             <button
               type="button"
-              onClick={() => setDrawer('menu')}
+              onClick={(event) => {
+                menuTriggerRef.current = event.currentTarget
+                setDrawer('menu')
+              }}
               aria-label={uiCopy.menu}
+              aria-haspopup="dialog"
+              aria-expanded={drawer === 'menu'}
+              aria-controls="menu-drawer-title-panel"
               className="inline-flex h-11 items-center gap-1.5 rounded-btn border border-line px-3 font-sans text-13 font-semibold text-ink lg:hidden"
             >
               <Menu size={17} aria-hidden="true" />
@@ -186,10 +281,14 @@ export function Header({ route, onOpenTopics, onAskReset }: HeaderProps) {
             <div className="relative hidden rail:block">
               <button
                 type="button"
-                aria-haspopup="menu"
-                aria-expanded={false}
+                aria-haspopup="dialog"
+                aria-expanded={drawer === 'menu'}
+                aria-controls="menu-drawer-title-panel"
                 aria-label={uiCopy.communityMenu}
-                onClick={() => setDrawer('menu')}
+                onClick={(event) => {
+                  menuTriggerRef.current = event.currentTarget
+                  setDrawer('menu')
+                }}
                 className="inline-flex size-11 items-center justify-center rounded-btn border border-line text-ink transition-colors hover:bg-sage/60"
               >
                 <ChevronDown size={17} aria-hidden="true" />
@@ -199,25 +298,28 @@ export function Header({ route, onOpenTopics, onAskReset }: HeaderProps) {
         </div>
 
         <AnimatePresence>
-          {mobileSearchOpen && (
+          {mobileSearchOpen && !isDesktop && (
             <motion.div
+              id="mobile-search-panel"
               initial={reduced ? false : { opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.16 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
+              transition={{ duration: reduced ? 0 : 0.16 }}
               className="overflow-hidden border-t border-line bg-paper px-4 pb-3 pt-3 lg:hidden"
             >
               <SearchField
                 id="mobile-search"
                 query={query}
                 setQuery={setQuery}
-                inputRef={searchInputRef}
+                inputRef={mobileSearchRef}
                 placeholder={brand.searchPlaceholder}
                 results={results}
                 total={total}
                 open={open}
                 reduced={reduced}
                 onSelect={selectResult}
+                onDismiss={() => setSearchDismissed(true)}
+                onActivate={() => setSearchDismissed(false)}
                 inline
               />
             </motion.div>
@@ -228,6 +330,7 @@ export function Header({ route, onOpenTopics, onAskReset }: HeaderProps) {
       <Dialog
         open={aboutOpen}
         onClose={() => setAboutOpen(false)}
+        returnFocusRef={aboutTriggerRef}
         titleId="about-demo-title"
         title="About this demo"
         footer={
@@ -251,7 +354,7 @@ export function Header({ route, onOpenTopics, onAskReset }: HeaderProps) {
           type="button"
           onClick={() => {
             setAboutOpen(false)
-            onAskReset()
+            onAskReset(aboutTriggerRef.current)
           }}
           className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-btn border border-line px-3 font-sans text-13 font-semibold text-ink hover:bg-sage/60"
         >
@@ -274,6 +377,8 @@ function SearchField({
   open,
   reduced,
   onSelect,
+  onDismiss,
+  onActivate,
   inline = false,
 }: {
   id: string
@@ -286,17 +391,44 @@ function SearchField({
   open: boolean
   reduced: boolean | null
   onSelect: (action: () => void) => void
+  onDismiss: () => void
+  onActivate: () => void
   inline?: boolean
 }) {
+  const [activeIndex, setActiveIndex] = useState(-1)
+
+  useEffect(() => {
+    setActiveIndex(-1)
+  }, [open, query])
+
+  const optionId = (index: number) => `${id}-option-${index}`
+  const selectedIndex = activeIndex >= 0 && activeIndex < total ? activeIndex : 0
+
   return (
-    <div className="relative w-full min-w-0">
+    <div
+      className="relative w-full min-w-0"
+      data-global-search
+      onFocusCapture={onActivate}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onDismiss()
+      }}
+    >
       <form
         role="search"
         onSubmit={(event) => {
           event.preventDefault()
-          if (results.questions[0]) {
-            const slug = results.questions[0].slug
-            onSelect(() => navigate(`/question/${slug}`))
+          if (selectedIndex < results.questions.length) {
+            const item = results.questions[selectedIndex]
+            if (item) {
+              const slug = item.slug
+              onSelect(() => navigate(`/question/${slug}`))
+            }
+          } else {
+            const item = results.topics[selectedIndex - results.questions.length]
+            if (item) {
+              const topicId = item.id
+              onSelect(() => navigate(`/topic/${topicId}`))
+            }
           }
         }}
         className="flex h-11 min-w-0 items-center gap-2 rounded-btn border border-line bg-canvas/60 px-3 focus-within:border-forest focus-within:bg-paper focus-within:ring-2 focus-within:ring-sage"
@@ -310,24 +442,43 @@ function SearchField({
           ref={inputRef}
           type="search"
           value={query}
+          onFocus={onActivate}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === 'Escape') {
+              event.preventDefault()
               setQuery('')
-              ;(event.target as HTMLInputElement).blur()
+              setActiveIndex(-1)
+              return
+            }
+            if (!open || total === 0) return
+            if (event.key === 'ArrowDown') {
+              event.preventDefault()
+              setActiveIndex((current) => (current < 0 ? 0 : (current + 1) % total))
+            } else if (event.key === 'ArrowUp') {
+              event.preventDefault()
+              setActiveIndex((current) => (current <= 0 ? total - 1 : current - 1))
             }
           }}
           placeholder={placeholder}
-          className="h-full min-w-0 flex-1 bg-transparent font-sans text-14 text-ink outline-none placeholder:text-muted/90"
+          className="h-full min-w-0 flex-1 bg-transparent font-sans text-14 text-ink outline-none placeholder:text-muted"
           autoComplete="off"
           spellCheck={false}
-          aria-controls={`${id}-results`}
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={open}
+          aria-controls={open ? `${id}-results` : undefined}
+          aria-activedescendant={open && activeIndex >= 0 ? optionId(activeIndex) : undefined}
         />
         {open && (
           <button
             type="button"
             aria-label={uiCopy.clearSearch}
-            onClick={() => setQuery('')}
+            onClick={() => {
+              setQuery('')
+              setActiveIndex(-1)
+              inputRef.current?.focus()
+            }}
             className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted hover:bg-sage hover:text-ink"
           >
             <X size={15} aria-hidden="true" />
@@ -345,6 +496,8 @@ function SearchField({
         {open && (
           <motion.div
             id={`${id}-results`}
+            role="listbox"
+            aria-label="Search results"
             initial={reduced ? false : { opacity: 0, scale: 0.99 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
@@ -363,7 +516,10 @@ function SearchField({
                 <div className="mt-3 flex flex-wrap gap-4">
                   <button
                     type="button"
-                    onClick={() => setQuery('')}
+                    onClick={() => {
+                      setQuery('')
+                      inputRef.current?.focus()
+                    }}
                     className="font-sans text-13 font-semibold text-forest underline underline-offset-2"
                   >
                     {uiCopy.clearSearch}
@@ -385,12 +541,18 @@ function SearchField({
                       Questions · {results.questions.length}
                     </p>
                     <ul>
-                      {results.questions.map((item) => (
+                      {results.questions.map((item, index) => (
                         <li key={item.slug}>
                           <button
                             type="button"
+                            role="option"
+                            id={optionId(index)}
+                            aria-selected={index === activeIndex}
+                            tabIndex={-1}
                             onClick={() => onSelect(() => navigate(`/question/${item.slug}`))}
-                            className="flex w-full flex-col gap-0.5 rounded-btn px-2.5 py-2 text-left transition-colors hover:bg-sage/70"
+                            className={`flex w-full flex-col gap-0.5 rounded-btn px-2.5 py-2 text-left transition-colors hover:bg-sage/70 ${
+                              index === activeIndex ? 'bg-sage' : ''
+                            }`}
                           >
                             <span className="font-serif text-16 font-medium leading-snug text-ink">
                               {item.title}
@@ -410,12 +572,18 @@ function SearchField({
                       Topics · {results.topics.length}
                     </p>
                     <ul>
-                      {results.topics.map((item) => (
+                      {results.topics.map((item, index) => (
                         <li key={item.id}>
                           <button
                             type="button"
+                            role="option"
+                            id={optionId(results.questions.length + index)}
+                            aria-selected={results.questions.length + index === activeIndex}
+                            tabIndex={-1}
                             onClick={() => onSelect(() => navigate(`/topic/${item.id}`))}
-                            className="flex w-full flex-col gap-0.5 rounded-btn px-2.5 py-2 text-left transition-colors hover:bg-sage/70"
+                            className={`flex w-full flex-col gap-0.5 rounded-btn px-2.5 py-2 text-left transition-colors hover:bg-sage/70 ${
+                              results.questions.length + index === activeIndex ? 'bg-sage' : ''
+                            }`}
                           >
                             <span className="font-serif text-16 font-medium text-ink">
                               {item.name}

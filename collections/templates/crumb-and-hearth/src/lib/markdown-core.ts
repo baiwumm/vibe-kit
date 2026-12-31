@@ -22,6 +22,7 @@ export function sanitizeHref(raw: string): string | null {
 }
 
 export function parseInline(source: string): Inline[] {
+  source = source.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g, '')
   const nodes: Inline[] = []
   let i = 0
   let buffer = ''
@@ -67,7 +68,7 @@ export function parseInline(source: string): Inline[] {
         continue
       }
     }
-    if (ch === '[') {
+    if (ch === '[' && source[i - 1] !== '!') {
       const close = source.indexOf(']', i + 1)
       if (close > i + 1 && source[close + 1] === '(') {
         const end = source.indexOf(')', close + 2)
@@ -93,6 +94,24 @@ export function parseInline(source: string): Inline[] {
   }
   flush()
   return nodes
+}
+
+function inlinePlainText(nodes: Inline[]): string {
+  return nodes
+    .map((node) =>
+      node.type === 'text' || node.type === 'code' ? node.text : inlinePlainText(node.children),
+    )
+    .join('')
+}
+
+export function markdownPlainText(markdown: string): string {
+  return parseBlocks(markdown)
+    .map((block) =>
+      block.type === 'ul' || block.type === 'ol'
+        ? block.items.map(inlinePlainText).join(' ')
+        : inlinePlainText(block.children),
+    )
+    .join(' ')
 }
 
 export function parseBlocks(markdown: string): Block[] {

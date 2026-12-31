@@ -1,4 +1,4 @@
-import { brand, topics } from '../content.ts'
+import { brand, questions, topics } from '../content.ts'
 
 export interface PublishedAnswerRecord {
   id: string
@@ -32,9 +32,10 @@ export const emptyVisitor: VisitorState = {
 export const STORAGE_KEY = brand.storageKey
 
 let storageAvailable: boolean | null = null
+let persistDisabled = false
 
 export function canUseStorage(): boolean {
-  if (storageAvailable !== null) return storageAvailable
+  if (storageAvailable === true) return true
   try {
     if (typeof window === 'undefined' || !window.localStorage) {
       storageAvailable = false
@@ -67,63 +68,96 @@ function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((entry) => typeof entry === 'string')
 }
 
+function sanitizeUpvotes(value: unknown): Record<string, number> {
+  if (!isNumberRecord(value)) return {}
+  return Object.fromEntries(Object.entries(value).filter(([, delta]) => delta === 1))
+}
+
 export function sanitizeVisitor(raw: unknown): VisitorState {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ...emptyVisitor }
   const record = raw as Record<string, unknown>
   const validTopicIds = new Set(topics.map((topic) => topic.id))
+  const validQuestionIds = new Set(questions.map((question) => question.slug))
 
   const publishedAnswers: PublishedAnswerRecord[] = []
+  const publishedAnswerIds = new Set<string>()
   if (Array.isArray(record.publishedAnswers)) {
     for (const item of record.publishedAnswers) {
+      if (!item || typeof item !== 'object') continue
+      const p = item as PublishedAnswerRecord
       if (
-        item &&
-        typeof item === 'object' &&
-        typeof (item as PublishedAnswerRecord).id === 'string' &&
-        typeof (item as PublishedAnswerRecord).questionSlug === 'string' &&
-        typeof (item as PublishedAnswerRecord).text === 'string' &&
-        typeof (item as PublishedAnswerRecord).baseVotes === 'number'
+        typeof p.id !== 'string' ||
+        p.id.length === 0 ||
+        publishedAnswerIds.has(p.id) ||
+        typeof p.questionSlug !== 'string' ||
+        !validQuestionIds.has(p.questionSlug) ||
+        typeof p.text !== 'string' ||
+        p.text.trim().length === 0 ||
+        typeof p.baseVotes !== 'number' ||
+        !Number.isFinite(p.baseVotes) ||
+        p.baseVotes < 0
       ) {
-        const p = item as PublishedAnswerRecord
-        publishedAnswers.push({
-          id: p.id,
-          questionSlug: p.questionSlug,
-          text: p.text,
-          baseVotes: Number.isFinite(p.baseVotes) ? p.baseVotes : 0,
-        })
+        continue
       }
+      publishedAnswerIds.add(p.id)
+      publishedAnswers.push({
+        id: p.id,
+        questionSlug: p.questionSlug,
+        text: p.text,
+        baseVotes: Math.floor(p.baseVotes),
+      })
     }
   }
 
   return {
     version: 1,
-    upvotes: isNumberRecord(record.upvotes) ? { ...record.upvotes } : {},
-    collapsedIds: isStringArray(record.collapsedIds) ? [...record.collapsedIds] : [],
+    upvotes: sanitizeUpvotes(record.upvotes),
+    collapsedIds: isStringArray(record.collapsedIds) ? [...new Set(record.collapsedIds)] : [],
     followedTopicIds: isStringArray(record.followedTopicIds)
-      ? record.followedTopicIds.filter((id) => validTopicIds.has(id))
+      ? [...new Set(record.followedTopicIds.filter((id) => validTopicIds.has(id)))]
       : [],
     drafts: isStringRecord(record.drafts) ? { ...record.drafts } : {},
     publishedAnswers,
     localPoints:
       typeof record.localPoints === 'number' && Number.isFinite(record.localPoints)
-        ? Math.max(0, Math.min(100000, record.localPoints))
+        ? Math.max(0, Math.min(100000, Math.floor(record.localPoints)))
         : 0,
-    lastPublishedAt: typeof record.lastPublishedAt === 'number' ? record.lastPublishedAt : null,
+    lastPublishedAt:
+      typeof record.lastPublishedAt === 'number' && Number.isFinite(record.lastPublishedAt)
+        ? record.lastPublishedAt
+        : null,
   }
 }
 
 export function loadVisitor(): { state: VisitorState; persistent: boolean } {
-  if (!canUseStorage()) return { state: { ...emptyVisitor }, persistent: false }
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return { state: { ...emptyVisitor }, persistent: false }
+  }
+
+  let raw: string | null
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) return { state: { ...emptyVisitor }, persistent: true }
-    return { state: sanitizeVisitor(JSON.parse(raw)), persistent: true }
+    raw = window.localStorage.getItem(STORAGE_KEY)
   } catch {
-    return { state: { ...emptyVisitor }, persistent: true }
+    return { state: { ...emptyVisitor }, persistent: false }
+  }
+
+  if (!raw) return { state: { ...emptyVisitor }, persistent: canUseStorage() }
+
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('Invalid visitor state')
+    }
+    return { state: sanitizeVisitor(parsed), persistent: canUseStorage() }
+  } catch {
+    persistDisabled = true
+    storageAvailable = false
+    return { state: { ...emptyVisitor }, persistent: false }
   }
 }
 
 export function saveVisitor(state: VisitorState): boolean {
-  if (!canUseStorage()) return false
+  if (persistDisabled || !canUseStorage()) return false
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
     return true
@@ -134,6 +168,7 @@ export function saveVisitor(state: VisitorState): boolean {
 }
 
 export function clearVisitorStorage(): boolean {
+  persistDisabled = false
   try {
     if (typeof window !== 'undefined' && window.localStorage) {
       window.localStorage.removeItem(STORAGE_KEY)

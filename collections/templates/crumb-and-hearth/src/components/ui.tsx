@@ -95,7 +95,7 @@ export function UpvoteButton({
     <button
       type="button"
       aria-pressed={voted}
-      aria-label={`${voted ? uiCopy.votedLabel : uiCopy.upvoteLabel}: ${label}`}
+      aria-label={`${voted ? uiCopy.votedLabel : uiCopy.upvoteLabel}: ${label}, ${count} ${count === 1 ? 'vote' : 'votes'}`}
       onClick={() => {
         dispatch({ type: 'toggle-upvote', id })
         announceLive(

@@ -1,4 +1,4 @@
-import { BadgeCheck, BookOpen, Compass, Info } from 'lucide-react'
+import { BadgeCheck, BookOpen, Check, Compass, Info, Plus } from 'lucide-react'
 import {
   answerGuidelines,
   badgeById,
@@ -9,6 +9,7 @@ import {
   uiCopy,
   type ContributorId,
 } from '../content.ts'
+import { badgeForPoints } from '../lib/filters.ts'
 import { hrefFor, navigate, type Route } from '../lib/router.ts'
 import { useCommunity } from '../store.tsx'
 import { Portrait } from './Artwork.tsx'
@@ -19,6 +20,7 @@ import { BadgeLabel } from './ui.tsx'
 // ---------------------------------------------------------------------------
 export function LeftRail({ route, onOpenTopics }: { route: Route; onOpenTopics: () => void }) {
   const { isFollowing, totalPoints, dispatch, announceLive } = useCommunity()
+  const currentBadge = badgeById(badgeForPoints(totalPoints))
   const remaining = Math.max(0, brand.trustedGuidePoints - totalPoints)
   const progress = Math.min(100, Math.round((totalPoints / brand.trustedGuidePoints) * 100))
 
@@ -50,7 +52,7 @@ export function LeftRail({ route, onOpenTopics }: { route: Route; onOpenTopics: 
           </button>
         </nav>
 
-        <div id="topic-rail" className="border-t border-line pt-3">
+        <div id="topic-rail" tabIndex={-1} className="border-t border-line pt-3">
           <p className="px-3 pb-1 font-sans text-11 font-semibold uppercase tracking-[0.12em] text-muted">
             {uiCopy.topicsHeading}
           </p>
@@ -67,6 +69,7 @@ export function LeftRail({ route, onOpenTopics }: { route: Route; onOpenTopics: 
                   >
                     <a
                       href={hrefFor(`/topic/${topic.id}`)}
+                      aria-current={active ? 'page' : undefined}
                       onClick={(event) => {
                         event.preventDefault()
                         navigate(`/topic/${topic.id}`)
@@ -81,9 +84,16 @@ export function LeftRail({ route, onOpenTopics }: { route: Route; onOpenTopics: 
                       )}
                       <span className="truncate">{topic.name}</span>
                     </a>
+                    <span
+                      className="tabular shrink-0 font-sans text-12 text-muted"
+                      aria-label={`${topic.questionCount} questions`}
+                    >
+                      {topic.questionCount}
+                    </span>
                     <button
                       type="button"
                       aria-label={followed ? `Unfollow ${topic.name}` : `Follow ${topic.name}`}
+                      title={followed ? `Unfollow ${topic.name}` : `Follow ${topic.name}`}
                       aria-pressed={followed}
                       onClick={() => {
                         dispatch({ type: 'toggle-follow', topicId: topic.id })
@@ -91,9 +101,13 @@ export function LeftRail({ route, onOpenTopics }: { route: Route; onOpenTopics: 
                           followed ? `Unfollowed ${topic.name}` : `Following ${topic.name}`,
                         )
                       }}
-                      className="tabular shrink-0 rounded px-1 font-sans text-12 text-muted hover:text-forest"
+                      className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-muted hover:bg-sage hover:text-forest"
                     >
-                      {topic.questionCount}
+                      {followed ? (
+                        <Check size={13} aria-hidden="true" />
+                      ) : (
+                        <Plus size={13} aria-hidden="true" />
+                      )}
                     </button>
                   </div>
                 </li>
@@ -125,7 +139,7 @@ export function LeftRail({ route, onOpenTopics }: { route: Route; onOpenTopics: 
             </div>
           </div>
           <div className="mt-2.5">
-            <BadgeLabel badgeId="helpful-hand" variant="quiet" />
+            <BadgeLabel badgeId={currentBadge.id} variant="quiet" />
           </div>
           <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-sage">
             <div
@@ -134,7 +148,9 @@ export function LeftRail({ route, onOpenTopics }: { route: Route; onOpenTopics: 
             />
           </div>
           <p className="tabular mt-1.5 font-sans text-12 text-muted">
-            {uiCopy.pointsToTrustedGuide(remaining)}
+            {remaining > 0
+              ? uiCopy.pointsToTrustedGuide(remaining)
+              : 'Trusted Guide reached locally'}
           </p>
           <a
             href={hrefFor('/reputation')}

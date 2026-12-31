@@ -19,7 +19,17 @@ import {
   searchCommunity,
   sortAnswers,
 } from '../src/lib/filters.ts'
-import { parseBlocks, sanitizeHref } from '../src/lib/markdown-core.ts'
+import {
+  markdownPlainText,
+  parseBlocks,
+  parseInline,
+  sanitizeHref,
+} from '../src/lib/markdown-core.ts'
+import {
+  consumePublishedQuestionFocus,
+  hasPublishedQuestionFocus,
+  markPublishedQuestion,
+} from '../src/lib/router.ts'
 import { reducer, emptyVisitor } from '../src/lib/state-reducer.ts'
 import { formatMarkdownSelection } from '../src/lib/format-markdown.ts'
 
@@ -97,6 +107,10 @@ test('feed and topic filters sort purely and compute unanswered counts', () => {
     filterFeed(sample, 'unanswered').map((q) => q.slug),
     ['b'],
   )
+  assert.deepEqual(
+    filterFeed(sample, 'unanswered', new Set(['b'])).map((q) => q.slug),
+    [],
+  )
   assert.equal(sample[0].slug, 'b')
 
   assert.deepEqual(sortAnswers([{ votes: 1 }, { votes: 5 }], 'original'), [
@@ -110,6 +124,15 @@ test('feed and topic filters sort purely and compute unanswered counts', () => {
 
   const unansweredInCountry = filterTopicQuestions(questions, 'country-loaves', 'unanswered')
   assert.ok(unansweredInCountry.every((q) => q.answers.length === 0))
+  assert.equal(
+    filterTopicQuestions(
+      questions,
+      'country-loaves',
+      'unanswered',
+      new Set([questions[0].slug]),
+    ).length,
+    unansweredInCountry.filter((question) => question.slug !== questions[0].slug).length,
+  )
 })
 
 test('search matches question titles, answer text, and topic names case-insensitively', () => {
@@ -122,6 +145,12 @@ test('search matches question titles, answer text, and topic names case-insensit
     questions: [],
     topics: [],
   })
+  assert.equal(
+    searchCommunity('quartz-sourdough-signal', questions, topics, [
+      { questionSlug: questions[0].slug, text: 'A unique quartz-sourdough-signal note' },
+    ]).questions[0]?.slug,
+    questions[0].slug,
+  )
 })
 
 test('safe markdown never allows javascript: links and parses lists/quotes', () => {
@@ -136,11 +165,40 @@ test('safe markdown never allows javascript: links and parses lists/quotes', () 
   assert.ok(blocks.some((b) => b.type === 'quote'))
   assert.ok(blocks.some((b) => b.type === 'ul' && b.items.length === 2))
   assert.ok(blocks.some((b) => b.type === 'ol' && b.items.length === 2))
+
+  const imageSyntax = 'Before ![alt](https://example.com/x) after'
+  const imageNodes = parseInline(imageSyntax)
+  assert.ok(imageNodes.every((node) => node.type === 'text'))
+  assert.equal(imageNodes.map((node) => node.text).join(''), imageSyntax)
+})
+
+test('markdown strips control characters before parsing inline content', () => {
+  const text = parseInline('safe\u0000 text\u007f')
+    .map((node) => (node.type === 'text' ? node.text : ''))
+    .join('')
+  assert.equal(text, 'safe text')
+})
+
+test('markdown plain text keeps labels and list content without syntax', () => {
+  assert.equal(
+    markdownPlainText('**Bold** and [docs](https://example.com)\n\n- one\n- two'),
+    'Bold and docs one two',
+  )
 })
 
 test('word count ignores markdown punctuation-only tokens', () => {
   assert.equal(countAnswerWords('--- *** \n'), 0)
   assert.equal(countAnswerWords('A 75% loaf with salt.'), 5)
+  assert.equal(countAnswerWords('面团 发酵 75%'), 5)
+})
+
+test('published-question focus can be peeked without consuming the one-shot marker', () => {
+  const slug = 'gummy-country-crumb'
+  markPublishedQuestion(slug)
+  assert.equal(hasPublishedQuestionFocus(slug), true)
+  assert.equal(hasPublishedQuestionFocus(slug), true)
+  assert.equal(consumePublishedQuestionFocus(slug), true)
+  assert.equal(hasPublishedQuestionFocus(slug), false)
 })
 
 test('public favicon.svg is valid well-formed SVG XML', () => {

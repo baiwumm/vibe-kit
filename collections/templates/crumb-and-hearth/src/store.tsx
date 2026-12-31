@@ -45,6 +45,7 @@ interface CommunityContextValue {
   setDrawer: (drawer: DrawerName) => void
   aboutOpen: boolean
   setAboutOpen: (open: boolean) => void
+  publishedAnswers: PublishedAnswerRecord[]
   answerFor: (questionSlug: string) => PublishedAnswerRecord[]
   displayVotes: (base: number, id: string) => number
   isUpvoted: (id: string) => boolean
@@ -56,11 +57,19 @@ interface CommunityContextValue {
   announceLive: (message: string) => void
   announce: (message: string) => void
   resetAll: () => void
+  resetVersion: number
+  mobileSearchOpen: boolean
+  setMobileSearchOpen: (open: boolean) => void
   selectedAuthor: ContributorId
   setSelectedAuthor: (id: ContributorId) => void
 }
 
 const CommunityContext = createContext<CommunityContextValue | null>(null)
+let resetGeneration = 0
+
+export function getResetGeneration(): number {
+  return resetGeneration
+}
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const initial = useMemo(() => loadVisitor(), [])
@@ -69,19 +78,31 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [query, setQuery] = useState('')
   const [drawer, setDrawer] = useState<DrawerName>(null)
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [resetVersion, setResetVersion] = useState(resetGeneration)
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const [toast, setToast] = useState<ToastState | null>(null)
   const [liveMessage, setLiveMessage] = useState('')
   const liveTimer = useRef<number | null>(null)
   const [selectedAuthor, setSelectedAuthor] = useState<ContributorId>('maren')
   const searchInputRef = useRef<HTMLInputElement | null>(null)
-  const hydratedRef = useRef(false)
+  const skipNextPersistRef = useRef(false)
+  const lastPersistedRef = useRef({ state: initial.state, persistent: initial.persistent })
 
   useEffect(() => {
-    if (!hydratedRef.current) {
-      hydratedRef.current = true
+    if (skipNextPersistRef.current) {
+      skipNextPersistRef.current = false
+      lastPersistedRef.current = { state, persistent }
+      return
+    }
+    if (
+      lastPersistedRef.current.state === state &&
+      lastPersistedRef.current.persistent === persistent
+    ) {
       return
     }
     const ok = saveVisitor(state)
+    lastPersistedRef.current = { state, persistent: ok ? true : false }
+    if (ok && !persistent) setPersistent(true)
     if (!ok && persistent) setPersistent(false)
   }, [state, persistent])
 
@@ -91,9 +112,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timer)
   }, [toast])
 
-  // Global '/' or Cmd/Ctrl+K focuses the search field unless the visitor is typing.
+  // Global Cmd/Ctrl+K always opens search; bare '/' does so only outside editable fields.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (document.querySelector('[aria-modal="true"]')) return
       const target = event.target as HTMLElement | null
       const tag = target?.tagName?.toLowerCase()
       const isTyping =
@@ -101,15 +123,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
         tag === 'textarea' ||
         tag === 'select' ||
         target?.isContentEditable === true
-      if (isTyping) return
-      if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      const focusOrOpenSearch = () => {
+        if (searchInputRef.current) {
+          searchInputRef.current.focus()
+          searchInputRef.current.select()
+          return
+        }
+        if (window.matchMedia('(max-width: 1023px)').matches) {
+          setMobileSearchOpen(true)
+        }
+      }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
-        searchInputRef.current?.focus()
-        searchInputRef.current?.select()
-      } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        focusOrOpenSearch()
+      } else if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        if (isTyping) return
         event.preventDefault()
-        searchInputRef.current?.focus()
-        searchInputRef.current?.select()
+        focusOrOpenSearch()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -161,8 +191,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   )
 
   const resetAll = useCallback(() => {
+    resetGeneration += 1
+    skipNextPersistRef.current = true
     dispatch({ type: 'reset' })
-    clearVisitorStorage()
+    setResetVersion((version) => version + 1)
+    setMobileSearchOpen(false)
+    setPersistent(clearVisitorStorage())
     setSelectedAuthor('maren')
     announce('Local demo data reset')
   }, [announce])
@@ -181,6 +215,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setDrawer,
     aboutOpen,
     setAboutOpen,
+    publishedAnswers: state.publishedAnswers,
     answerFor,
     displayVotes,
     isUpvoted,
@@ -192,6 +227,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     announceLive,
     announce,
     resetAll,
+    resetVersion,
+    mobileSearchOpen,
+    setMobileSearchOpen,
     selectedAuthor,
     setSelectedAuthor,
   }

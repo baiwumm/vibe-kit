@@ -28,11 +28,30 @@ import { TopicView } from './components/TopicView.tsx'
 
 export default function App() {
   const route = useHashRoute()
-  const { drawer, setDrawer, setAboutOpen, resetAll, persistent, liveMessage, setQuery } =
-    useCommunity()
+  const {
+    drawer,
+    setDrawer,
+    setAboutOpen,
+    resetAll,
+    persistent,
+    liveMessage,
+    setQuery,
+    setMobileSearchOpen,
+  } = useCommunity()
   const [feedFilter, setFeedFilter] = useState<FeedFilterId>('trending')
   const [resetOpen, setResetOpen] = useState(false)
+  const menuTriggerRef = useRef<HTMLElement | null>(null)
+  const contributorsTriggerRef = useRef<HTMLElement | null>(null)
+  const aboutTriggerRef = useRef<HTMLElement | null>(null)
+  const resetTriggerRef = useRef<HTMLElement | null>(null)
+  const topicHighlightTimer = useRef<number | null>(null)
   const reduced = useReducedMotion()
+
+  useEffect(() => {
+    return () => {
+      if (topicHighlightTimer.current) window.clearTimeout(topicHighlightTimer.current)
+    }
+  }, [])
 
   // Update document title per the active community focus.
   useEffect(() => {
@@ -45,23 +64,42 @@ export default function App() {
   useEffect(() => {
     setDrawer(null)
     const currentKey = `${route.name}:${routeSlug ?? ''}`
+    let focusTimer: number | undefined
     if (prevRouteKeyRef.current !== null && prevRouteKeyRef.current !== currentKey) {
       setQuery('')
+      setMobileSearchOpen(false)
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+      focusTimer = window.setTimeout(
+        () => document.getElementById('main-content')?.focus({ preventScroll: true }),
+        reduced ? 0 : 220,
+      )
     }
     prevRouteKeyRef.current = currentKey
-  }, [route.name, routeSlug, setDrawer, setQuery])
+    return () => {
+      if (focusTimer !== undefined) window.clearTimeout(focusTimer)
+    }
+  }, [route.name, routeSlug, reduced, setDrawer, setMobileSearchOpen, setQuery])
 
   const openTopics = useCallback(() => {
-    if (typeof window !== 'undefined' && window.matchMedia('(min-width: 820px)').matches) {
-      const topicList = document.getElementById('topic-rail')
+    const topicList = document.getElementById('topic-rail')
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(min-width: 1180px)').matches &&
+      topicList
+    ) {
       if (topicList) {
-        topicList.classList.remove('ring-2', 'ring-sage', 'rounded-xl', 'ring-offset-4')
+        if (topicHighlightTimer.current) window.clearTimeout(topicHighlightTimer.current)
+        topicList.classList.remove('ring-2', 'ring-forest/40', 'rounded-xl', 'ring-offset-4')
         void topicList.offsetWidth
-        topicList.classList.add('ring-2', 'ring-sage', 'rounded-xl', 'ring-offset-4')
-        window.setTimeout(
+        topicList.classList.add('ring-2', 'ring-forest/40', 'rounded-xl', 'ring-offset-4')
+        topicHighlightTimer.current = window.setTimeout(
           () => {
-            topicList.classList.remove('ring-2', 'ring-sage', 'rounded-xl', 'ring-offset-4')
+            topicList.classList.remove(
+              'ring-2',
+              'ring-forest/40',
+              'rounded-xl',
+              'ring-offset-4',
+            )
           },
           reduced ? 600 : 1400,
         )
@@ -77,7 +115,8 @@ export default function App() {
     setDrawer('contributors')
   }, [setDrawer])
 
-  const askReset = useCallback(() => {
+  const askReset = useCallback((returnFocus: HTMLElement | null = null) => {
+    resetTriggerRef.current = returnFocus
     setResetOpen(true)
   }, [])
 
@@ -93,19 +132,32 @@ export default function App() {
     <div className="flex min-h-dvh flex-col bg-canvas">
       <a
         href="#main-content"
+        onClick={(event) => {
+          event.preventDefault()
+          const main = document.getElementById('main-content')
+          main?.focus({ preventScroll: true })
+          main?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' })
+        }}
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-70 focus:rounded-btn focus:bg-paper focus:px-4 focus:py-2 focus:font-sans focus:text-13 focus:font-semibold focus:text-forest focus:shadow-overlay"
       >
         Skip to main content
       </a>
 
-      <Header route={route} onOpenTopics={openTopics} onAskReset={askReset} />
+      <Header
+        route={route}
+        onOpenTopics={openTopics}
+        onAskReset={askReset}
+        menuTriggerRef={menuTriggerRef}
+        contributorsTriggerRef={contributorsTriggerRef}
+        aboutTriggerRef={aboutTriggerRef}
+      />
 
       <div className={`workspace-grid flex-1 pb-16 pt-6 ${isEditor ? 'is-editor' : ''}`}>
-        <LeftRail route={route} onOpenTopics={openTopics} />
+        {!isEditor && <LeftRail route={route} onOpenTopics={openTopics} />}
 
         <main
           id="main-content"
-          className={`min-w-0 ${route.name === 'question' ? 'wide:col-span-2' : ''}`}
+          className={`min-w-0 scroll-mt-24 ${route.name === 'question' ? 'wide:col-span-2' : ''}`}
           tabIndex={-1}
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -170,6 +222,7 @@ export default function App() {
       <Drawer
         open={drawer === 'contributors'}
         onClose={() => setDrawer(null)}
+        returnFocusRef={contributorsTriggerRef}
         side="right"
         titleId="contributors-drawer-title"
         title={uiCopy.contributors}
@@ -191,24 +244,36 @@ export default function App() {
             icon={Compass}
             label={uiCopy.navFeed}
             active={route.name === 'feed'}
-            onClick={() => navigate('/')}
+            onClick={() => {
+              setDrawer(null)
+              navigate('/')
+            }}
           />
           <MobileNavLink
             icon={BookOpen}
             label={uiCopy.topicsHeading}
             active={route.name === 'topic'}
-            onClick={() => navigate(`/topic/${featuredQuestion.topicIds[0]}`)}
+            onClick={() => {
+              setDrawer(null)
+              navigate(`/topic/${featuredQuestion.topicIds[0]}`)
+            }}
           />
           <MobileNavLink
             icon={Award}
             label={uiCopy.navReputation}
             active={route.name === 'reputation'}
-            onClick={() => navigate('/reputation')}
+            onClick={() => {
+              setDrawer(null)
+              navigate('/reputation')
+            }}
           />
           <MobileNavLink
             icon={Users}
             label={uiCopy.contributors}
-            onClick={() => setDrawer('contributors')}
+            onClick={() => {
+              contributorsTriggerRef.current = menuTriggerRef.current
+              setDrawer('contributors')
+            }}
           />
         </nav>
         <div className="my-4 border-t border-line" />
@@ -227,6 +292,7 @@ export default function App() {
             type="button"
             onClick={() => {
               setDrawer(null)
+              aboutTriggerRef.current = menuTriggerRef.current
               setAboutOpen(true)
             }}
             className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-btn border border-line px-4 font-sans text-13 font-semibold text-ink hover:bg-sage/50"
@@ -238,7 +304,7 @@ export default function App() {
             type="button"
             onClick={() => {
               setDrawer(null)
-              askReset()
+              askReset(menuTriggerRef.current)
             }}
             className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-btn border border-line px-4 font-sans text-13 font-semibold text-ink hover:bg-blush hover:text-vermilion"
           >
@@ -254,6 +320,7 @@ export default function App() {
       <Dialog
         open={resetOpen}
         onClose={() => setResetOpen(false)}
+        returnFocusRef={resetTriggerRef}
         titleId="reset-demo-title"
         title={uiCopy.resetTitle}
         role="alertdialog"
@@ -269,9 +336,10 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
+                setResetOpen(false)
+                navigate('/')
                 resetAll()
                 setFeedFilter('trending')
-                setResetOpen(false)
               }}
               className="inline-flex min-h-11 items-center rounded-btn bg-vermilion px-4 font-sans text-14 font-semibold text-white hover:bg-vermilion-hover"
             >
@@ -288,8 +356,6 @@ export default function App() {
       </div>
 
       <Toasts />
-
-      {/* Keep hidden helpers referenced for tree-shaking clarity */}
     </div>
   )
 }

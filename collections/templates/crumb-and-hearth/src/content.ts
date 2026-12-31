@@ -495,6 +495,8 @@ export const uiCopy = {
   sampleReads: (reads: number) => `${formatCompact(reads)} sample reads`,
   sampleAnswers: (count: number) => `${count} sample answers`,
   writeFirstAnswer: 'Write the first answer',
+  localAnswer: 'Local answer',
+  openQuestion: 'Open question',
   backToQuestions: 'Back to questions',
   answersHeading: 'Answers',
   mostHelpful: 'Most helpful',
@@ -536,8 +538,12 @@ export const uiCopy = {
   previewTab: 'Preview',
   clearDraft: 'Clear draft',
   publishAnswer: 'Publish answer',
+  publishConfirmTitle: 'Publish this answer?',
+  publishConfirmBody:
+    'It will be published only in this browser as a local demo answer and adds 5 local demo points.',
   returnToQuestion: 'Return to question',
   draftSaved: 'Draft saved on this device',
+  draftSample: 'Sample draft',
   draftSessionOnly: 'Draft is kept for this session',
   draftSaving: 'Saving draft…',
   makeUseful: 'Make the answer useful',
@@ -2269,10 +2275,11 @@ export function strongestAnswerForContributor(contributorId: ContributorId): Ans
 }
 
 export function countAnswerWords(text: string): number {
-  return text
-    .trim()
-    .split(/\s+/)
-    .filter((token) => /[A-Za-z0-9À-ÿ]/.test(token)).length
+  const normalized = text.replace(
+    /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu,
+    ' $& ',
+  )
+  return normalized.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu)?.length ?? 0
 }
 
 export function countWordsInBlocks(blocks: AnswerBlock[]): number {

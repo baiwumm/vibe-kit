@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useReducedMotion } from 'motion/react'
 import {
   ArrowLeft,
   Bold,
@@ -27,8 +27,10 @@ import {
   type ToolbarAction,
 } from '../lib/format-markdown.ts'
 import { SafeMarkdown } from '../lib/markdown.tsx'
-import { hrefFor, navigate } from '../lib/router.ts'
-import { useCommunity } from '../store.tsx'
+import { hrefFor, markPublishedQuestion, navigate } from '../lib/router.ts'
+import { reducer } from '../lib/state-reducer.ts'
+import { saveVisitor } from '../lib/storage.ts'
+import { getResetGeneration, useCommunity } from '../store.tsx'
 import { Dialog } from './Overlays.tsx'
 import { TopicChip } from './ui.tsx'
 
@@ -60,35 +62,96 @@ const STATUS_CLASS: Record<SaveStatus, string> = {
 function statusLabel(status: SaveStatus): string {
   if (status === 'saving') return uiCopy.draftSaving
   if (status === 'session') return uiCopy.draftSessionOnly
-  return uiCopy.draftSaved
+  if (status === 'saved') return uiCopy.draftSaved
+  return uiCopy.draftSample
 }
 
 export function EditorView({ slug }: { slug: string | null }) {
   const question = questionBySlug(slug)
-  const { state, dispatch, persistent, announce } = useCommunity()
+  const { state, dispatch, persistent, announce, resetVersion } = useCommunity()
   const reduced = useReducedMotion()
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const saveTimer = useRef<number | null>(null)
+  const pendingDraft = useRef<{
+    questionSlug: string
+    text: string
+    resetVersion: number
+  } | null>(null)
+  const isPublishing = useRef(false)
+  const lastResetVersion = useRef(resetVersion)
+  const stateRef = useRef(state)
+  stateRef.current = state
 
   const savedDraft = state.drafts[question.slug]
   const [text, setText] = useState(savedDraft ?? question.sampleDraft)
-  const [status, setStatus] = useState<SaveStatus>(savedDraft !== undefined ? 'saved' : 'idle')
+  const [status, setStatus] = useState<SaveStatus>(
+    savedDraft !== undefined ? (persistent ? 'saved' : 'session') : 'idle',
+  )
   const [error, setError] = useState('')
   const [clearOpen, setClearOpen] = useState(false)
+  const [publishOpen, setPublishOpen] = useState(false)
   const [mobilePane, setMobilePane] = useState<'write' | 'preview'>('write')
 
   useEffect(() => {
-    return () => {
-      if (saveTimer.current) window.clearTimeout(saveTimer.current)
+    const flushPendingDraft = () => {
+      if (saveTimer.current !== null) window.clearTimeout(saveTimer.current)
+      saveTimer.current = null
+      const pending = pendingDraft.current
+      if (!pending || pending.resetVersion !== getResetGeneration()) return
+      pendingDraft.current = null
+      const action = {
+        type: 'set-draft' as const,
+        questionSlug: pending.questionSlug,
+        text: pending.text,
+      }
+      saveVisitor(reducer(stateRef.current, action))
+      dispatch(action)
     }
-  }, [])
+    window.addEventListener('pagehide', flushPendingDraft)
+    window.addEventListener('beforeunload', flushPendingDraft)
+    return () => {
+      window.removeEventListener('pagehide', flushPendingDraft)
+      window.removeEventListener('beforeunload', flushPendingDraft)
+      flushPendingDraft()
+    }
+  }, [dispatch])
+
+  useEffect(() => {
+    if (lastResetVersion.current === resetVersion) return
+    lastResetVersion.current = resetVersion
+    if (saveTimer.current !== null) window.clearTimeout(saveTimer.current)
+    saveTimer.current = null
+    pendingDraft.current = null
+    isPublishing.current = false
+    setText(question.sampleDraft)
+    setStatus('idle')
+    setError('')
+    setPublishOpen(false)
+  }, [question.sampleDraft, resetVersion])
+
+  useEffect(() => {
+    setStatus((current) => (current === 'saved' && !persistent ? 'session' : current))
+  }, [persistent])
 
   const scheduleSave = useCallback(
     (nextValue: string) => {
-      if (saveTimer.current) window.clearTimeout(saveTimer.current)
+      if (saveTimer.current !== null) window.clearTimeout(saveTimer.current)
       setStatus('saving')
+      const version = getResetGeneration()
+      pendingDraft.current = {
+        questionSlug: question.slug,
+        text: nextValue,
+        resetVersion: version,
+      }
       saveTimer.current = window.setTimeout(() => {
+        if (getResetGeneration() !== version) {
+          saveTimer.current = null
+          pendingDraft.current = null
+          return
+        }
         dispatch({ type: 'set-draft', questionSlug: question.slug, text: nextValue })
+        saveTimer.current = null
+        pendingDraft.current = null
         setStatus(persistent ? 'saved' : 'session')
       }, 300)
     },
@@ -130,7 +193,17 @@ export function EditorView({ slug }: { slug: string | null }) {
       })
       return
     }
+    setPublishOpen(true)
+  }
 
+  const confirmPublish = () => {
+    setPublishOpen(false)
+    if (isPublishing.current) return
+    isPublishing.current = true
+
+    if (saveTimer.current !== null) window.clearTimeout(saveTimer.current)
+    saveTimer.current = null
+    pendingDraft.current = null
     dispatch({
       type: 'publish-answer',
       record: {
@@ -141,16 +214,18 @@ export function EditorView({ slug }: { slug: string | null }) {
       },
     })
     dispatch({ type: 'clear-draft', questionSlug: question.slug })
-    if (saveTimer.current) window.clearTimeout(saveTimer.current)
     announce(uiCopy.publishedToast)
     navigate(`/question/${question.slug}`)
+    markPublishedQuestion(question.slug)
   }
 
   const confirmClear = () => {
-    if (saveTimer.current) window.clearTimeout(saveTimer.current)
-    setText(question.sampleDraft)
+    if (saveTimer.current !== null) window.clearTimeout(saveTimer.current)
+    saveTimer.current = null
+    pendingDraft.current = null
+    setText('')
     dispatch({ type: 'clear-draft', questionSlug: question.slug })
-    setStatus(persistent ? 'saved' : 'session')
+    setStatus('idle')
     setClearOpen(false)
     setError('')
     announce(uiCopy.localDraftRemoved)
@@ -235,14 +310,13 @@ export function EditorView({ slug }: { slug: string | null }) {
       <div className="editor-layout-grid grid min-w-0 gap-5">
         <div className="min-w-0 space-y-4">
           <div
-            role="tablist"
+            role="group"
             aria-label="Editor views"
             className="inline-flex items-center gap-1 rounded-btn border border-line bg-paper p-1 wide:hidden"
           >
             <button
               type="button"
-              role="tab"
-              aria-selected={mobilePane === 'write'}
+              aria-pressed={mobilePane === 'write'}
               onClick={() => setMobilePane('write')}
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-2 px-4 font-sans text-13 font-semibold ${
                 mobilePane === 'write' ? 'bg-forest text-paper' : 'text-muted'
@@ -253,8 +327,7 @@ export function EditorView({ slug }: { slug: string | null }) {
             </button>
             <button
               type="button"
-              role="tab"
-              aria-selected={mobilePane === 'preview'}
+              aria-pressed={mobilePane === 'preview'}
               onClick={() => setMobilePane('preview')}
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-2 px-4 font-sans text-13 font-semibold ${
                 mobilePane === 'preview' ? 'bg-forest text-paper' : 'text-muted'
@@ -272,7 +345,7 @@ export function EditorView({ slug }: { slug: string | null }) {
             >
               <div
                 className="flex flex-wrap items-center gap-1.5 border-b border-line p-3"
-                role="toolbar"
+                role="group"
                 aria-label="Formatting"
               >
                 {TOOLS.map(({ action, label, icon: Icon }) => (
@@ -304,6 +377,16 @@ export function EditorView({ slug }: { slug: string | null }) {
               <textarea
                 id="answer-textarea"
                 ref={textareaRef}
+                onKeyDown={(event) => {
+                  if (!(event.metaKey || event.ctrlKey) || event.altKey) return
+                  const key = event.key.toLowerCase()
+                  const action: ToolbarAction | null =
+                    key === 'b' ? 'bold' : key === 'i' ? 'italic' : key === 'k' ? 'link' : null
+                  if (!action) return
+                  event.preventDefault()
+                  event.stopPropagation()
+                  applyFormatting(action)
+                }}
                 value={text}
                 onChange={(event) => onChange(event.target.value)}
                 placeholder={uiCopy.answerPlaceholder}
@@ -340,17 +423,7 @@ export function EditorView({ slug }: { slug: string | null }) {
                 <h2 className="font-sans text-14 font-semibold text-ink">{uiCopy.preview}</h2>
               </div>
               <div className="max-w-170 p-5 sm:p-7">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={text}
-                    initial={reduced ? false : { opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.12 }}
-                  >
-                    <SafeMarkdown source={text} />
-                  </motion.div>
-                </AnimatePresence>
+                <SafeMarkdown source={text} />
               </div>
             </section>
           </div>
@@ -375,7 +448,7 @@ export function EditorView({ slug }: { slug: string | null }) {
             </ul>
           </section>
 
-          <div className="space-y-2.5 rounded-card border border-line bg-paper p-4 wide:sticky wide:top-24">
+          <div className="sticky bottom-3 z-20 space-y-2.5 rounded-card border border-line bg-paper p-4 shadow-overlay wide:static wide:shadow-none">
             <button
               type="button"
               onClick={handlePublish}
@@ -411,6 +484,34 @@ export function EditorView({ slug }: { slug: string | null }) {
           </div>
         </aside>
       </div>
+
+      <Dialog
+        open={publishOpen}
+        onClose={() => setPublishOpen(false)}
+        titleId="publish-answer-title"
+        title={uiCopy.publishConfirmTitle}
+        role="alertdialog"
+        footer={
+          <>
+            <button
+              type="button"
+              onClick={() => setPublishOpen(false)}
+              className="inline-flex min-h-11 items-center rounded-btn border border-line px-4 font-sans text-14 font-semibold text-ink hover:bg-sage/50"
+            >
+              {uiCopy.cancel}
+            </button>
+            <button
+              type="button"
+              onClick={confirmPublish}
+              className="inline-flex min-h-11 items-center rounded-btn bg-forest px-4 font-sans text-14 font-semibold text-paper hover:bg-forest/90"
+            >
+              {uiCopy.publishAnswer}
+            </button>
+          </>
+        }
+      >
+        <p>{uiCopy.publishConfirmBody}</p>
+      </Dialog>
 
       <Dialog
         open={clearOpen}

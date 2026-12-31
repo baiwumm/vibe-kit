@@ -15,6 +15,7 @@ import {
 import { filterFeed } from '../lib/filters.ts'
 import { hrefFor, navigate } from '../lib/router.ts'
 import { useCommunity } from '../store.tsx'
+import { markdownPlainText } from '../lib/markdown-core.ts'
 import { FieldNoteDiagram, Portrait } from './Artwork.tsx'
 import { Pill, TopicChip, UpvoteButton } from './ui.tsx'
 
@@ -28,16 +29,28 @@ export function FeedView({
   setFilter: (filter: FeedFilterId) => void
 }) {
   const reduced = useReducedMotion()
+  const { publishedAnswers } = useCommunity()
   const featured = questions[0]
-  const stream = useMemo(() => filterFeed(questions.slice(1), filter), [filter])
+  const answeredSlugs = useMemo(
+    () => new Set(publishedAnswers.map((answer) => answer.questionSlug)),
+    [publishedAnswers],
+  )
+  const stream = useMemo(
+    () => filterFeed(questions.slice(1), filter, answeredSlugs),
+    [answeredSlugs, filter],
+  )
   const totalForFilter = stream.length
   const counts: Record<FeedFilterId, number> = useMemo(
     () => ({
       trending: questions.slice(1).length,
       newest: questions.slice(1).length,
-      unanswered: questions.slice(1).filter((q) => q.answers.length === 0).length,
+      unanswered: questions
+        .slice(1)
+        .filter(
+          (question) => question.answers.length === 0 && !answeredSlugs.has(question.slug),
+        ).length,
     }),
-    [],
+    [answeredSlugs],
   )
 
   return (
@@ -60,7 +73,7 @@ export function FeedView({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-serif text-24 font-semibold text-ink">Questions</h2>
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter questions"
             className="inline-flex flex-wrap items-center gap-1 rounded-btn border border-line bg-paper p-1"
           >
@@ -70,10 +83,9 @@ export function FeedView({
                 <button
                   key={item.id}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => setFilter(item.id)}
-                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-2 px-3 font-sans text-13 font-semibold transition-colors duration-150 ${
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-2 px-3 font-sans text-13 font-semibold transition-colors duration-150 sm:min-h-9 ${
                     active
                       ? 'bg-forest text-paper'
                       : 'text-muted hover:bg-sage/60 hover:text-ink'
@@ -186,17 +198,18 @@ export function FeedView({
 }
 
 function FeaturedCard({ question }: { question: Question }) {
-  const { displayVotes, isUpvoted, answerFor } = useCommunity()
+  const { answerFor } = useCommunity()
   const first = question.answers[0]
   const author = contributorById(first.authorId)
   const topic = topicById(question.topicIds[0])
-  const voted = isUpvoted(`q:${question.slug}`)
-  const voteCount = displayVotes(question.votes, `q:${question.slug}`)
   const localCount = answerFor(question.slug).length
   const firstBlock = first.blocks.find((block) => block.type === 'paragraph')
   const answerExcerpt =
     firstBlock && firstBlock.type === 'paragraph'
-      ? firstBlock.text.split('. ').slice(0, 2).join('. ') + '.'
+      ? firstBlock.text
+          .split(/(?<=[.!?])\s+/)
+          .slice(0, 2)
+          .join(' ')
       : question.excerpt
 
   const openQuestion = () => navigate(`/question/${question.slug}`)
@@ -272,9 +285,6 @@ function FeaturedCard({ question }: { question: Question }) {
               {uiCopy.readAnswers(question.answers.length + localCount)}
               <ChevronRight size={16} aria-hidden="true" />
             </a>
-            <span role="status" aria-live="polite" className="sr-only">
-              {voted ? `Upvoted, ${voteCount} votes` : `Upvote removed, ${voteCount} votes`}
-            </span>
           </div>
         </div>
 
@@ -289,7 +299,9 @@ function FeaturedCard({ question }: { question: Question }) {
 function QuestionRow({ question }: { question: Question }) {
   const { answerFor } = useCommunity()
   const top = question.answers[0]
-  const localCount = answerFor(question.slug).length
+  const localAnswers = answerFor(question.slug)
+  const localCount = localAnswers.length
+  const totalAnswers = question.answers.length + localCount
 
   return (
     <article className="flex min-w-0 gap-3 p-4 sm:gap-5 sm:p-5.5">
@@ -321,7 +333,7 @@ function QuestionRow({ question }: { question: Question }) {
             ? top.blocks[0].type === 'paragraph' || top.blocks[0].type === 'quote'
               ? top.blocks[0].text
               : question.excerpt
-            : question.excerpt}
+            : markdownPlainText(localAnswers[0]?.text ?? question.excerpt)}
         </p>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -345,8 +357,10 @@ function QuestionRow({ question }: { question: Question }) {
                     : 'Helpful Hand'}
               </span>
             </>
+          ) : localAnswers.length > 0 ? (
+            <span className="font-sans text-13 text-muted">{uiCopy.localAnswer}</span>
           ) : (
-            <span className="font-sans text-13 text-muted">Open question</span>
+            <span className="font-sans text-13 text-muted">{uiCopy.openQuestion}</span>
           )}
           <span className="ml-auto hidden font-sans text-13 text-muted sm:inline">
             {uiCopy.answersCount(question.answers.length + localCount)}
@@ -359,7 +373,7 @@ function QuestionRow({ question }: { question: Question }) {
 
         {/* Mobile metadata row with compact actions */}
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 font-sans text-13 text-muted sm:hidden">
-          {question.answers.length === 0 ? (
+          {totalAnswers === 0 ? (
             <a
               href={hrefFor(`/write/${question.slug}`)}
               onClick={(event) => {
@@ -376,13 +390,13 @@ function QuestionRow({ question }: { question: Question }) {
           <span className="tabular">{formatCompact(question.reads)} reads</span>
         </div>
         <span className="sr-only">
-          {question.answers.length === 0
+          {totalAnswers === 0
             ? `${uiCopy.writeFirstAnswer} for ${question.title}`
             : uiCopy.answersCount(question.answers.length + localCount)}
         </span>
       </div>
 
-      {question.answers.length === 0 && (
+      {totalAnswers === 0 && (
         <div className="hidden shrink-0 items-start pt-1 sm:block">
           <a
             href={hrefFor(`/write/${question.slug}`)}

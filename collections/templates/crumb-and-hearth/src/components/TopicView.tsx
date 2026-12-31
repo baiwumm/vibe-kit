@@ -14,6 +14,7 @@ import {
   type TopicTabId,
 } from '../content.ts'
 import { filterTopicQuestions } from '../lib/filters.ts'
+import { markdownPlainText } from '../lib/markdown-core.ts'
 import { hrefFor, navigate } from '../lib/router.ts'
 import { useCommunity } from '../store.tsx'
 import { Portrait, TopicEmblem } from './Artwork.tsx'
@@ -21,22 +22,29 @@ import { FollowButton, TopicChip, UpvoteButton } from './ui.tsx'
 
 export function TopicView({ slug }: { slug: string | null }) {
   const topic = topicBySlug(slug)
-  const { isFollowing, answerFor, displayVotes } = useCommunity()
+  const { isFollowing, answerFor, displayVotes, publishedAnswers } = useCommunity()
   const reduced = useReducedMotion()
   const [tab, setTab] = useState<TopicTabId>('top')
   const followed = isFollowing(topic.id)
   const followerCount = topic.followerCount + (followed ? 1 : 0)
+  const answeredSlugs = useMemo(
+    () => new Set(publishedAnswers.map((answer) => answer.questionSlug)),
+    [publishedAnswers],
+  )
 
   const counts = useMemo(
     () => ({
-      top: filterTopicQuestions(questions, topic.id, 'top').length,
-      unanswered: filterTopicQuestions(questions, topic.id, 'unanswered').length,
-      all: filterTopicQuestions(questions, topic.id, 'all').length,
+      top: filterTopicQuestions(questions, topic.id, 'top', answeredSlugs).length,
+      unanswered: filterTopicQuestions(questions, topic.id, 'unanswered', answeredSlugs).length,
+      all: filterTopicQuestions(questions, topic.id, 'all', answeredSlugs).length,
     }),
-    [topic.id],
+    [answeredSlugs, topic.id],
   )
 
-  const list = useMemo(() => filterTopicQuestions(questions, topic.id, tab), [topic.id, tab])
+  const list = useMemo(
+    () => filterTopicQuestions(questions, topic.id, tab, answeredSlugs),
+    [answeredSlugs, tab, topic.id],
+  )
   const related = topic.relatedTopicIds.map((id) => topicBySlug(id))
 
   return (
@@ -95,7 +103,7 @@ export function TopicView({ slug }: { slug: string | null }) {
         <div className="min-w-0 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div
-              role="tablist"
+              role="group"
               aria-label="Filter topic questions"
               className="flex max-w-full items-center gap-1 overflow-x-auto rounded-btn border border-line bg-paper p-1"
             >
@@ -103,10 +111,9 @@ export function TopicView({ slug }: { slug: string | null }) {
                 <button
                   key={item.id}
                   type="button"
-                  role="tab"
-                  aria-selected={tab === item.id}
+                  aria-pressed={tab === item.id}
                   onClick={() => setTab(item.id)}
-                  className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-2 px-3 font-sans text-13 font-semibold transition-colors ${
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-2 px-3 font-sans text-13 font-semibold transition-colors ${
                     tab === item.id
                       ? 'bg-forest text-paper'
                       : 'text-muted hover:bg-sage/60 hover:text-ink'
@@ -154,7 +161,15 @@ export function TopicView({ slug }: { slug: string | null }) {
               ) : (
                 <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-paper">
                   {list.map((question) => {
-                    const localCount = answerFor(question.slug).length
+                    const localAnswers = answerFor(question.slug)
+                    const localCount = localAnswers.length
+                    const firstParagraph = question.answers[0]?.blocks.find(
+                      (block) => block.type === 'paragraph',
+                    )
+                    const excerpt =
+                      firstParagraph?.type === 'paragraph'
+                        ? firstParagraph.text
+                        : markdownPlainText(localAnswers[0]?.text ?? question.excerpt)
                     return (
                       <article
                         key={question.slug}
@@ -202,17 +217,7 @@ export function TopicView({ slug }: { slug: string | null }) {
                             </a>
                           </h3>
                           <p className="mt-1.5 line-clamp-2 font-sans text-15 leading-relaxed text-muted">
-                            {question.answers[0]
-                              ? question.answers[0].blocks.find(
-                                  (block) => block.type === 'paragraph',
-                                )?.type === 'paragraph'
-                                ? (
-                                    question.answers[0].blocks.find(
-                                      (block) => block.type === 'paragraph',
-                                    ) as { text: string }
-                                  ).text
-                                : question.excerpt
-                              : question.excerpt}
+                            {excerpt}
                           </p>
                           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-13 text-muted">
                             {question.answers[0] ? (
@@ -226,6 +231,10 @@ export function TopicView({ slug }: { slug: string | null }) {
                                   {contributorById(question.answers[0].authorId).name}
                                 </span>
                               </span>
+                            ) : localCount > 0 ? (
+                              <span className="font-medium text-forest">
+                                {uiCopy.localAnswer}
+                              </span>
                             ) : (
                               <span className="font-medium text-forest">
                                 {uiCopy.writeFirstAnswer}
@@ -233,7 +242,7 @@ export function TopicView({ slug }: { slug: string | null }) {
                             )}
                             <span>
                               {question.answers.length + localCount === 0
-                                ? '0 answers'
+                                ? uiCopy.openQuestion
                                 : uiCopy.answersCount(question.answers.length + localCount)}
                             </span>
                             <span>
