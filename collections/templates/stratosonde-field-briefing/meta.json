@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "templates",
+  "slug": "stratosonde-field-briefing",
+  "title": "Stratosonde Field Briefing",
+  "description": "An isometric mission deck for releasing a fictional weather sonde and reading the upper atmosphere.",
+  "category": "presentation",
+  "style": "isometric",
+  "tags": ["weather", "isometric", "briefing", "interactive", "svg", "data-viz"],
+  "createdAt": "2026-12-31",
+  "stack": ["html", "css", "javascript", "svg"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "i18n": {
+    "zh": {
+      "title": "平流层探空仪任务简报",
+      "description": "以等距视角呈现一次虚构的气球探空任务，介绍仪器、飞行轨迹与观测发现。"
+    }
+  }
+}
