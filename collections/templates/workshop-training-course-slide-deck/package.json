@@ -12,7 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@fontsource/courier-prime": "^6.0.0",
     "@fontsource/spectral": "^6.0.0",
     "lucide-react": "^1.96.0",
