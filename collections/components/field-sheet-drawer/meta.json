@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "components",
+  "slug": "field-sheet-drawer",
+  "title": "Field Sheet Drawer",
+  "description": "A tactile, drag-to-dismiss field-note drawer with a responsive bottom sheet, native modal semantics, and cached local drafts.",
+  "category": "overlays",
+  "style": "tactile",
+  "tags": [
+    "drawer",
+    "bottom-sheet",
+    "modal",
+    "field-notes",
+    "paper",
+    "local-storage",
+    "responsive",
+    "accessible"
+  ],
+  "i18n": {
+    "zh": {
+      "title": "田野记录抽屉",
+      "description": "带纸张触感、可拖拽关闭的田野记录抽屉，支持移动端底部面板、原生模态语义与本地草稿缓存。"
+    }
+  },
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "createdAt": "2026-12-30",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "inline-svg"
+  ]
+}

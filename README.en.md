@@ -32,7 +32,7 @@
   </a>
   <br />
   <sub>
-    19 templates · 6 components · 2 motion · 2 styles, live on EdgeOne Makers
+    23 templates · 11 components · 6 motion · 6 styles, live on EdgeOne Makers
   </sub>
 </p>
 <!-- template-showcase:end -->
@@ -96,6 +96,9 @@ npm run build -- --slug components/spring-faq-accordion
 npm run screenshot -- --slug components/spring-faq-accordion
 npm run screenshot -- --slug motion/aurora-mesh-shader-bg --check --verify-preview
 npm run check:gallery   # read-only browser smoke checks on built gallery pages and interactions
+
+# After a full build, refresh the README hero and both bilingual OG cards
+npm run screenshot -- --site-images
 
 # Serve the full built site at http://127.0.0.1:4173
 npm run preview

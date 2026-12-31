@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f4ef">
+  <meta name="description" content="Toast Constellation — a calm, accessible notification stack for the fictional Morrow collaboration workspace.">
+  <title>Toast Constellation — Morrow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-orbit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="2.8" fill="currentColor" stroke="none"/>
+      <ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(-34 12 12)"/>
+      <circle cx="19.7" cy="6.4" r="1.7" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 12.5 4.2 4.2L19 7"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5.5"/>
+      <circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.3 4.4 2.8 17.2A1.9 1.9 0 0 0 4.5 20h15a1.9 1.9 0 0 0 1.7-2.8L13.7 4.4a2 2 0 0 0-3.4 0Z"/>
+      <path d="M12 9v4.5"/>
+      <circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M9 5v14M15 5v14"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M8 5.2a.8.8 0 0 1 1.2-.7l10 6.8a.8.8 0 0 1 0 1.4l-10 6.8a.8.8 0 0 1-1.2-.7Z"/>
+    </symbol>
+    <symbol id="icon-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 5v6h-6"/>
+      <path d="M19.2 11a7.5 7.5 0 1 0 .1 4"/>
+    </symbol>
+    <symbol id="icon-pointer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 3 13.6 9.2-6.3 1.1-3.1 6.2Z"/>
+    </symbol>
+  </svg>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#main" aria-label="Morrow demo home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg><use href="#icon-orbit"></use></svg>
+        </span>
+        <span>morrow</span>
+      </a>
+      <div class="header-meta">
+        <span>Component study</span>
+        <span class="header-meta__rule" aria-hidden="true"></span>
+        <span>Feedback / 04</span>
+      </div>
+    </header>
+
+    <main class="workspace" id="main">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro__content">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Toast constellation</p>
+          <h1 id="page-title">Good work,<br><span>gently announced.</span></h1>
+          <p class="intro__copy">A calm notification layer for fast-moving teams. Send a signal, watch it settle into the stack, and keep your attention on the work.</p>
+        </div>
+
+        <aside class="trigger-panel" aria-labelledby="trigger-title">
+          <div class="trigger-panel__head">
+            <div>
+              <p class="panel-kicker">Trigger panel</p>
+              <h2 id="trigger-title">Send a signal</h2>
+            </div>
+            <span class="panel-live"><span aria-hidden="true"></span>Live</span>
+          </div>
+
+          <div class="trigger-list" role="group" aria-label="Notification state">
+            <button class="trigger trigger--success" type="button" data-trigger="success" aria-keyshortcuts="1">
+              <span class="trigger__icon" aria-hidden="true"><svg><use href="#icon-check"></use></svg></span>
+              <span class="trigger__text"><strong>Success</strong><small>Saved &amp; synced</small></span>
+              <kbd aria-hidden="true">1</kbd>
+            </button>
+            <button class="trigger trigger--info" type="button" data-trigger="info" aria-keyshortcuts="2">
+              <span class="trigger__icon" aria-hidden="true"><svg><use href="#icon-info"></use></svg></span>
+              <span class="trigger__text"><strong>Info</strong><small>A quiet update</small></span>
+              <kbd aria-hidden="true">2</kbd>
+            </button>
+            <button class="trigger trigger--warning" type="button" data-trigger="warning" aria-keyshortcuts="3">
+              <span class="trigger__icon" aria-hidden="true"><svg><use href="#icon-warning"></use></svg></span>
+              <span class="trigger__text"><strong>Warning</strong><small>Needs attention</small></span>
+              <kbd aria-hidden="true">3</kbd>
+            </button>
+          </div>
+
+          <div class="duration-row">
+            <label for="duration">Visible for</label>
+            <div class="select-wrap">
+              <select id="duration" name="duration">
+                <option value="5000">5 seconds</option>
+                <option value="8000" selected>8 seconds</option>
+                <option value="12000">12 seconds</option>
+              </select>
+            </div>
+          </div>
+          <p class="duration-note">Applies to new notifications.</p>
+
+          <button class="replay-button" id="replay-demo" type="button">
+            <svg aria-hidden="true"><use href="#icon-replay"></use></svg>
+            <span>Replay demo stack</span>
+          </button>
+        </aside>
+      </section>
+
+      <section class="orbit-stage" aria-labelledby="stage-title">
+        <svg class="orbit-art" viewBox="0 0 760 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#c7cec3" stroke-width="1">
+            <ellipse cx="388" cy="314" rx="286" ry="188" transform="rotate(-17 388 314)"/>
+            <ellipse cx="388" cy="314" rx="208" ry="284" transform="rotate(31 388 314)" stroke-dasharray="3 10"/>
+            <circle cx="388" cy="314" r="224"/>
+          </g>
+          <g fill="#aeb9aa">
+            <circle cx="103" cy="205" r="4"/>
+            <circle cx="655" cy="188" r="3"/>
+            <circle cx="596" cy="528" r="5"/>
+            <circle cx="186" cy="505" r="3"/>
+            <circle cx="684" cy="378" r="2.5"/>
+          </g>
+          <g fill="none" stroke="#b6c0b2" stroke-width="1.2" stroke-linecap="round">
+            <path d="M103 205 186 505 388 314 596 528 655 188"/>
+            <path d="M151 118h12M157 112v12M626 430h12M632 424v12"/>
+          </g>
+          <circle cx="388" cy="314" r="7" fill="#d7ded2"/>
+          <circle cx="388" cy="314" r="3" fill="#8e9d8b"/>
+        </svg>
+
+        <div class="stage__top">
+          <div>
+            <p class="stage-kicker">Live preview</p>
+            <h2 id="stage-title">Notification orbit</h2>
+          </div>
+          <div class="stage__actions">
+            <span class="stack-count" id="stack-count">3 active</span>
+            <button class="clear-button" id="clear-stack" type="button">Clear</button>
+          </div>
+        </div>
+
+        <ol class="toast-stack" id="toast-stack" aria-label="Notifications"></ol>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-state__icon" aria-hidden="true">
+            <svg><use href="#icon-orbit"></use></svg>
+          </span>
+          <h3>All clear.</h3>
+          <p>Send a signal from the panel to start a new stack.</p>
+        </div>
+
+        <div class="stage__hint">
+          <span><svg aria-hidden="true"><use href="#icon-pointer"></use></svg>Hover or focus to pause</span>
+          <span><kbd>Esc</kbd> dismisses newest</span>
+        </div>
+
+        <p class="sr-only" id="toast-live" role="status" aria-live="polite" aria-atomic="true"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Morrow is a fictional collaboration tool.</span>
+      <span>Local-only demo · no data leaves this page</span>
+    </footer>
+  </div>
+
+  <template id="toast-template">
+    <li class="toast-item">
+      <article class="toast" data-state="info">
+        <header class="toast__header">
+          <span class="toast__icon" aria-hidden="true">
+            <svg><use href="#icon-info"></use></svg>
+          </span>
+          <div class="toast__heading">
+            <p class="toast__meta">
+              <span data-toast-state>Info</span>
+              <span class="toast__meta-dot" aria-hidden="true"></span>
+              <span>Just now</span>
+            </p>
+            <h3 data-toast-title></h3>
+          </div>
+          <button class="toast__close" type="button" aria-label="Dismiss notification">
+            <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+        </header>
+        <p class="toast__message" data-toast-message></p>
+        <footer class="toast__footer">
+          <button class="toast__pause" type="button" aria-pressed="false">
+            <svg class="toast__pause-icon" aria-hidden="true"><use href="#icon-pause"></use></svg>
+            <svg class="toast__play-icon" aria-hidden="true"><use href="#icon-play"></use></svg>
+            <span data-pause-label>Pause</span>
+          </button>
+          <span class="toast__timer" data-toast-timer>8s</span>
+        </footer>
+        <div class="toast__progress" aria-hidden="true"><span data-progress></span></div>
+      </article>
+    </li>
+  </template>
+
+  <noscript>
+    <p class="noscript-note">Enable JavaScript to send, pause, and dismiss notifications. The demo stage and trigger panel remain readable without it.</p>
+  </noscript>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -19,7 +19,7 @@ const SITE_URL = String(packageJson.homepage ?? 'https://vibe.baiwumm.com/').rep
 /**
  * Renders the hero showcase: a screenshot of the gallery homepage plus a caption that
  * tracks the per-type item counts. The image is a committed file, not the newest item's
- * preview, so the README top does not change with every merged item.
+ * preview; refresh it with `npm run screenshot -- --site-images` after a full build.
  */
 export function renderShowcase(records, localeCode) {
   if (records.length === 0) return '';

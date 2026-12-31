@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "motion",
+  "slug": "spotlight-image-reveal",
+  "title": "Parapet — Casa Vela Spotlight Reveal",
+  "description": "An editorial architecture-journal plate where a soft cursor-led radial mask reveals the colour and detail of an original coastal-house SVG drawing, with parallax, keyboard control, touch fallback, and replay.",
+  "category": "hover",
+  "style": "editorial",
+  "tags": [
+    "spotlight",
+    "mask-reveal",
+    "parallax",
+    "architecture",
+    "editorial",
+    "hover",
+    "keyboard",
+    "touch"
+  ],
+  "i18n": {
+    "zh": {
+      "title": "Parapet — Casa Vela 聚光显现",
+      "description": "建筑杂志式的原创海岸住宅矢量图，通过柔和径向遮罩、视差、键盘与触摸控制逐步揭示色彩细节。"
+    }
+  },
+  "createdAt": "2026-12-30",
+  "stack": ["html", "css", "javascript", "inline-svg"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

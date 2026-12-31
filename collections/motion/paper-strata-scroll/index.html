@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Strata is an original scroll-driven paper-cut landscape following a river through five habitats."
+    />
+    <meta name="theme-color" content="#f3ecd9" />
+    <title>Strata — A Paper-Cut River Journey</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f3ecd9'/%3E%3Cpath d='M8 45 24 24l10 12 8-9 14 18Z' fill='%23697861'/%3E%3Cpath d='M8 50c12-7 20-4 29-1 9 3 13 1 19-2v9H8Z' fill='%2326382f'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#chapter-deck">Skip to habitat captions</a>
+
+    <main class="scroll-track" id="journey">
+      <section class="stage" aria-labelledby="page-title">
+        <div class="stage__art" aria-hidden="true">
+          <div class="sky-wash"></div>
+
+          <div class="landscape-layer layer--sky">
+            <svg class="sun" viewBox="0 0 140 140" focusable="false">
+              <circle class="sun__halo" cx="70" cy="70" r="63"></circle>
+              <circle class="sun__disc" cx="70" cy="70" r="47"></circle>
+              <circle class="sun__etch" cx="70" cy="70" r="38"></circle>
+            </svg>
+            <svg class="clouds" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <path d="M860 218c38-28 91-23 120 5 29-12 65-3 80 19H806c5-12 25-21 54-24Z"></path>
+              <path d="M1190 326c27-20 65-16 85 4 23-8 50-1 61 15h-191c5-9 21-16 45-19Z"></path>
+              <path d="M530 292c20-15 48-12 63 3 18-6 38-1 46 11H492c4-7 17-12 38-14Z"></path>
+            </svg>
+          </div>
+
+          <svg class="landscape-layer layer--distance" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <path d="M-120 646 78 506l128 42 168-176 142 140 116-70 176 166 166-134 142 106 128-172 176 174 152-86 160 124v460H-120Z" fill="#b8bea9"></path>
+            <path d="m78 506 128 42 168-176 142 140 116-70 176 166 166-134 142 106 128-172 176 174 152-86 160 124v92l-160-124-152 86-176-174-128 172-142-106-166 134-176-166-116 70-142-140-168 176-128-42Z" fill="#a6ae98"></path>
+            <path d="m374 372 42 41 31-30 69 68-53-22-24 16-27-45-38 22Z" fill="#e8e1cd" opacity=".72"></path>
+            <path d="m1274 376 36 49 34-33 76 74-59-25-25 14-27-47-35 20Z" fill="#e8e1cd" opacity=".58"></path>
+            <path d="M-120 718c168-82 292-56 434-6 142 50 236 34 364-22 128-56 258-54 386-2 128 52 246 42 356-14 110-56 202-62 300-18v344H-120Z" fill="#98a28b"></path>
+            <g fill="#697861" opacity=".72">
+              <path d="M252 614l18-54 18 54h-12v28h-12v-28Z"></path>
+              <path d="M292 626l14-42 14 42h-9v22h-10v-22Z"></path>
+              <path d="M332 636l20-60 20 60h-13v31h-14v-31Z"></path>
+              <path d="M1378 604l17-51 17 51h-11v27h-12v-27Z"></path>
+              <path d="M1422 618l21-63 21 63h-14v33h-14v-33Z"></path>
+              <path d="M1474 632l15-45 15 45h-10v24h-10v-24Z"></path>
+            </g>
+          </svg>
+
+          <svg class="landscape-layer layer--highlands" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <symbol id="strata-pine" viewBox="0 0 48 120">
+                <path d="M24 0 8 43h10L2 82h18v38h8V82h18L30 43h10Z"></path>
+              </symbol>
+            </defs>
+            <path d="M-120 730c154-70 294-54 430 16 136 70 254 64 382-6 128-70 266-74 402-4 136 70 258 62 386-8 128-70 188-62 240-40v312H-120Z" fill="#7f8e73"></path>
+            <path d="M-120 790c172-54 310-14 446 42 136 56 262 42 390-18 128-60 260-58 392 2 132 60 256 50 380-14 124-64 190-56 232-28v226H-120Z" fill="#69795f"></path>
+            <path d="M1030 674c104-42 216-24 310 34 94 58 206 58 380-6v138c-166 52-278 44-378-18-100-62-204-72-312-34Z" fill="#b47b60"></path>
+            <path d="M1082 706c106-24 210 2 296 50 86 48 172 50 262 22" fill="none" stroke="#d2a181" stroke-width="5" opacity=".55"></path>
+            <g fill="#405545">
+              <use href="#strata-pine" x="120" y="580" width="58" height="145"></use>
+              <use href="#strata-pine" x="182" y="612" width="44" height="110"></use>
+              <use href="#strata-pine" x="236" y="566" width="66" height="165"></use>
+              <use href="#strata-pine" x="310" y="606" width="48" height="120"></use>
+              <use href="#strata-pine" x="356" y="580" width="60" height="150"></use>
+              <use href="#strata-pine" x="430" y="622" width="42" height="105"></use>
+              <use href="#strata-pine" x="1210" y="574" width="62" height="155"></use>
+              <use href="#strata-pine" x="1276" y="608" width="46" height="115"></use>
+              <use href="#strata-pine" x="1330" y="552" width="72" height="180"></use>
+              <use href="#strata-pine" x="1412" y="596" width="52" height="130"></use>
+              <use href="#strata-pine" x="1470" y="570" width="64" height="160"></use>
+            </g>
+            <g fill="#31473a" opacity=".82">
+              <use href="#strata-pine" x="72" y="640" width="46" height="115"></use>
+              <use href="#strata-pine" x="270" y="654" width="38" height="95"></use>
+              <use href="#strata-pine" x="1390" y="650" width="42" height="105"></use>
+              <use href="#strata-pine" x="1518" y="628" width="50" height="125"></use>
+            </g>
+          </svg>
+
+          <svg class="landscape-layer layer--river" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <path d="M-120 848c190-52 350-8 506 42 156 50 286 34 422-26 136-60 274-58 412 2 138 60 266 50 500-22v156H-120Z" fill="#899474"></path>
+            <path d="M1018 416c-32 70 68 110 34 174-34 64-180 72-214 148-32 72 62 156 92 282l-280 1c18-120-14-196 66-276 80-80 240-98 264-170 24-72-64-106-24-158Z" fill="#b8c8bd"></path>
+            <path d="M1010 434c-18 58 62 102 30 156-32 54-166 70-194 142-28 72 54 148 82 268l-142 1c16-106-16-174 58-244 74-70 220-90 242-156 22-66-58-96-20-142Z" fill="#d8dfd0" opacity=".72"></path>
+            <path d="M986 454c38 36 70 66 54 108M960 602c54 24 112 28 148 66M852 744c42 38 76 82 88 132" fill="none" stroke="#edf0e3" stroke-width="4" stroke-linecap="round" opacity=".62"></path>
+            <path d="M-120 914c182-70 342-42 496 10 154 52 284 34 418-28 134-62 274-56 414 6 140 62 274 50 512-22v120H-120Z" fill="#5f7158"></path>
+            <g fill="none" stroke="#435a45" stroke-width="4" stroke-linecap="round" opacity=".8">
+              <path d="m540 842 4-34m0 20-12-12m12 4 11-15"></path>
+              <path d="m582 860 3-40m0 24-13-13m13 5 12-17"></path>
+              <path d="m626 876 2-30m0 18-10-10m10 3 9-12"></path>
+              <path d="m1110 858 4-36m0 22-12-13m12 5 11-16"></path>
+              <path d="m1154 842 3-42m0 24-13-13m13 5 12-17"></path>
+              <path d="m1200 826 2-32m0 20-10-10m10 3 9-12"></path>
+            </g>
+            <g fill="#e5d5a4">
+              <circle cx="556" cy="806" r="5"></circle>
+              <circle cx="598" cy="818" r="4"></circle>
+              <circle cx="642" cy="844" r="5"></circle>
+              <circle cx="1138" cy="820" r="4"></circle>
+              <circle cx="1180" cy="798" r="5"></circle>
+            </g>
+            <g fill="#c98e68">
+              <circle cx="570" cy="824" r="4"></circle>
+              <circle cx="614" cy="850" r="4"></circle>
+              <circle cx="1162" cy="836" r="4"></circle>
+            </g>
+            <g class="heron" fill="#2f4339">
+              <path d="M1268 704c-18 2-30 14-27 28 3 15 24 20 42 10 12-7 15-19 8-27-5-6-12-9-23-11Z"></path>
+              <path d="M1291 711c12-8 13-24 6-39-7-16-8-31-1-44 5-9 13-13 21-10 9 3 12 12 8 21-5 12-14 20-11 34 3 15 15 27 10 43-4 13-17 18-29 12Z"></path>
+              <path d="m1324 619 39 7-39 5Z"></path>
+              <path d="m1278 741-4 54m23-54 5 54" fill="none" stroke="#2f4339" stroke-width="4" stroke-linecap="round"></path>
+            </g>
+            <g class="paper-boat" transform="translate(884 742)">
+              <path d="M0 24h58l-12 17H13Z" fill="#a95f45"></path>
+              <path d="M28 0 7 22h21Z" fill="#f5edd9"></path>
+              <path d="m31 4 21 18H31Z" fill="#e6d9bd"></path>
+              <path d="M29 0v26" fill="none" stroke="#31473a" stroke-width="2"></path>
+            </g>
+            <g fill="none" stroke="#3d5144" stroke-width="3" stroke-linecap="round" opacity=".72">
+              <path d="M1110 230q10-10 20 0 10-10 20 0"></path>
+              <path d="M1170 262q7-7 14 0 7-7 14 0"></path>
+              <path d="M1058 272q6-6 12 0 6-6 12 0"></path>
+            </g>
+          </svg>
+
+          <svg class="landscape-layer layer--foreground" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <path d="M-120 786c126-54 264-22 388 38 124 60 238 78 358 52 120-26 202-4 254 54v130H-120Z" fill="#31463a"></path>
+            <path d="M1082 856c134-80 278-84 430-30 82 29 144 24 208-2v176H990c20-58 50-104 92-144Z" fill="#2b3e34"></path>
+            <g fill="none" stroke="#22372e" stroke-width="5" stroke-linecap="round">
+              <path d="M84 904q-4-92 20-166M118 914q2-108 32-184M154 920q10-76 44-132M202 930q0-64 24-116M262 940q-2-52 18-98"></path>
+              <path d="M1304 922q2-96 34-170M1348 930q-2-112 28-194M1394 938q8-84 42-146M1444 944q0-70 28-124M1502 950q-4-58 18-108"></path>
+            </g>
+            <g fill="#8f5f43">
+              <ellipse cx="104" cy="738" rx="8" ry="25" transform="rotate(8 104 738)"></ellipse>
+              <ellipse cx="150" cy="730" rx="8" ry="27" transform="rotate(12 150 730)"></ellipse>
+              <ellipse cx="198" cy="814" rx="7" ry="22" transform="rotate(16 198 814)"></ellipse>
+              <ellipse cx="1338" cy="752" rx="8" ry="26" transform="rotate(-8 1338 752)"></ellipse>
+              <ellipse cx="1376" cy="736" rx="8" ry="28" transform="rotate(-12 1376 736)"></ellipse>
+              <ellipse cx="1436" cy="792" rx="7" ry="23" transform="rotate(-16 1436 792)"></ellipse>
+            </g>
+            <g fill="none" stroke="#6f8263" stroke-width="4" stroke-linecap="round">
+              <path d="M330 956q-2-70 22-122M366 964q2-88 30-146M410 970q8-62 38-108"></path>
+              <path d="M1190 968q-2-70 24-122M1232 974q2-84 32-138M1280 980q8-58 38-102"></path>
+            </g>
+            <path d="M-120 968c188-42 344-8 486 32H-120Zm1740 32c-188-42-344-8-486 32h486Z" fill="#20352b"></path>
+          </svg>
+
+          <div class="stage__veil"></div>
+          <div class="paper-grain"></div>
+        </div>
+
+        <header class="masthead">
+          <div class="brand">
+            <h1 id="page-title">Strata<span>.</span></h1>
+            <p>A river in five habitats</p>
+          </div>
+          <div class="controls" role="group" aria-label="Journey playback controls">
+            <button class="control" id="pause-button" type="button" aria-pressed="false" aria-label="Pause landscape animation">
+              <svg class="control__icon control__icon--pause" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="M6.5 4v12M13.5 4v12"></path>
+              </svg>
+              <svg class="control__icon control__icon--play" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="m7 4 9 6-9 6Z"></path>
+              </svg>
+              <span id="pause-label">Pause</span>
+            </button>
+            <button class="control" id="replay-button" type="button" aria-label="Replay the river journey from the beginning">
+              <svg class="control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="M4.3 7.1A6.3 6.3 0 1 1 4 12.4M4.3 7.1V3.4m0 3.7h3.7"></path>
+              </svg>
+              <span>Replay</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="chapter-deck" id="chapter-deck" tabindex="-1">
+          <article class="chapter is-active" data-chapter="0">
+            <p class="chapter__eyebrow"><span>01</span> Headwaters</p>
+            <h2>The river<br /><em>remembers.</em></h2>
+            <p class="chapter__prose">Cold water slips from the stone, carrying the mountain’s first light down into the valley.</p>
+            <p class="chapter__note">1,840 m · snowmelt · first light</p>
+          </article>
+
+          <article class="chapter" data-chapter="1">
+            <p class="chapter__eyebrow"><span>02</span> Pine pass</p>
+            <h2>A quieter<br /><em>current.</em></h2>
+            <p class="chapter__prose">Under a canopy of pine, the river learns to move without a sound. Needles hold the passing year.</p>
+            <p class="chapter__note">Canopy · shade · resin</p>
+          </article>
+
+          <article class="chapter" data-chapter="2">
+            <p class="chapter__eyebrow"><span>03</span> Reed meadow</p>
+            <h2>Room to<br /><em>wander.</em></h2>
+            <p class="chapter__prose">The banks loosen into meadow. Reeds lean in to trace each slow turn, and the water carries pollen.</p>
+            <p class="chapter__note">Floodplain · wildflower · silt</p>
+          </article>
+
+          <article class="chapter" data-chapter="3">
+            <p class="chapter__eyebrow"><span>04</span> Heron marsh</p>
+            <h2>The water<br /><em>listens.</em></h2>
+            <p class="chapter__prose">In the marsh, every ripple has an answer. A heron stands where the grass gives way to sky.</p>
+            <p class="chapter__note">Wetland · heron · evening</p>
+          </article>
+
+          <article class="chapter" data-chapter="4">
+            <p class="chapter__eyebrow"><span>05</span> Tidal reach</p>
+            <h2>Nothing ends<br /><em>at the edge.</em></h2>
+            <p class="chapter__prose">Fresh water meets the tide. The river loosens its banks, becomes a horizon, and joins the sea.</p>
+            <p class="chapter__note">Estuary · tide · open sea</p>
+          </article>
+        </div>
+
+        <nav class="chapter-rail" aria-label="Habitat chapters">
+          <span class="chapter-rail__track" aria-hidden="true"><span class="chapter-rail__fill"></span></span>
+          <ol>
+            <li>
+              <button type="button" data-chapter-link="0" aria-label="Go to chapter 1: Headwaters" aria-current="step">
+                <span>01</span><i></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-chapter-link="1" aria-label="Go to chapter 2: Pine pass">
+                <span>02</span><i></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-chapter-link="2" aria-label="Go to chapter 3: Reed meadow">
+                <span>03</span><i></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-chapter-link="3" aria-label="Go to chapter 4: Heron marsh">
+                <span>04</span><i></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-chapter-link="4" aria-label="Go to chapter 5: Tidal reach">
+                <span>05</span><i></i>
+              </button>
+            </li>
+          </ol>
+        </nav>
+
+        <footer class="stage__footer">
+          <p class="footer__edition">Field journey Nº 01</p>
+          <p class="scroll-cue"><span>Scroll to follow the river</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v17m-6-6 6 6 6-6"></path></svg></p>
+          <p class="footer__counter"><span id="current-number">01</span><span class="footer__counter-total"> / 05</span></p>
+        </footer>
+
+        <p class="sr-only" id="chapter-announcement" aria-live="polite" aria-atomic="true"></p>
+        <p class="sr-only" id="motion-status" role="status"></p>
+      </section>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

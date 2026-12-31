@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3efe6" />
+    <title>Magnetic CTA — Kinetic Festival Button</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Kinetic Festival home">
+          <span class="brand-mark" aria-hidden="true">k.</span>
+          <span>Kinetic Festival</span>
+        </a>
+        <span class="edition">Edition 026 · Lisbon</span>
+      </header>
+
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <p class="eyebrow"><span aria-hidden="true"></span> A tiny study in attraction</p>
+        <h1 id="hero-title">Good buttons<br /><em>lean in.</em></h1>
+        <p class="lede">
+          A magnetic call-to-action for people who make things move.
+          Come for the curve, stay for the click.
+        </p>
+
+        <div class="magnetic-zone" id="magneticZone">
+          <button class="magnetic-button" id="magneticButton" type="button" aria-describedby="buttonHint">
+            <span class="button-label">Get your pass</span>
+            <span class="button-icon" aria-hidden="true">
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none">
+                <path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <p class="hint" id="buttonHint">Move your cursor. Tap on touch.</p>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="footer">
+        <span>Made to be pressed</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>Keyboard friendly</span>
+      </footer>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>

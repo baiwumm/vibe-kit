@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en" data-motion="paused">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#061217">
+  <meta name="description" content="Aurora is an original polar-light material system for fictional scientific interfaces: spectral color, glass instruments, and calm motion.">
+  <title>Aurora — Polar Material System</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to specimen</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#top" aria-label="Aurora, back to top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">aurora</span>
+        <span class="brand-edition">material system / 01</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Specimen sections">
+        <a href="#spectrum">Spectrum</a>
+        <a href="#typography">Type</a>
+        <a href="#materials">Materials</a>
+        <a href="#components">Components</a>
+        <a href="#motion">Motion</a>
+      </nav>
+
+      <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" aria-label="Start ambient motion">
+        <span class="motion-toggle-dot" aria-hidden="true"></span>
+        <span data-motion-label>Motion off</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Polar material system · 001</p>
+          <h1 id="hero-title">Signal,<br><em>softly revealed.</em></h1>
+          <p class="hero-lede">Aurora gives scientific interfaces a calmer kind of expressiveness: polar-night surfaces, spectral light, and glass instruments that make dense data feel legible.</p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#spectrum">
+              Explore the system
+              <span aria-hidden="true">↘</span>
+            </a>
+            <button class="button button--secondary" type="button" data-copy="#061217, #0A1A21, #102A33, #1B3B45, #6D929C, #F2FBF8, #DDF4EE, #B8DFDC, #8AE9E1, #4EDBD1, #ADF2C3, #68DEA1, #BEB2FF, #9986F5, #F3B5D0" data-copy-label="Aurora palette">
+              Copy palette
+              <span aria-hidden="true">⧉</span>
+            </button>
+          </div>
+          <dl class="hero-facts" aria-label="System summary">
+            <div>
+              <dt>Color tokens</dt>
+              <dd>15</dd>
+            </div>
+            <div>
+              <dt>Material recipes</dt>
+              <dd>03</dd>
+            </div>
+            <div>
+              <dt>Signal state</dt>
+              <dd>Calm</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-console-wrap reveal">
+          <div class="console-card glass hero-console" data-glow="on">
+            <div class="console-topline">
+              <div>
+                <p class="micro-label">Boreal Array / Field monitor</p>
+                <p class="console-title">Station N–07</p>
+              </div>
+              <span class="status status--nominal"><span class="status-dot" aria-hidden="true"></span> Live · simulated</span>
+            </div>
+
+            <div class="monitor-scene">
+              <div class="scene-sky" aria-hidden="true">
+                <div class="star-field"></div>
+                <div class="aurora-curtain aurora-curtain--one aurora-motion"></div>
+                <div class="aurora-curtain aurora-curtain--two aurora-motion"></div>
+                <div class="aurora-curtain aurora-curtain--three aurora-motion"></div>
+                <div class="horizon-line"></div>
+                <div class="scan-line aurora-motion"></div>
+              </div>
+              <figure class="signal-chart">
+                <figcaption class="sr-only">Simulated ion drift over six hours, rising gently from 0.18 to 0.42 nanoteslas with small fluctuations.</figcaption>
+                <svg viewBox="0 0 560 230" role="img" aria-labelledby="chart-title chart-desc">
+                  <title id="chart-title">Simulated ion drift</title>
+                  <desc id="chart-desc">A smooth cyan line rises across a dark grid from 0.18 to 0.42 nanoteslas, with a highlighted current reading.</desc>
+                  <defs>
+                    <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#4EDBD1" stop-opacity="0.34"></stop>
+                      <stop offset="100%" stop-color="#4EDBD1" stop-opacity="0"></stop>
+                    </linearGradient>
+                    <linearGradient id="chart-stroke" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#8AE9E1" stop-opacity="0.35"></stop>
+                      <stop offset="72%" stop-color="#8AE9E1"></stop>
+                      <stop offset="100%" stop-color="#ADF2C3"></stop>
+                    </linearGradient>
+                  </defs>
+                  <g class="chart-grid">
+                    <line x1="34" y1="42" x2="536" y2="42"></line>
+                    <line x1="34" y1="88" x2="536" y2="88"></line>
+                    <line x1="34" y1="134" x2="536" y2="134"></line>
+                    <line x1="34" y1="180" x2="536" y2="180"></line>
+                    <line x1="134" y1="28" x2="134" y2="192"></line>
+                    <line x1="234" y1="28" x2="234" y2="192"></line>
+                    <line x1="334" y1="28" x2="334" y2="192"></line>
+                    <line x1="434" y1="28" x2="434" y2="192"></line>
+                  </g>
+                  <path class="chart-area" d="M34 166 C72 160, 92 142, 126 148 S184 172, 218 150 S274 112, 308 124 S366 142, 398 112 S458 88, 490 70 S520 62, 536 54 L536 192 L34 192 Z"></path>
+                  <polyline class="chart-line" points="34,166 66,157 98,149 126,148 158,160 190,166 218,150 250,130 282,119 308,124 340,134 370,124 398,112 430,99 460,87 490,70 520,62 536,54"></polyline>
+                  <line class="chart-cursor" x1="536" y1="34" x2="536" y2="192"></line>
+                  <circle class="chart-point-halo" cx="536" cy="54" r="10"></circle>
+                  <circle class="chart-point" cx="536" cy="54" r="4"></circle>
+                </svg>
+                <div class="chart-readout" aria-hidden="true">
+                  <span>ION DRIFT</span>
+                  <strong>0.42 <small>nT</small></strong>
+                </div>
+              </figure>
+              <p class="scene-coordinate" aria-hidden="true">78°13′ N · 15°38′ E</p>
+            </div>
+
+            <dl class="console-metrics">
+              <div>
+                <dt>Flux density</dt>
+                <dd>68.4 <span>%</span></dd>
+                <small class="trend trend--up">↗ 2.8%</small>
+              </div>
+              <div>
+                <dt>Coherence</dt>
+                <dd>0.91</dd>
+                <small class="trend">Stable</small>
+              </div>
+              <div>
+                <dt>Next sweep</dt>
+                <dd>04:12</dd>
+                <small class="trend">Local time</small>
+              </div>
+            </dl>
+          </div>
+
+          <div class="floating-note glass" aria-hidden="true">
+            <span class="floating-note-icon">✦</span>
+            <span><strong>Quiet signal</strong><small>Ambient motion / 18s</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-bottom reveal">
+        <p>Designed for teams building expressive data tools.</p>
+        <a href="#premise">Read the design premise <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="section premise-section" id="premise" aria-labelledby="premise-title">
+      <div class="container">
+        <div class="section-heading section-heading--split reveal">
+          <div>
+            <p class="section-index">00 / Design premise</p>
+            <h2 id="premise-title">Atmosphere with<br><em>instrument discipline.</em></h2>
+          </div>
+          <p class="section-intro">Aurora is not a skin placed over data. It is a set of material decisions that help an interface feel exploratory without sacrificing orientation, contrast, or control.</p>
+        </div>
+
+        <div class="principle-grid">
+          <article class="principle-card reveal">
+            <span class="principle-number">01</span>
+            <div class="principle-glyph principle-glyph--dark" aria-hidden="true"></div>
+            <h3>Low-glare depth</h3>
+            <p>Night grounds absorb visual noise. Ice-toned type and thin spectral edges carry the hierarchy.</p>
+          </article>
+          <article class="principle-card reveal">
+            <span class="principle-number">02</span>
+            <div class="principle-glyph principle-glyph--spectrum" aria-hidden="true"></div>
+            <h3>Spectral order</h3>
+            <p>Cyan invites interaction, green confirms activity, violet marks experiments, and rose stays rare.</p>
+          </article>
+          <article class="principle-card reveal">
+            <span class="principle-number">03</span>
+            <div class="principle-glyph principle-glyph--motion" aria-hidden="true"></div>
+            <h3>Motion as weather</h3>
+            <p>Slow curtains and breathing signals create presence. Nothing depends on motion to be understood.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section spectrum-section" id="spectrum" aria-labelledby="spectrum-title">
+      <div class="container">
+        <div class="section-heading section-heading--split reveal">
+          <div>
+            <p class="section-index">01 / Spectrum</p>
+            <h2 id="spectrum-title">The spectrum,<br><em>not the rainbow.</em></h2>
+          </div>
+          <p class="section-intro">Fifteen deliberate colors form one polar environment. Copy any value to inspect the token; spectral hues are signals, not decoration.</p>
+        </div>
+
+        <div class="palette-group reveal">
+          <div class="palette-group-heading">
+            <h3>Polar grounds</h3>
+            <span>08 tokens / surfaces &amp; ice</span>
+          </div>
+          <div class="palette-grid">
+            <button class="swatch" type="button" data-copy="#061217" aria-label="Copy polar night 950, #061217">
+              <span class="swatch-color" style="--swatch: #061217"></span>
+              <span class="swatch-meta"><strong>night_950</strong><code>#061217</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#0A1A21" aria-label="Copy polar night 900, #0A1A21">
+              <span class="swatch-color" style="--swatch: #0A1A21"></span>
+              <span class="swatch-meta"><strong>night_900</strong><code>#0A1A21</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#102A33" aria-label="Copy polar night 800, #102A33">
+              <span class="swatch-color" style="--swatch: #102A33"></span>
+              <span class="swatch-meta"><strong>night_800</strong><code>#102A33</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#1B3B45" aria-label="Copy polar night 700, #1B3B45">
+              <span class="swatch-color" style="--swatch: #1B3B45"></span>
+              <span class="swatch-meta"><strong>night_700</strong><code>#1B3B45</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#6D929C" aria-label="Copy polar slate 500, #6D929C">
+              <span class="swatch-color" style="--swatch: #6D929C"></span>
+              <span class="swatch-meta"><strong>slate_500</strong><code>#6D929C</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#F2FBF8" aria-label="Copy polar ice 50, #F2FBF8">
+              <span class="swatch-color" style="--swatch: #F2FBF8"></span>
+              <span class="swatch-meta"><strong>ice_50</strong><code>#F2FBF8</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#DDF4EE" aria-label="Copy polar ice 100, #DDF4EE">
+              <span class="swatch-color" style="--swatch: #DDF4EE"></span>
+              <span class="swatch-meta"><strong>ice_100</strong><code>#DDF4EE</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#B8DFDC" aria-label="Copy polar ice 200, #B8DFDC">
+              <span class="swatch-color" style="--swatch: #B8DFDC"></span>
+              <span class="swatch-meta"><strong>ice_200</strong><code>#B8DFDC</code></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="palette-group reveal">
+          <div class="palette-group-heading">
+            <h3>Spectral signals</h3>
+            <span>07 tokens / interaction &amp; state</span>
+          </div>
+          <div class="palette-grid">
+            <button class="swatch" type="button" data-copy="#8AE9E1" aria-label="Copy spectral cyan 300, #8AE9E1">
+              <span class="swatch-color" style="--swatch: #8AE9E1"></span>
+              <span class="swatch-meta"><strong>cyan_300</strong><code>#8AE9E1</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#4EDBD1" aria-label="Copy spectral cyan 400, #4EDBD1">
+              <span class="swatch-color" style="--swatch: #4EDBD1"></span>
+              <span class="swatch-meta"><strong>cyan_400</strong><code>#4EDBD1</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#ADF2C3" aria-label="Copy spectral green 300, #ADF2C3">
+              <span class="swatch-color" style="--swatch: #ADF2C3"></span>
+              <span class="swatch-meta"><strong>green_300</strong><code>#ADF2C3</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#68DEA1" aria-label="Copy spectral green 400, #68DEA1">
+              <span class="swatch-color" style="--swatch: #68DEA1"></span>
+              <span class="swatch-meta"><strong>green_400</strong><code>#68DEA1</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#BEB2FF" aria-label="Copy spectral violet 300, #BEB2FF">
+              <span class="swatch-color" style="--swatch: #BEB2FF"></span>
+              <span class="swatch-meta"><strong>violet_300</strong><code>#BEB2FF</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#9986F5" aria-label="Copy spectral violet 400, #9986F5">
+              <span class="swatch-color" style="--swatch: #9986F5"></span>
+              <span class="swatch-meta"><strong>violet_400</strong><code>#9986F5</code></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#F3B5D0" aria-label="Copy spectral rose 300, #F3B5D0">
+              <span class="swatch-color" style="--swatch: #F3B5D0"></span>
+              <span class="swatch-meta"><strong>rose_300</strong><code>#F3B5D0</code></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section typography-section" id="typography" aria-labelledby="typography-title">
+      <div class="container">
+        <div class="section-heading section-heading--split reveal">
+          <div>
+            <p class="section-index">02 / Typography</p>
+            <h2 id="typography-title">Measured language,<br><em>human voice.</em></h2>
+          </div>
+          <p class="section-intro">An editorial serif opens the atmosphere. A system groteske keeps the instrument direct. Monospaced details make every reading feel accountable.</p>
+        </div>
+
+        <div class="type-specimen reveal">
+          <div class="type-display-sample">
+            <span class="micro-label">Display / Iowan Old Style fallback</span>
+            <p aria-hidden="true">Aa</p>
+            <blockquote>“Field notes from the edge of night.”</blockquote>
+            <div class="type-sample-meta"><span>Display XL</span><span>0.94 leading</span><span>400 weight</span></div>
+          </div>
+          <div class="type-scale" aria-label="Aurora type scale">
+            <div class="type-row type-row--display">
+              <span>Display XL</span>
+              <p>Polar light</p>
+              <code>clamp(3.75rem, 7.2vw, 7.5rem)</code>
+            </div>
+            <div class="type-row type-row--heading">
+              <span>Heading L</span>
+              <p>Instrument clarity</p>
+              <code>clamp(2rem, 3.8vw, 3.5rem)</code>
+            </div>
+            <div class="type-row type-row--body">
+              <span>Body L</span>
+              <p>Calm enough to read the quiet signal.</p>
+              <code>1.125rem / 1.65</code>
+            </div>
+            <div class="type-row type-row--label">
+              <span>Label</span>
+              <p>STATION N–07 · NOMINAL</p>
+              <code>0.75rem / mono</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section materials-section" id="materials" aria-labelledby="materials-title">
+      <div class="container">
+        <div class="section-heading section-heading--split reveal">
+          <div>
+            <p class="section-index">03 / Materials</p>
+            <h2 id="materials-title">Glass that keeps<br><em>the sky in view.</em></h2>
+          </div>
+          <p class="section-intro">Three translucent recipes share one aurora stage. Their differences are opacity, blur, and edge light—not ornamental shadow piles.</p>
+        </div>
+
+        <div class="material-stage reveal">
+          <div class="material-stage-sky" aria-hidden="true">
+            <div class="star-field"></div>
+            <div class="aurora-curtain aurora-curtain--one aurora-motion"></div>
+            <div class="aurora-curtain aurora-curtain--two aurora-motion"></div>
+            <div class="aurora-curtain aurora-curtain--three aurora-motion"></div>
+          </div>
+          <div class="material-grid">
+            <article class="material-card material-card--clear">
+              <div class="material-card-top"><span>01 / Clear</span><span class="material-chip">8% fill</span></div>
+              <div class="material-orb" aria-hidden="true"></div>
+              <h3>Clear glass</h3>
+              <p>For floating annotations and hero instruments. The scene remains visible through a fine icy edge.</p>
+              <dl class="material-specs">
+                <div><dt>Blur</dt><dd>12px</dd></div>
+                <div><dt>Edge</dt><dd>18%</dd></div>
+                <div><dt>Highlight</dt><dd>32%</dd></div>
+              </dl>
+            </article>
+            <article class="material-card material-card--frosted">
+              <div class="material-card-top"><span>02 / Frosted</span><span class="material-chip">14% fill</span></div>
+              <div class="material-orb" aria-hidden="true"></div>
+              <h3>Frosted glass</h3>
+              <p>For dense control surfaces. A deeper blur settles text while preserving a soft spectral underglow.</p>
+              <dl class="material-specs">
+                <div><dt>Blur</dt><dd>24px</dd></div>
+                <div><dt>Edge</dt><dd>18%</dd></div>
+                <div><dt>Highlight</dt><dd>32%</dd></div>
+              </dl>
+            </article>
+            <article class="material-card material-card--veil">
+              <div class="material-card-top"><span>03 / Veil</span><span class="material-chip">22% fill</span></div>
+              <div class="material-orb" aria-hidden="true"></div>
+              <h3>Spectral veil</h3>
+              <p>For moments of emphasis. Cyan, green, and violet gather at the edge without competing with content.</p>
+              <dl class="material-specs">
+                <div><dt>Blur</dt><dd>24px</dd></div>
+                <div><dt>Edge</dt><dd>18%</dd></div>
+                <div><dt>Highlight</dt><dd>32%</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section components-section" id="components" aria-labelledby="components-title">
+      <div class="container">
+        <div class="section-heading section-heading--split reveal">
+          <div>
+            <p class="section-index">04 / Components</p>
+            <h2 id="components-title">Instruments,<br><em>not ornaments.</em></h2>
+          </div>
+          <p class="section-intro">Controls stay quiet until invited. States are explicit, focus is visible, and every interactive specimen works with a keyboard.</p>
+        </div>
+
+        <div class="component-lab">
+          <div class="console-card glass component-console reveal" data-glow="on">
+            <div class="component-console-heading">
+              <div>
+                <p class="micro-label">Interactive specimen</p>
+                <h3>Field console</h3>
+              </div>
+              <span class="status status--nominal"><span class="status-dot" aria-hidden="true"></span> Ready</span>
+            </div>
+
+            <div class="console-tabs" role="tablist" aria-label="Field console views">
+              <button id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" tabindex="0">Overview</button>
+              <button id="tab-spectrum" type="button" role="tab" aria-selected="false" aria-controls="panel-spectrum" tabindex="-1">Spectrum</button>
+              <button id="tab-log" type="button" role="tab" aria-selected="false" aria-controls="panel-log" tabindex="-1">Log</button>
+            </div>
+
+            <div class="tab-panels">
+              <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+                <div class="overview-grid">
+                  <dl class="mini-metrics">
+                    <div><dt>Array state</dt><dd class="text-green">Nominal</dd></div>
+                    <div><dt>Active sensors</dt><dd>24 / 24</dd></div>
+                    <div><dt>Drift variance</dt><dd>± 0.03</dd></div>
+                  </dl>
+                  <div class="control-stack">
+                    <label class="range-label" for="sensitivity">
+                      <span>Sensitivity</span>
+                      <output id="sensitivity-value" for="sensitivity">42%</output>
+                    </label>
+                    <input id="sensitivity" class="range-control" type="range" min="0" max="100" value="42" aria-describedby="sensitivity-help">
+                    <p id="sensitivity-help" class="field-help">Adjusts the visual response of the simulated sweep.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="panel-spectrum" role="tabpanel" aria-labelledby="tab-spectrum" tabindex="0" hidden>
+                <ul class="spectrum-bars" aria-label="Simulated spectral distribution">
+                  <li><span>Cyan band</span><span class="bar-track"><span class="bar-fill" style="--bar: 82%"></span></span><strong>82</strong></li>
+                  <li><span>Green band</span><span class="bar-track"><span class="bar-fill bar-fill--green" style="--bar: 64%"></span></span><strong>64</strong></li>
+                  <li><span>Violet band</span><span class="bar-track"><span class="bar-fill bar-fill--violet" style="--bar: 38%"></span></span><strong>38</strong></li>
+                  <li><span>Rose band</span><span class="bar-track"><span class="bar-fill bar-fill--rose" style="--bar: 16%"></span></span><strong>16</strong></li>
+                </ul>
+              </div>
+
+              <div id="panel-log" role="tabpanel" aria-labelledby="tab-log" tabindex="0" hidden>
+                <ol class="event-log">
+                  <li><time datetime="2026-12-30T22:42:00+08:00">22:42</time><span>Coherence lock confirmed</span><span class="log-state">Nominal</span></li>
+                  <li><time datetime="2026-12-30T22:36:00+08:00">22:36</time><span>Spectral veil calibrated</span><span class="log-state">Complete</span></li>
+                  <li><time datetime="2026-12-30T22:28:00+08:00">22:28</time><span>Station N–07 handshake</span><span class="log-state">Linked</span></li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="console-controls">
+              <button class="switch-control" type="button" role="switch" aria-checked="true" data-glow-toggle>
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                <span>Adaptive glow</span>
+              </button>
+              <button class="button button--small button--secondary" type="button" data-scan>Run scan <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="scan-status" data-scan-status>Ready for a new sweep.</p>
+          </div>
+
+          <div class="state-panel reveal">
+            <div class="state-panel-heading">
+              <p class="micro-label">State matrix</p>
+              <h3>Quiet by default</h3>
+              <p>Static state examples are shown for inspection. The console at left contains the live controls.</p>
+            </div>
+
+            <div class="state-group">
+              <span class="state-group-label">Buttons</span>
+              <div class="button-states">
+                <span class="button button--primary button--small">Primary</span>
+                <span class="button button--secondary button--small state-hover">Hover</span>
+                <span class="button button--secondary button--small state-focus">Focus</span>
+                <button class="button button--secondary button--small" type="button" disabled>Disabled</button>
+              </div>
+            </div>
+
+            <div class="state-group">
+              <span class="state-group-label">Status</span>
+              <div class="status-states">
+                <span class="status status--nominal"><span class="status-dot" aria-hidden="true"></span> Nominal</span>
+                <span class="status status--drifting"><span class="status-dot" aria-hidden="true"></span> Drifting</span>
+                <span class="status status--paused"><span class="status-dot" aria-hidden="true"></span> Paused</span>
+              </div>
+            </div>
+
+            <div class="state-group">
+              <label class="text-field-label" for="station-alias">Station alias</label>
+              <input class="text-field" id="station-alias" type="text" value="N–07" autocomplete="off" aria-describedby="station-help">
+              <p class="field-help" id="station-help">A fictional identifier used throughout this specimen.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-frame reveal">
+          <div class="table-heading">
+            <div>
+              <p class="micro-label">Simulated telemetry</p>
+              <h3>Station ledger</h3>
+            </div>
+            <span class="table-note">Scroll horizontally on narrow screens</span>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Station telemetry table, scrollable">
+            <table>
+              <caption class="sr-only">Simulated readings for four fictional polar stations.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Station</th>
+                  <th scope="col">Region</th>
+                  <th scope="col">Ion drift</th>
+                  <th scope="col">Coherence</th>
+                  <th scope="col">State</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">N–07</th><td>Northern arc</td><td>0.42 nT</td><td>0.91</td><td><span class="status status--nominal"><span class="status-dot" aria-hidden="true"></span> Nominal</span></td></tr>
+                <tr><th scope="row">E–12</th><td>Eastern shelf</td><td>0.37 nT</td><td>0.88</td><td><span class="status status--nominal"><span class="status-dot" aria-hidden="true"></span> Nominal</span></td></tr>
+                <tr><th scope="row">S–03</th><td>Southern reach</td><td>0.51 nT</td><td>0.74</td><td><span class="status status--drifting"><span class="status-dot" aria-hidden="true"></span> Drifting</span></td></tr>
+                <tr><th scope="row">W–19</th><td>Western gate</td><td>0.29 nT</td><td>0.93</td><td><span class="status status--paused"><span class="status-dot" aria-hidden="true"></span> Paused</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section motion-section" id="motion" aria-labelledby="motion-title">
+      <div class="container">
+        <div class="section-heading section-heading--split reveal">
+          <div>
+            <p class="section-index">05 / Motion</p>
+            <h2 id="motion-title">Weather,<br><em>not feedback.</em></h2>
+          </div>
+          <p class="section-intro">Aurora moves slowly enough to feel environmental. Every loop can be paused, and reduced-motion preferences are respected from the first frame.</p>
+        </div>
+
+        <div class="motion-grid">
+          <article class="motion-card reveal">
+            <div class="motion-visual" aria-hidden="true"><span class="motion-orb motion-orb--drift aurora-motion"></span></div>
+            <div class="motion-card-copy"><span>01 / Drift</span><h3>Curtain movement</h3><p>Layered gradients translate and rotate over 18 seconds.</p><code>18000ms · alternate</code></div>
+          </article>
+          <article class="motion-card reveal">
+            <div class="motion-visual" aria-hidden="true"><span class="motion-orb motion-orb--breathe aurora-motion"></span></div>
+            <div class="motion-card-copy"><span>02 / Breathe</span><h3>Signal presence</h3><p>A soft halo expands and settles over an 8-second cycle.</p><code>8000ms · ease-in-out</code></div>
+          </article>
+          <article class="motion-card reveal">
+            <div class="motion-visual" aria-hidden="true"><span class="motion-orb motion-orb--reveal aurora-motion"></span></div>
+            <div class="motion-card-copy"><span>03 / Reveal</span><h3>Content arrival</h3><p>Sections rise 18px and fade in with a restrained ease.</p><code>620ms · cubic-bezier</code></div>
+          </article>
+        </div>
+
+        <div class="motion-note reveal">
+          <div>
+            <p class="micro-label">Motion preference</p>
+            <h3>Stillness is a complete state.</h3>
+            <p>The page starts paused when your system requests reduced motion. Use the header control to choose explicitly; all content remains visible either way.</p>
+          </div>
+          <button class="button button--secondary" type="button" data-motion-toggle aria-pressed="false" aria-label="Start ambient motion">
+            <span class="motion-toggle-dot" aria-hidden="true"></span>
+            <span data-motion-label>Motion off</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section export-section" id="export" aria-labelledby="export-title">
+      <div class="container">
+        <div class="export-panel reveal">
+          <div class="export-copy">
+            <p class="section-index">06 / Export</p>
+            <h2 id="export-title">Built to be<br><em>borrowed.</em></h2>
+            <p>Start with the tokens. Keep the polar grounds and spectral hierarchy, then adapt the materials and components to your own scientific instruments.</p>
+            <button class="button button--primary" type="button" data-copy-target="token-excerpt" data-copy-label="Token excerpt">Copy token excerpt <span aria-hidden="true">⧉</span></button>
+          </div>
+          <div class="code-card">
+            <div class="code-card-bar"><span>tokens.json</span><span>DTCG / excerpt</span></div>
+            <pre><code id="token-excerpt">{
+  "color": {
+    "polar": {
+      "night_950": { "$value": "#061217" },
+      "ice_100": { "$value": "#DDF4EE" }
+    },
+    "spectral": {
+      "cyan_400": { "$value": "#4EDBD1" },
+      "green_400": { "$value": "#68DEA1" },
+      "violet_400": { "$value": "#9986F5" }
+    }
+  },
+  "motion": {
+    "duration_drift": { "$value": "18000ms" }
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand--footer" href="#top" aria-label="Aurora, back to top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">aurora</span>
+      </a>
+      <p>Fictional instruments. Original design. MIT licensed.</p>
+      <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <div class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-live-region></div>
+</body>
+</html>

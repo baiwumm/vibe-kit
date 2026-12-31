@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Monogram is a fictional independent design studio's calm, local-first growth dashboard.">
+    <meta name="theme-color" content="#f4f1ea">
+    <title>Monogram — Studio Growth</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to dashboard</a>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="#overview" aria-label="Monogram — studio index, growth overview">
+          <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M5 28V10l8 10 5-7 5 7 8-10v18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"></path>
+            <path d="M5 10h7M24 10h7" fill="none" stroke="currentColor" stroke-width="2.4"></path>
+          </svg>
+          <span class="brand-name">monogram</span>
+          <span class="brand-division">studio index</span>
+        </a>
+
+        <nav class="section-nav" aria-label="Dashboard sections">
+          <a href="#overview" aria-current="location">Overview</a>
+          <a href="#channels">Channels</a>
+          <a href="#activity">Activity</a>
+        </nav>
+
+        <p class="header-meta">
+          <span class="status-dot" aria-hidden="true"></span>
+          Data through Dec 30, 2026
+        </p>
+      </header>
+
+      <main id="main">
+        <section class="hero" id="overview" aria-labelledby="page-title">
+          <div class="hero-copy-block">
+            <p class="eyebrow">
+              <span>Independent design practice</span>
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span>Growth report</span>
+            </p>
+            <h1 id="page-title">A quieter kind<br>of <em>growth.</em></h1>
+            <p class="hero-copy">Revenue, relationships, and the work behind them. A clear view of Monogram’s studio momentum.</p>
+          </div>
+
+          <div class="period-card">
+            <div class="period-heading">
+              <span class="label">Reporting period</span>
+              <span class="period-state">Closed</span>
+            </div>
+            <div class="range-control" role="group" aria-label="Choose reporting period">
+              <button class="range-button" type="button" data-range="30d" aria-pressed="true">30D</button>
+              <button class="range-button" type="button" data-range="90d" aria-pressed="false">90D</button>
+              <button class="range-button" type="button" data-range="12m" aria-pressed="false">12M</button>
+            </div>
+            <p id="period-caption">Nov 1–30, 2026</p>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Key studio metrics">
+          <article class="metric-card">
+            <div class="metric-top">
+              <h2>Total revenue</h2>
+              <span class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 17V11M12 17V7M19 17V4"></path></svg>
+              </span>
+            </div>
+            <p class="metric-value"><span class="metric-prefix">$</span><span data-counter="revenue">0</span></p>
+            <div class="metric-bottom">
+              <p class="trend" data-trend="revenue">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"></path></svg>
+                <span>+17.0%</span>
+              </p>
+              <span class="trend-context">vs previous period</span>
+              <div class="sparkline" data-spark="revenue" aria-hidden="true"></div>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-top">
+              <h2>Profit margin</h2>
+              <span class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"></circle><path d="M12 5v7l5 3"></path></svg>
+              </span>
+            </div>
+            <p class="metric-value"><span data-counter="margin">0.0</span><span class="metric-unit">%</span></p>
+            <div class="metric-bottom">
+              <p class="trend" data-trend="margin">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"></path></svg>
+                <span>+3.6 pts</span>
+              </p>
+              <span class="trend-context">vs previous period</span>
+              <div class="sparkline" data-spark="margin" aria-hidden="true"></div>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-top">
+              <h2>Active partners</h2>
+              <span class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"></circle><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5M16 7.5a2.5 2.5 0 1 1 0 5M17 14c2.2.2 3.4 1.8 3.7 4"></path></svg>
+              </span>
+            </div>
+            <p class="metric-value"><span data-counter="partners">0</span></p>
+            <div class="metric-bottom">
+              <p class="trend" data-trend="partners">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"></path></svg>
+                <span>+3</span>
+              </p>
+              <span class="trend-context">vs previous period</span>
+              <div class="sparkline" data-spark="partners" aria-hidden="true"></div>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-top">
+              <h2>Qualified leads</h2>
+              <span class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4V5Z"></path><path d="M9 9h6M9 12h4"></path></svg>
+              </span>
+            </div>
+            <p class="metric-value"><span data-counter="leads">0</span></p>
+            <div class="metric-bottom">
+              <p class="trend" data-trend="leads">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"></path></svg>
+                <span>+6</span>
+              </p>
+              <span class="trend-context">vs previous period</span>
+              <div class="sparkline" data-spark="leads" aria-hidden="true"></div>
+            </div>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <article class="panel revenue-panel" aria-labelledby="revenue-title">
+            <header class="panel-header">
+              <div>
+                <p class="section-label">01 / Revenue</p>
+                <h2 id="revenue-title">Work that adds up.</h2>
+              </div>
+              <div class="chart-summary">
+                <span id="chart-total">$48,260</span>
+                <span id="chart-interval">across 10 weeks</span>
+              </div>
+            </header>
+
+            <div class="chart-legend" aria-hidden="true">
+              <span><i class="legend-line legend-current"></i>Current period</span>
+              <span><i class="legend-line legend-previous"></i>Previous period</span>
+            </div>
+
+            <div
+              class="chart-stage"
+              id="chart-stage"
+              tabindex="0"
+              role="group"
+              aria-label="Interactive revenue chart"
+              aria-describedby="chart-help"
+              aria-keyshortcuts="ArrowLeft ArrowRight Home End"
+            >
+              <svg id="revenue-chart" viewBox="0 0 800 320" role="img" aria-labelledby="chart-title chart-description">
+                <title id="chart-title">Revenue by week for November 2026</title>
+                <desc id="chart-description">Current-period revenue compared with the previous period. Use the chart help text for keyboard controls.</desc>
+                <defs>
+                  <linearGradient id="revenue-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#284dff" stop-opacity="0.2"></stop>
+                    <stop offset="100%" stop-color="#284dff" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <g id="chart-grid"></g>
+                <path id="comparison-path" fill="none" stroke="#aaa79d" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"></path>
+                <path id="revenue-area" fill="url(#revenue-fill)"></path>
+                <path id="revenue-line" fill="none" stroke="#284dff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"></path>
+                <g id="chart-dots"></g>
+                <line id="active-guide" stroke="#284dff" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 5" visibility="hidden"></line>
+                <circle id="active-dot" r="6" fill="#fbfaf6" stroke="#284dff" stroke-width="3" visibility="hidden"></circle>
+              </svg>
+              <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden>
+                <span class="tooltip-label"></span>
+                <strong></strong>
+                <span class="tooltip-comparison"></span>
+              </div>
+            </div>
+
+            <p class="sr-only" id="chart-help">Use the left and right arrow keys to explore revenue points. Home jumps to the first point and End to the latest. Escape hides the tooltip.</p>
+            <footer class="chart-footer">
+              <span id="chart-note">Steady growth, with a strong final week.</span>
+              <span class="chart-hint">Hover, tap, or use arrow keys</span>
+            </footer>
+          </article>
+
+          <aside class="panel activity-panel" id="activity" aria-labelledby="activity-title">
+            <header class="panel-header activity-header">
+              <div>
+                <p class="section-label">02 / Activity</p>
+                <h2 id="activity-title">In motion.</h2>
+              </div>
+              <span class="count-badge" id="activity-count" aria-hidden="true">04</span>
+            </header>
+            <ol class="activity-list" id="activity-list"></ol>
+            <div class="activity-footer">
+              <span class="pulse-mark" aria-hidden="true"></span>
+              <p><strong>Studio pulse</strong><span id="activity-summary">Three new conversations and one renewal this month.</span></p>
+            </div>
+          </aside>
+
+          <article class="panel channel-panel" id="channels" aria-labelledby="channel-title">
+            <header class="panel-header channel-header">
+              <div>
+                <p class="section-label">03 / Channels</p>
+                <h2 id="channel-title">Where the work comes from.</h2>
+              </div>
+              <p class="panel-aside">Revenue · pipeline · conversion</p>
+            </header>
+            <table class="channel-table">
+              <caption class="sr-only">Revenue, open pipeline, proposal conversion, and trend by acquisition channel for the selected reporting period.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Channel</th>
+                  <th scope="col" class="numeric">Revenue</th>
+                  <th scope="col" class="numeric column-pipeline">Pipeline</th>
+                  <th scope="col" class="numeric column-conversion">Conversion</th>
+                  <th scope="col" class="numeric"><span class="sr-only">Trend</span></th>
+                </tr>
+              </thead>
+              <tbody id="channel-rows"></tbody>
+            </table>
+          </article>
+
+          <aside class="panel insight-panel" aria-labelledby="insight-title">
+            <p class="section-label">Studio note</p>
+            <h2 id="insight-title">Small roster.<br>Long relationships.</h2>
+            <p id="insight-copy">Referral work is doing the heavy lifting this month, while editorial introductions are opening better-fit conversations.</p>
+            <div class="insight-stat">
+              <span id="insight-value">42%</span>
+              <span>of revenue from referral</span>
+            </div>
+            <div class="insight-rule" aria-hidden="true"></div>
+            <p class="insight-footnote">Built for founders who prefer signal over noise.</p>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>Monogram Studio · Fictional demonstration data</span>
+        <span>Local-first / No tracking</span>
+      </footer>
+    </div>
+
+    <div class="sr-only" id="live-region" role="status" aria-live="polite" aria-atomic="true"></div>
+    <noscript>
+      <p class="noscript-message">This dashboard uses local JavaScript to display its fictional metrics and interactive revenue chart.</p>
+    </noscript>
+  </body>
+</html>

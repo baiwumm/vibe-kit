@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aurora is a fictional collaborative climate-modeling workspace. Explore an interactive polar model canvas, compare ensembles, and turn research runs into shared evidence."
+    />
+    <meta name="theme-color" content="#05070f" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23070b16'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%2374e7ff' stroke-width='1.6'/%3E%3Cpath d='M7 19c5-7 13-7 18 0M9 23c4-5 10-5 14 0' fill='none' stroke='%23a78bfa' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <title>Aurora — Collaborative Climate Modeling Console</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-brand" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="9.25" />
+        <path d="M5.5 19.5c5.8-8.4 15.2-8.4 21 0M8.5 24c4.4-6.1 10.6-6.1 15 0" />
+        <path d="M16 2.75v3.5M16 25.75v3.5" />
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path d="m9 6 9 6-9 6V6Z" />
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24">
+        <path d="M9 6v12M15 6v12" />
+      </symbol>
+      <symbol id="icon-step" viewBox="0 0 24 24">
+        <path d="m6 6 9 6-9 6V6ZM18 6v12" />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-temperature" viewBox="0 0 24 24">
+        <path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0Z" />
+        <path d="M12 8v9" />
+      </symbol>
+      <symbol id="icon-waves" viewBox="0 0 24 24">
+        <path d="M2 7c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 12c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 17c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2" />
+      </symbol>
+      <symbol id="icon-leaf" viewBox="0 0 24 24">
+        <path d="M20 4c-8.5 0-15 3.2-15 9.5A6.5 6.5 0 0 0 11.5 20C17.8 20 20 12.5 20 4Z" />
+        <path d="M4 21c2.5-6 7-9.5 12-12" />
+      </symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24">
+        <path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4.5 4.5L19 7" />
+      </symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9Z" />
+      </symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </symbol>
+      <symbol id="icon-message" viewBox="0 0 24 24">
+        <path d="M20 15a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9Z" />
+        <path d="M8 8h8M8 12h5" />
+      </symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24">
+        <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2.5" />
+        <path d="m4 7 8 6 8-6" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 3 4.5 6v5.5c0 4.4 3 7.7 7.5 9.5 4.5-1.8 7.5-5.1 7.5-9.5V6L12 3Z" />
+        <path d="m8.5 12 2.3 2.3 4.7-4.7" />
+      </symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3" />
+        <path d="M3.5 20v-1.5A5.5 5.5 0 0 1 9 13h0a5.5 5.5 0 0 1 5.5 5.5V20M16 5.2a3 3 0 0 1 0 5.6M17.5 13a5.5 5.5 0 0 1 3 4.9V20" />
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3.5 2" />
+      </symbol>
+      <symbol id="icon-cube" viewBox="0 0 24 24">
+        <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3ZM4 7.5l8 4.5 8-4.5M12 12v9" />
+      </symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24">
+        <path d="M4 4v16h16M8 15l4-5 3 3 5-7" />
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="2.5" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="Aurora home">
+          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-brand"></use></svg></span>
+          <span class="brand-name">aurora<span>.</span></span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#console">Console</a>
+          <a href="#chapters">Chapters</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+
+        <div class="header-actions">
+          <span class="header-status"><span class="status-dot"></span>Sample ensemble online</span>
+          <a class="button button--small button--ghost" href="#console">
+            Open demo
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Open navigation"
+            data-menu-toggle
+          >
+            <svg class="icon icon--menu" aria-hidden="true"><use href="#icon-menu"></use></svg>
+            <svg class="icon icon--close" aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+        <a href="#console"><span>01</span> Console</a>
+        <a href="#chapters"><span>02</span> Chapters</a>
+        <a href="#pricing"><span>03</span> Pricing</a>
+        <a href="#request"><span>04</span> Request a seat</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-glow hero-glow--one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow--two" aria-hidden="true"></div>
+        <div class="hero-grid-lines" aria-hidden="true"></div>
+
+        <div class="shell hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow"><span class="status-dot"></span>Collaborative climate intelligence</p>
+            <h1 id="hero-title">See the climate<br /><span class="gradient-text">before it shifts.</span></h1>
+            <p class="hero-lede">
+              Aurora gives research teams one shared workspace to assemble, run, and compare Earth-system models — from the first hypothesis to defensible insight.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button--primary" href="#console">
+                Enter the workspace
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </a>
+              <a class="button button--text" href="#chapters">
+                Explore the model
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </a>
+            </div>
+
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true">
+                <span>IV</span><span>MS</span><span>AK</span><span>+8</span>
+              </div>
+              <p><strong>Built for the whole research team.</strong><br />Climate scientists, data teams, and policy fellows in one loop.</p>
+            </div>
+
+            <dl class="hero-stats">
+              <div>
+                <dd><span data-counter="14" data-suffix="×">14</span></dd>
+                <dt>faster scenario loops</dt>
+              </div>
+              <div>
+                <dd><span data-counter="160" data-suffix="+">160</span></dd>
+                <dt>coupled variables</dt>
+              </div>
+              <div>
+                <dd><span data-counter="4">4</span></dd>
+                <dt>Earth systems</dt>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-product reveal">
+            <section class="model-console" id="console" aria-labelledby="console-title">
+              <header class="console-topbar">
+                <div class="console-title">
+                  <span class="console-mark"><svg class="icon" aria-hidden="true"><use href="#icon-brand"></use></svg></span>
+                  <div>
+                    <p>AURORA / CONSOLE</p>
+                    <h2 id="console-title">Arctic amplification</h2>
+                  </div>
+                </div>
+                <span class="console-status"><span class="status-dot"></span>Model ready</span>
+              </header>
+
+              <div class="console-stage" data-canvas-stage>
+                <canvas
+                  id="climate-canvas"
+                  role="img"
+                  aria-label="Stylized interactive polar climate model showing sea ice, temperature anomalies, and wind patterns. Use the scenario, layer, and projection controls below to change the view."
+                >
+                  A stylized polar climate model. The controls below let you change the scenario, data layer, and projection year.
+                </canvas>
+
+                <div class="stage-topline" aria-hidden="true">
+                  <span><i></i>Interactive model canvas</span>
+                  <span>Polar view / 78°N</span>
+                </div>
+
+                <div class="stage-coordinate stage-coordinate--left" aria-hidden="true">42°W</div>
+                <div class="stage-coordinate stage-coordinate--right" aria-hidden="true">18°E</div>
+
+                <div class="stage-bottom">
+                  <div class="stage-readout">
+                    <span id="scenario-label">Baseline</span>
+                    <strong id="year-label">2026</strong>
+                  </div>
+                  <button
+                    class="play-button"
+                    id="play-model"
+                    type="button"
+                    aria-label="Play model timeline"
+                    aria-pressed="false"
+                  >
+                    <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
+                  </button>
+                  <div class="stage-legend" aria-hidden="true">
+                    <span>Cooler</span><i></i><span>Warmer</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="console-controls">
+                <div class="control-row">
+                  <span class="control-label" id="scenario-group-label">Scenario</span>
+                  <div class="segmented-control" role="group" aria-labelledby="scenario-group-label">
+                    <button type="button" class="is-active" data-scenario="baseline" aria-pressed="true">Baseline</button>
+                    <button type="button" data-scenario="moderate" aria-pressed="false">+1.5°C</button>
+                    <button type="button" data-scenario="high" aria-pressed="false">+2.5°C</button>
+                  </div>
+                </div>
+
+                <div class="control-row">
+                  <span class="control-label" id="layer-group-label">Layer</span>
+                  <div class="layer-controls" role="group" aria-labelledby="layer-group-label">
+                    <button type="button" class="is-active" data-layer="temperature" aria-pressed="true">
+                      <svg class="icon" aria-hidden="true"><use href="#icon-temperature"></use></svg>Temperature
+                    </button>
+                    <button type="button" data-layer="ocean" aria-pressed="false">
+                      <svg class="icon" aria-hidden="true"><use href="#icon-waves"></use></svg>Ocean
+                    </button>
+                    <button type="button" data-layer="carbon" aria-pressed="false">
+                      <svg class="icon" aria-hidden="true"><use href="#icon-leaf"></use></svg>Carbon
+                    </button>
+                  </div>
+                </div>
+
+                <div class="timeline-control">
+                  <label for="model-timeline">Projection</label>
+                  <input
+                    id="model-timeline"
+                    type="range"
+                    min="2026"
+                    max="2100"
+                    step="1"
+                    value="2026"
+                    aria-valuetext="2026, baseline scenario, temperature layer"
+                  />
+                  <output id="timeline-output" for="model-timeline">2026</output>
+                </div>
+              </div>
+
+              <dl class="console-metrics">
+                <div>
+                  <dt>Surface anomaly</dt>
+                  <dd><span id="metric-temp">+0.0</span><small>°C</small></dd>
+                  <span class="metric-note" id="metric-temp-note">vs. pre-industrial</span>
+                </div>
+                <div>
+                  <dt>Sea-level rise</dt>
+                  <dd><span id="metric-sea">0</span><small>cm</small></dd>
+                  <span class="metric-note">ensemble mean</span>
+                </div>
+                <div>
+                  <dt>Carbon uptake</dt>
+                  <dd><span id="metric-carbon">100</span><small>%</small></dd>
+                  <span class="metric-note">relative index</span>
+                </div>
+              </dl>
+
+              <p class="console-note" id="model-note">
+                <svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>
+                <span id="model-layer-note">Illustrative ensemble · Temperature layer · Sample data, not a forecast</span>
+              </p>
+              <p class="sr-only" id="model-announcement" aria-live="polite"></p>
+            </section>
+
+            <div class="product-caption">
+              <span><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg>One canvas. Every Earth system.</span>
+              <span>Try the controls <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+            </div>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#chapters"><span>Scroll to explore</span><i aria-hidden="true"></i></a>
+      </section>
+
+      <section class="chapters section" id="chapters" aria-labelledby="chapters-title">
+        <div class="shell">
+          <header class="section-heading section-heading--split reveal">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span>Inside the workspace</p>
+              <h2 id="chapters-title">From first question<br />to shared certainty.</h2>
+            </div>
+            <p class="section-intro">
+              Aurora connects the messy middle of climate research — model assembly, ensemble runs, and the conversation around the results — in one continuous workspace.
+            </p>
+          </header>
+
+          <div class="chapter-list">
+            <article class="chapter reveal" id="chapter-compose">
+              <div class="chapter-copy">
+                <p class="chapter-kicker"><span>01</span>Compose</p>
+                <h3>Build a model that thinks in systems.</h3>
+                <p>
+                  Couple atmosphere, ocean, land ice, and carbon-cycle modules without losing the thread. Every variable keeps its source, units, and version attached.
+                </p>
+                <ul class="check-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Drag-and-drop model graph</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Automatic unit and boundary checks</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Reproducible by default</li>
+                </ul>
+                <a class="inline-link" href="#console">Try the model canvas <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+              </div>
+
+              <div class="chapter-visual model-map" role="img" aria-label="Aurora model graph connecting atmosphere, ocean, land ice, and carbon cycle modules around a central Earth-system model.">
+                <div class="visual-topbar">
+                  <span><svg class="icon" aria-hidden="true"><use href="#icon-cube"></use></svg>Model graph</span>
+                  <span class="visual-badge"><i></i>All checks passed</span>
+                </div>
+                <div class="model-map__field">
+                  <svg class="model-lines" viewBox="0 0 520 330" aria-hidden="true">
+                    <path d="M260 165 112 78M260 165 408 78M260 165 112 252M260 165 408 252" />
+                    <circle cx="260" cy="165" r="112" />
+                    <circle cx="260" cy="165" r="174" />
+                  </svg>
+                  <div class="model-node model-node--atmosphere">
+                    <span class="node-icon"><svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg></span>
+                    <span><strong>Atmosphere</strong><small>64 variables</small></span>
+                    <i></i>
+                  </div>
+                  <div class="model-node model-node--ocean">
+                    <span class="node-icon node-icon--cyan"><svg class="icon" aria-hidden="true"><use href="#icon-waves"></use></svg></span>
+                    <span><strong>Ocean</strong><small>48 variables</small></span>
+                    <i></i>
+                  </div>
+                  <div class="model-node model-node--land">
+                    <span class="node-icon node-icon--violet"><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg></span>
+                    <span><strong>Land ice</strong><small>22 variables</small></span>
+                    <i></i>
+                  </div>
+                  <div class="model-node model-node--carbon">
+                    <span class="node-icon node-icon--green"><svg class="icon" aria-hidden="true"><use href="#icon-leaf"></use></svg></span>
+                    <span><strong>Carbon cycle</strong><small>26 variables</small></span>
+                    <i></i>
+                  </div>
+                  <div class="model-hub">
+                    <span class="hub-orbit"></span>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-brand"></use></svg>
+                    <strong>Earth system</strong>
+                    <small>model v4.2</small>
+                  </div>
+                </div>
+                <div class="visual-footer"><span>160 coupled variables</span><span>Saved just now</span></div>
+              </div>
+            </article>
+
+            <article class="chapter chapter--reverse reveal" id="chapter-run">
+              <div class="chapter-copy">
+                <p class="chapter-kicker"><span>02</span>Run</p>
+                <h3>Parallel by default. Comparable by design.</h3>
+                <p>
+                  Launch a full ensemble, watch compute allocate itself, and compare every run against the same baseline. No spreadsheet archaeology required.
+                </p>
+                <ul class="check-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Twelve-run parallel ensembles</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Live divergence and uncertainty views</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Versioned inputs and outputs</li>
+                </ul>
+                <a class="inline-link" href="#console">Run a scenario <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+              </div>
+
+              <div class="chapter-visual ensemble-board" role="img" aria-label="Aurora ensemble board showing twelve parallel model runs, a seventy-six percent completion state, and a shared compute budget.">
+                <div class="visual-topbar">
+                  <span><svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>Ensemble 08</span>
+                  <span class="visual-badge visual-badge--cyan"><i></i>Running</span>
+                </div>
+                <div class="ensemble-summary">
+                  <div><strong>12</strong><span>parallel runs</span></div>
+                  <div><strong>4.2 h</strong><span>compute budget</span></div>
+                  <div><strong>0.08</strong><span>mean divergence</span></div>
+                </div>
+                <div class="ensemble-grid" aria-hidden="true">
+                  <div class="ensemble-cell" data-heat="0.82" style="--heat: 0.82"><span>01</span><i></i><small>complete</small></div>
+                  <div class="ensemble-cell" data-heat="0.64" style="--heat: 0.64"><span>02</span><i></i><small>complete</small></div>
+                  <div class="ensemble-cell" data-heat="0.91" style="--heat: 0.91"><span>03</span><i></i><small>complete</small></div>
+                  <div class="ensemble-cell" data-heat="0.47" style="--heat: 0.47"><span>04</span><i></i><small>running</small></div>
+                  <div class="ensemble-cell" data-heat="0.73" style="--heat: 0.73"><span>05</span><i></i><small>complete</small></div>
+                  <div class="ensemble-cell" data-heat="0.58" style="--heat: 0.58"><span>06</span><i></i><small>running</small></div>
+                  <div class="ensemble-cell" data-heat="0.88" style="--heat: 0.88"><span>07</span><i></i><small>complete</small></div>
+                  <div class="ensemble-cell" data-heat="0.69" style="--heat: 0.69"><span>08</span><i></i><small>complete</small></div>
+                  <div class="ensemble-cell" data-heat="0.39" style="--heat: 0.39"><span>09</span><i></i><small>queued</small></div>
+                  <div class="ensemble-cell" data-heat="0.77" style="--heat: 0.77"><span>10</span><i></i><small>complete</small></div>
+                  <div class="ensemble-cell" data-heat="0.53" style="--heat: 0.53"><span>11</span><i></i><small>running</small></div>
+                  <div class="ensemble-cell" data-heat="0.84" style="--heat: 0.84"><span>12</span><i></i><small>complete</small></div>
+                </div>
+                <div class="ensemble-progress">
+                  <div><span>Ensemble progress</span><strong>76%</strong></div>
+                  <span class="progress-track"><i></i></span>
+                </div>
+                <div class="visual-footer"><span>Auto-scaling compute</span><span>Est. finish 18:40</span></div>
+              </div>
+            </article>
+
+            <article class="chapter reveal" id="chapter-interpret">
+              <div class="chapter-copy">
+                <p class="chapter-kicker"><span>03</span>Interpret</p>
+                <h3>Make every insight easy to defend.</h3>
+                <p>
+                  Pin a note to the exact model state, invite a teammate into the reasoning, and export a traceable evidence pack when the question moves beyond the lab.
+                </p>
+                <ul class="check-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Comments anchored to runs</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Shared assumptions and uncertainty</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>One-click evidence exports</li>
+                </ul>
+                <a class="inline-link" href="#request">Bring your team <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+              </div>
+
+              <div class="chapter-visual insight-board" role="img" aria-label="Aurora insight view with a sea-ice projection chart, a pinned research comment, and an evidence export action.">
+                <div class="visual-topbar">
+                  <span><svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg>Insight / Sea-ice albedo</span>
+                  <span class="visual-badge visual-badge--violet"><i></i>Pinned to run 07</span>
+                </div>
+                <div class="insight-chart">
+                  <div class="chart-heading"><strong>September sea-ice extent</strong><span>1980–2100 · million km²</span></div>
+                  <svg viewBox="0 0 460 190" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="chart-area" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#74e7ff" stop-opacity=".28" />
+                        <stop offset="1" stop-color="#74e7ff" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path class="chart-grid" d="M34 30H442M34 75H442M34 120H442M34 165H442" />
+                    <path class="chart-area" d="M34 48C82 44 104 62 142 68s58 2 92 19 56 25 88 34 60 8 120 30v14H34Z" />
+                    <path class="chart-line" d="M34 48C82 44 104 62 142 68s58 2 92 19 56 25 88 34 60 8 120 30" />
+                    <path class="chart-line chart-line--dashed" d="M34 58C92 60 114 72 158 80s70 12 104 28 62 18 96 28 58 10 84 17" />
+                    <circle cx="322" cy="121" r="4" />
+                  </svg>
+                  <div class="chart-axis"><span>1980</span><span>2040</span><span>2100</span></div>
+                </div>
+                <div class="insight-comment">
+                  <span class="comment-avatar">MS</span>
+                  <div>
+                    <p><strong>Mina Sato</strong><span>Cryosphere team</span></p>
+                    <blockquote>The 2040 divergence tracks the sea-ice albedo assumption. Let’s compare run 07 with the revised cloud module.</blockquote>
+                  </div>
+                </div>
+                <div class="visual-footer"><span>3 teammates in this insight</span><span class="export-label">Export evidence <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="pricing section" id="pricing" aria-labelledby="pricing-title">
+        <div class="shell">
+          <header class="section-heading section-heading--split reveal">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span>Research seats</p>
+              <h2 id="pricing-title">Start small.<br />Scale the question.</h2>
+            </div>
+            <div class="pricing-heading">
+              <p class="section-intro">From a first notebook to an institution-wide consortium, choose the workspace that matches your team’s ambition.</p>
+              <div class="billing-toggle" role="group" aria-label="Billing period">
+                <button type="button" class="is-active" data-billing="monthly" aria-pressed="true">Monthly</button>
+                <button type="button" data-billing="annual" aria-pressed="false">Annual <span>−20%</span></button>
+              </div>
+            </div>
+          </header>
+
+          <div class="pricing-grid">
+            <article class="price-card reveal">
+              <div class="price-card__top">
+                <span class="plan-icon"><svg class="icon" aria-hidden="true"><use href="#icon-leaf"></use></svg></span>
+                <h3>Fieldwork</h3>
+                <p>For students and exploratory projects finding the next good question.</p>
+              </div>
+              <div class="price"><span class="price-value" data-monthly="0" data-annual="0">$0</span><span class="price-period">forever</span></div>
+              <p class="billing-note">No card. No clock.</p>
+              <a class="button button--outline button--full" href="#request" data-plan="Fieldwork">Explore the sample <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+              <ul class="plan-features">
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>2 active model graphs</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>5 GB sample datasets</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Community notebooks</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Public evidence exports</li>
+              </ul>
+            </article>
+
+            <article class="price-card price-card--featured reveal">
+              <span class="popular-badge"><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>Most popular</span>
+              <div class="price-card__top">
+                <span class="plan-icon plan-icon--cyan"><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg></span>
+                <h3>Lab</h3>
+                <p>For collaborative research teams running frequent, high-stakes experiments.</p>
+              </div>
+              <div class="price"><span class="price-value" data-monthly="49" data-annual="39">$49</span><span class="price-period">/ seat / mo</span></div>
+              <p class="billing-note" data-billing-note>billed monthly</p>
+              <a class="button button--primary button--full" href="#request" data-plan="Lab">Choose Lab <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+              <ul class="plan-features">
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Unlimited scenarios</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>12 parallel ensemble runs</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Shared annotations and history</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Versioned private datasets</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Priority research support</li>
+              </ul>
+            </article>
+
+            <article class="price-card reveal">
+              <div class="price-card__top">
+                <span class="plan-icon plan-icon--violet"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></span>
+                <h3>Observatory</h3>
+                <p>For institutions and consortia that need control, scale, and governance.</p>
+              </div>
+              <div class="price"><span class="price-value">Custom</span></div>
+              <p class="billing-note">scoped to your research program</p>
+              <a class="button button--outline button--full" href="#request" data-plan="Observatory">Talk to the lab <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+              <ul class="plan-features">
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Dedicated compute capacity</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>SSO and granular permissions</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Private or on-prem deployment</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Consortium workspaces</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Dedicated research success</li>
+              </ul>
+            </article>
+          </div>
+          <p class="pricing-disclaimer reveal"><svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg>Demo pricing for a fictional product. No payment is collected.</p>
+        </div>
+      </section>
+
+      <section class="request-section" id="request" aria-labelledby="request-title">
+        <div class="shell">
+          <div class="request-card reveal">
+            <div class="request-glow" aria-hidden="true"></div>
+            <div class="request-copy">
+              <p class="eyebrow"><span class="status-dot"></span>Your next experiment starts here</p>
+              <h2 id="request-title">Bring your team<br />to the same model.</h2>
+              <p>Request a sample research seat and explore Aurora with your own questions, your own datasets, and your whole team in the loop.</p>
+              <div class="request-meta">
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>Set up in minutes</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg>Your data stays yours</span>
+              </div>
+            </div>
+
+            <form class="request-form" id="request-form" novalidate>
+              <div class="form-fields" id="form-fields">
+                <div class="form-heading">
+                  <span class="form-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></span>
+                  <div><strong>Request a sample seat</strong><span>Selected plan: <b id="plan-summary">Lab</b></span></div>
+                </div>
+                <label for="research-email">Research email</label>
+                <input
+                  id="research-email"
+                  name="email"
+                  type="email"
+                  placeholder="you@institute.example"
+                  autocomplete="email"
+                  required
+                  aria-describedby="form-note form-error"
+                />
+                <input id="selected-plan" name="plan" type="hidden" value="Lab" />
+                <p class="form-error" id="form-error" role="alert" hidden></p>
+                <button class="button button--primary button--full" type="submit">
+                  Request an invite
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </button>
+                <p class="form-note" id="form-note">Local demo only. Nothing is sent, stored, or shared.</p>
+              </div>
+
+              <div class="form-success" id="form-success" role="status" hidden>
+                <span class="success-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span>
+                <h3>Sample request ready.</h3>
+                <p>Your <strong id="success-plan">Lab</strong> request for <strong id="success-email"></strong> was validated locally. No network request was made and nothing was stored.</p>
+                <button class="button button--outline button--full" id="reset-form" type="button">Try another email</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="Aurora home">
+              <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-brand"></use></svg></span>
+              <span class="brand-name">aurora<span>.</span></span>
+            </a>
+            <p>Collaborative climate intelligence for teams working on the long view.</p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <div><h2>Product</h2><a href="#console">Model console</a><a href="#chapters">Chapters</a><a href="#pricing">Pricing</a></div>
+            <div><h2>Explore</h2><a href="#chapter-compose">Compose</a><a href="#chapter-run">Run</a><a href="#chapter-interpret">Interpret</a></div>
+            <div><h2>Start</h2><a href="#request">Request a seat</a><a href="#model-note">Model notes</a><a href="#top">Back to top</a></div>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Aurora. A fictional product created for this template.</p>
+          <p><span class="status-dot"></span>Designed for the long view.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
