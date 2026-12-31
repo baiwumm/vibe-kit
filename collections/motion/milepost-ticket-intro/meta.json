@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "motion",
+  "slug": "milepost-ticket-intro",
+  "title": "Milepost Ticket Intro",
+  "description": "A Swiss-inspired coach-ticket intro for a fictional intercity cooperative, with registration punches, a route lock, replay, skip, and reduced-motion support.",
+  "category": "intro",
+  "style": "swiss",
+  "tags": ["intro", "ticket", "transport", "swiss", "branding"],
+  "createdAt": "2026-12-31",
+  "stack": ["html", "css", "javascript", "svg"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": { "type": "original" },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "i18n": {
+    "zh": {
+      "title": "Milepost 车票开场动效",
+      "description": "虚构城际客运合作社的瑞士风车票开场：注册打孔、路线锁定，支持重播、跳过与减少动态效果。"
+    }
+  }
+}
