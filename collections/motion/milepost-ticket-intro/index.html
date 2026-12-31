@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An original ticket-registration intro for a fictional intercity coach cooperative."
+    />
+    <meta name="theme-color" content="#e9e5da" />
+    <title>Milepost Ticket Intro — Swiss Motion Study</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the ticket intro</a>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="Milepost Motion Works">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" focusable="false">
+              <path d="M5 28V8l13 13L31 8v20" />
+              <path d="M5 8h7M24 8h7" />
+            </svg>
+          </span>
+          <span class="brand__copy">
+            <strong>Milepost</strong>
+            <small>Motion works / intro systems</small>
+          </span>
+        </div>
+
+        <div class="topbar__meta" aria-label="Demo metadata">
+          <span>Study 01</span>
+          <span>Registration / 4 cues</span>
+        </div>
+
+        <div class="status-chip" id="status-chip" data-state="queued" aria-hidden="true">
+          <span class="status-chip__dot"></span>
+          <span id="status-text">Ticket queued</span>
+        </div>
+      </header>
+
+  <main class="workspace" id="main" tabindex="-1">
+        <section class="stage-panel" aria-labelledby="page-title">
+          <header class="stage-heading">
+            <div>
+              <p class="kicker">Brand intro · transport</p>
+              <h1 id="page-title">Milepost Ticket Intro</h1>
+            </div>
+            <span class="stage-heading__index">01 / 04</span>
+          </header>
+
+          <div class="registration-stage" aria-label="Ticket registration animation stage">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div class="stage-coordinate stage-coordinate--top" aria-hidden="true">REGISTRATION / 02</div>
+            <div class="stage-coordinate stage-coordinate--bottom" aria-hidden="true">MILEPOST / INTERCITY</div>
+
+            <div class="gate" aria-hidden="true">
+              <span class="gate__post gate__post--left"></span>
+              <span class="gate__post gate__post--right"></span>
+              <span class="gate__rail gate__rail--top"></span>
+              <span class="gate__rail gate__rail--bottom"></span>
+              <span class="gate__scan"></span>
+            </div>
+
+            <article class="ticket" id="ticket" aria-label="Milepost coach ticket">
+              <div class="ticket__edge ticket__edge--left" aria-hidden="true"></div>
+              <div class="ticket__edge ticket__edge--right" aria-hidden="true"></div>
+
+              <header class="ticket__header">
+                <div class="ticket__brand">
+                  <span class="ticket__brand-mark" aria-hidden="true">M</span>
+                  <span>
+                    <strong>MILEPOST</strong>
+                    <small>INTERCITY COOPERATIVE</small>
+                  </span>
+                </div>
+                <span class="ticket__class">COACH / 04</span>
+              </header>
+
+              <div class="ticket__route">
+                <div class="ticket__stop">
+                  <span>FROM</span>
+                  <strong>North Quay</strong>
+                </div>
+                <div class="ticket__line" aria-hidden="true">
+                  <span class="ticket__line-base"></span>
+                  <span class="ticket__line-fill" id="route-line"></span>
+                  <span class="ticket__line-dot"></span>
+                </div>
+                <div class="ticket__stop ticket__stop--right">
+                  <span>TO</span>
+                  <strong>Central</strong>
+                </div>
+              </div>
+
+              <div class="ticket__details">
+                <div>
+                  <span>DEPARTURE</span>
+                  <strong>07:40</strong>
+                </div>
+                <div>
+                  <span>SEAT</span>
+                  <strong>12A</strong>
+                </div>
+                <div>
+                  <span>PLATFORM</span>
+                  <strong>03</strong>
+                </div>
+              </div>
+
+              <div class="ticket__monogram" aria-hidden="true">
+                <svg viewBox="0 0 260 150" focusable="false">
+                  <path d="M24 126V24l116 91L256 24v102" />
+                  <path d="M24 24h48M208 24h48" />
+                </svg>
+                <span class="chad chad--one"></span>
+                <span class="chad chad--two"></span>
+                <span class="chad chad--three"></span>
+                <span class="chad chad--four"></span>
+                <span class="chad chad--five"></span>
+              </div>
+
+              <footer class="ticket__footer">
+                <div class="ticket__barcode" aria-hidden="true"></div>
+                <div class="ticket__serial">
+                  <span>MP–004–0712</span>
+                  <small>VALIDATED TRAVEL</small>
+                </div>
+                <span class="ticket__stamp" id="ticket-stamp" aria-hidden="true">
+                  <span>MP</span>
+                  <small>REGISTERED</small>
+                </span>
+              </footer>
+            </article>
+
+            <div class="stage-caption" aria-hidden="true">
+              <span>FEED → REGISTER → LOCK</span>
+              <span>ONE TICKET / ONE ROUTE</span>
+            </div>
+          </div>
+
+          <footer class="stage-footer">
+            <span>Original inline SVG + CSS + JavaScript</span>
+            <span>No external assets</span>
+          </footer>
+        </section>
+
+        <aside class="cue-panel" aria-labelledby="cue-heading">
+          <header class="cue-heading">
+            <div>
+              <p class="kicker">Cue sheet</p>
+              <h2 id="cue-heading">Registration</h2>
+            </div>
+            <span class="cue-heading__code">MP–01</span>
+          </header>
+
+          <section class="timeline-block" aria-labelledby="timeline-heading">
+            <div class="timeline-block__top">
+              <h3 id="timeline-heading">Intro progress</h3>
+              <output id="timecode" for="intro-progress" aria-label="Intro timecode">00.0 / 01.8</output>
+            </div>
+            <progress id="intro-progress" max="100" value="0" aria-label="Intro completion">0%</progress>
+            <div class="timeline-block__meta">
+              <span id="cue-count">Cue 01 / 04</span>
+              <span id="phase-label">Ticket queued</span>
+            </div>
+          </section>
+
+          <ol class="cue-list" aria-label="Intro cues">
+            <li class="cue-item" data-cue="0" data-state="active">
+              <span class="cue-item__number">01</span>
+              <span class="cue-item__copy">
+                <strong>Feed ticket</strong>
+                <small>Enter the registration gate</small>
+              </span>
+              <span class="cue-item__state" aria-hidden="true"></span>
+            </li>
+            <li class="cue-item" data-cue="1" data-state="pending">
+              <span class="cue-item__number">02</span>
+              <span class="cue-item__copy">
+                <strong>Register</strong>
+                <small>Five punches clear the monogram</small>
+              </span>
+              <span class="cue-item__state" aria-hidden="true"></span>
+            </li>
+            <li class="cue-item" data-cue="2" data-state="pending">
+              <span class="cue-item__number">03</span>
+              <span class="cue-item__copy">
+                <strong>Lock route</strong>
+                <small>North Quay to Central</small>
+              </span>
+              <span class="cue-item__state" aria-hidden="true"></span>
+            </li>
+            <li class="cue-item" data-cue="3" data-state="pending">
+              <span class="cue-item__number">04</span>
+              <span class="cue-item__copy">
+                <strong>Hold mark</strong>
+                <small>Registered ticket and final stamp</small>
+              </span>
+              <span class="cue-item__state" aria-hidden="true"></span>
+            </li>
+          </ol>
+
+          <section class="route-card" aria-labelledby="route-heading">
+            <div class="route-card__heading">
+              <h3 id="route-heading">Route record</h3>
+              <span>NQ → C</span>
+            </div>
+            <div class="route-card__stops" aria-hidden="true">
+              <span></span>
+              <i></i>
+              <span></span>
+            </div>
+            <div class="route-card__labels">
+              <span>North Quay</span>
+              <span>Central</span>
+            </div>
+            <p>A fictional intercity service used to demonstrate a compact, self-running brand intro.</p>
+          </section>
+
+          <div class="controls" role="group" aria-label="Intro controls">
+            <button class="button button--primary" id="replay" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="M4.2 7.2A6.4 6.4 0 1 1 3.8 12M4.2 7.2V2.8M4.2 7.2H8.6" />
+              </svg>
+              <span>Replay</span>
+            </button>
+            <button class="button button--secondary" id="skip" type="button">
+              <span>Skip</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="M4 5l7 5-7 5ZM14 5v10" />
+              </svg>
+            </button>
+          </div>
+
+          <p class="control-hint">Skip reveals the final registered ticket. Replay starts a fresh pass.</p>
+          <p class="sr-only" id="intro-status" role="status" aria-live="polite">Ticket queued.</p>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <span>Original motion study · fictional transport brand</span>
+        <span>Reduced motion shows the registered ticket</span>
+      </footer>
+    </div>
+  </body>
+</html>
