@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "components",
+  "slug": "pressmark-seal",
+  "title": "Pressmark — Hold-to-Seal Reading Room Request",
+  "description": "An editorial hold-to-confirm request button for a fictional rare-books reading room: press and hold to fill a vermilion seal ring, release early to cancel, and stamp a numbered request slip.",
+  "i18n": {
+    "zh": {
+      "title": "Pressmark — 古籍阅览室按住盖印按钮",
+      "description": "虚构古籍阅览室的按住盖印调阅请求按钮：按住片刻让朱砂印圈走满，松手即盖下带编号的藏书章，提前松开则取消。"
+    }
+  },
+  "category": "buttons",
+  "style": "editorial",
+  "tags": [
+    "buttons",
+    "hold-to-confirm",
+    "letterpress",
+    "seal",
+    "interaction"
+  ],
+  "createdAt": "2027-01-01",
+  "stack": [
+    "html",
+    "css",
+    "javascript"
+  ],
+  "models": [
+    "StepCode:DeepSeek V4.1 Flash"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}

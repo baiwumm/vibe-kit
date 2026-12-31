@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Pressmark is an editorial hold-to-confirm request button for a fictional rare-books reading room: press and hold to fill a vermilion seal ring, then release to stamp a numbered call slip."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf7ec'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23b23a22' stroke-width='1.5'/%3E%3Cg fill='none' stroke='%231e1a15' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 11.4c-1.8-1.2-4.2-1.6-7-1.4v10.6c2.8-.2 5.2.2 7 1.4 1.8-1.2 4.2-1.6 7-1.4V10c-2.8-.2-5.2.2-7 1.4Z'/%3E%3Cpath d='M16 11.4V22'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <title>Pressmark — Hold-to-Seal Reading Room Request</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="masthead">
+        <div class="wordmark">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 6.2C10.1 4.9 7.5 4.4 4.5 4.6v12.6c3-.2 5.6.3 7.5 1.6 1.9-1.3 4.5-1.8 7.5-1.6V4.6c-3-.2-5.6.3-7.5 1.6Z" />
+            <path d="M12 6.2v12.6" />
+            <path class="wordmark-lines" d="M7.2 8.4c1.3.1 2.4.4 3.2.9M7.2 11.2c1.3.1 2.4.4 3.2.9M16.8 8.4c-1.3.1-2.4.4-3.2.9M16.8 11.2c-1.3.1-2.4.4-3.2.9" />
+          </svg>
+          <span>Pressmark</span>
+        </div>
+        <p class="masthead-room">The Ashby Reading Room · Rare Books &amp; Manuscripts</p>
+        <p class="masthead-slip">Call slip Nº <strong data-slip-label>0417</strong> · Ground floor</p>
+      </header>
+
+      <main class="stage">
+        <section class="editorial" aria-labelledby="page-title">
+          <p class="eyebrow">Hold-to-confirm · Request slip</p>
+          <h1 class="headline" id="page-title">
+            Call up the volume,<br />
+            <em>then seal the slip<span class="headline-dot">.</span></em>
+          </h1>
+          <p class="deck">
+            Rare volumes are fetched by hand. Press and hold the seal until the vermilion ring closes, then
+            release to stamp your request. Lift too soon and the slip stays unsealed.
+          </p>
+
+          <ol class="steps" aria-label="How the seal works">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <div class="step-body">
+                <h2 class="step-title">Press &amp; hold</h2>
+                <p>The ring begins to close in vermilion ink.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <div class="step-body">
+                <h2 class="step-title">Wait for the full circle</h2>
+                <p>At 100% the seal is armed and waits for your release.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <div class="step-body">
+                <h2 class="step-title">Release to stamp</h2>
+                <p>The impression lands and a request number is logged.</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="colophon">
+            <p class="colophon-label">Colophon</p>
+            <p class="colophon-text">
+              A study in deliberate confirmation. Nothing is signed and nothing is sent — the seal only asks
+              for a moment of your attention.
+            </p>
+          </aside>
+        </section>
+
+        <section class="slip-wrap" aria-label="Call slip demonstration">
+          <article class="slip" id="slip" data-state="idle" data-slip-number="417">
+            <header class="slip-head">
+              <div>
+                <p class="slip-overline">The Ashby Reading Room</p>
+                <h2 class="slip-title">Call Slip</h2>
+              </div>
+              <div class="slip-number" aria-label="Slip number">
+                <span class="slip-number-label" aria-hidden="true">Nº</span>
+                <span class="slip-number-value" data-slip-label>0417</span>
+              </div>
+            </header>
+            <div class="slip-rule" aria-hidden="true"></div>
+
+            <dl class="slip-fields">
+              <div class="field field--volume">
+                <dt>Volume</dt>
+                <dd class="volume-title">Tides of the Northumbrian Coast</dd>
+                <dd class="volume-note">Privately printed, Newcastle · 1887 · Two volumes, folded charts</dd>
+              </div>
+              <div class="field">
+                <dt>Pressmark</dt>
+                <dd class="mono">PR–A 417.2</dd>
+              </div>
+              <div class="field">
+                <dt>Reader</dt>
+                <dd>E. M. Hartley</dd>
+              </div>
+              <div class="field">
+                <dt>Desk</dt>
+                <dd>North Gallery · 14</dd>
+              </div>
+            </dl>
+
+            <div class="perforation" aria-hidden="true">
+              <span class="perf-notch perf-notch--left"></span>
+              <span class="perf-line"></span>
+              <span class="perf-label">Seal to request</span>
+              <span class="perf-line"></span>
+              <span class="perf-notch perf-notch--right"></span>
+            </div>
+
+            <div class="slip-action">
+              <div class="seal-stage">
+                <button
+                  class="seal-button"
+                  id="seal-button"
+                  type="button"
+                  aria-label="Hold to seal the call slip"
+                  aria-describedby="seal-hint"
+                >
+                  <svg class="seal-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+                    <defs>
+                      <filter id="disc-shadow" x="-45%" y="-45%" width="190%" height="190%">
+                        <feGaussianBlur stdDeviation="7" />
+                      </filter>
+                      <path
+                        id="ring-text-top"
+                        d="M120,120 m-88,0 a88,88 0 0 1 176,0"
+                      />
+                      <path
+                        id="ring-text-bottom"
+                        d="M120,120 m-88,0 a88,88 0 0 0 176,0"
+                      />
+                    </defs>
+                    <circle class="seal-disc-shadow" cx="120" cy="127" r="69" filter="url(#disc-shadow)" />
+                    <circle class="ring-track" cx="120" cy="120" r="104" />
+                    <circle class="ring-progress" id="ring-progress" cx="120" cy="120" r="104" />
+                    <text class="ring-caption">
+                      <textPath href="#ring-text-top" startOffset="50%" text-anchor="middle">THE ASHBY READING ROOM</textPath>
+                    </text>
+                    <text class="ring-caption">
+                      <textPath href="#ring-text-bottom" startOffset="50%" text-anchor="middle">RARE BOOKS &amp; MANUSCRIPTS</textPath>
+                    </text>
+                    <circle class="ring-notch" cx="120" cy="16" r="3" />
+                    <circle class="seal-disc" cx="120" cy="120" r="70" />
+                    <circle class="seal-disc-inner" cx="120" cy="120" r="63" />
+                    <circle class="seal-wash" cx="120" cy="120" r="63" />
+                  </svg>
+                  <span class="seal-face" aria-hidden="true">
+                    <span class="seal-word" id="seal-word">Hold</span>
+                    <span class="seal-sub" id="seal-sub">To seal</span>
+                  </span>
+                </button>
+
+                <svg class="seal-stamp" id="seal-stamp" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+                  <defs>
+                    <filter id="stamp-ink" x="-12%" y="-12%" width="124%" height="124%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="12" result="warp" />
+                      <feDisplacementMap
+                        in="SourceGraphic"
+                        in2="warp"
+                        scale="2.4"
+                        xChannelSelector="R"
+                        yChannelSelector="G"
+                        result="rough"
+                      />
+                      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="5" result="grain" />
+                      <feColorMatrix
+                        in="grain"
+                        type="matrix"
+                        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.5 0 0 0 0.52"
+                        result="grainAlpha"
+                      />
+                      <feComposite in="rough" in2="grainAlpha" operator="in" />
+                    </filter>
+                    <path id="stamp-arc-top" d="M120,120 m-77,0 a77,77 0 0 1 154,0" />
+                    <path id="stamp-arc-bottom" d="M120,120 m-77,0 a77,77 0 0 0 154,0" />
+                  </defs>
+                  <g class="stamp-ink" filter="url(#stamp-ink)">
+                    <circle class="stamp-ring" cx="120" cy="120" r="104" />
+                    <circle class="stamp-ring-inner" cx="120" cy="120" r="90" />
+                    <text class="stamp-text">
+                      <textPath href="#stamp-arc-top" startOffset="50%" text-anchor="middle">THE ASHBY READING ROOM</textPath>
+                    </text>
+                    <text class="stamp-text">
+                      <textPath href="#stamp-arc-bottom" startOffset="50%" text-anchor="middle">REQUEST RECEIVED</textPath>
+                    </text>
+                    <path class="stamp-star" d="M91 105l3-3 3 3-3 3zM143 105l3-3 3 3-3 3z" />
+                    <g class="stamp-book" transform="translate(120 104) scale(2.3) translate(-12 -12)">
+                      <path d="M12 6.2C10.1 4.9 7.5 4.4 4.5 4.6v12.6c3-.2 5.6.3 7.5 1.6 1.9-1.3 4.5-1.8 7.5-1.6V4.6c-3-.2-5.6.3-7.5 1.6Z" />
+                      <path d="M12 6.2v12.6" />
+                      <path class="stamp-book-lines" d="M7.2 8.4c1.3.1 2.4.4 3.2.9M7.2 11.2c1.3.1 2.4.4 3.2.9M16.8 8.4c-1.3.1-2.4.4-3.2.9M16.8 11.2c-1.3.1-2.4.4-3.2.9" />
+                    </g>
+                    <text class="stamp-number" id="stamp-number" x="120" y="162" text-anchor="middle">Nº 0417</text>
+                  </g>
+                </svg>
+              </div>
+
+              <p class="seal-status" id="seal-status" role="status" aria-live="polite">
+                Press and hold until the ring closes, then release.
+              </p>
+              <p class="seal-hint" id="seal-hint">Hold Space or Enter · Esc cancels</p>
+              <button class="fresh-button" id="fresh-button" type="button" hidden>
+                Prepare a fresh slip <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <footer class="slip-foot">
+              <span>Reading room only</span>
+              <span>Return by 16:30</span>
+            </footer>
+          </article>
+          <p class="figure-caption">Fig. 1 — Call slip and seal button · hold 1.2 s, release to stamp</p>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span>Pressmark — a fictional reading room</span>
+        <span>Component study · Buttons / Editorial</span>
+        <span>MMXXVII</span>
+      </footer>
+    </div>
+  </body>
+</html>
