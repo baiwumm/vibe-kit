@@ -36,11 +36,13 @@ Rules:
 
 ## 4. Typography
 
-No web fonts are loaded. The stack intentionally prefers locally installed families with predictable fallbacks.
+Three SIL Open Font License 1.1 families are self-hosted in `fonts/` so the rack reads with the same letterforms on every operating system and never depends on locally installed fonts.
 
-- **Display:** `'Arial Narrow', 'Liberation Sans Narrow', 'Helvetica Neue', Arial, sans-serif`.
-- **Body:** `'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif`.
-- **Instrument:** `'SFMono-Regular', Consolas, 'Liberation Mono', monospace`.
+- **Display:** `'Patchbay Display', 'Arial Narrow', sans-serif` — self-hosted Archivo Variable with `font-stretch: 80%` (80% width axis) for condensed silkscreen presence without losing lowercase clarity.
+- **Body:** `'Patchbay Body', 'Helvetica Neue', Arial, sans-serif` — self-hosted Inter Variable covering weights 400–600+ with tabular-friendly proportions.
+- **Instrument:** `'Patchbay Mono', 'SFMono-Regular', Consolas, monospace` — self-hosted IBM Plex Mono in weights 400, 500, and 600, including its symbol subset for arrows (`→`) and infinity (`∞`).
+
+All `@font-face` rules use `font-display: block` with `unicode-range` subsetting, and the two variable font files (`archivo-latin-standard-normal.woff2` and `inter-latin-wght-normal.woff2`) are preloaded in `index.html`. No remote font requests are made. License texts live alongside the font files as `fonts/OFL-Archivo.txt`, `fonts/OFL-Inter.txt`, and `fonts/OFL-IBMPlexMono.txt`.
 
 | Role | Size | Weight | Tracking | Line height | Use |
 | --- | --- | --- | --- | --- | --- |
@@ -132,7 +134,7 @@ The motion specimen runs once on activation and reports a settled state. `prefer
 
 ## 11. Acceptance checklist
 
-- The item is static HTML/CSS/JS with no dependencies, external assets, or network requests.
+- The item is static HTML/CSS/JS with no runtime dependencies, external assets, or external network requests; all fonts are bundled locally in `fonts/`.
 - Palette, type, routing, controls, and motion specimens are all present.
 - The route and composer state are reflected in URL query parameters.
 - Swatches, radios, presets, range, switch, and motion controls are keyboard operable.

@@ -1,19 +1,20 @@
 # Build brief — Patchbay Signal Routing Specimen and Token Package
 
-Build an original static design-system specimen for modular signal routing, delivered as HTML, CSS, and JavaScript with no dependencies, external assets, or network requests.
+Build an original static design-system specimen for modular signal routing, delivered as HTML, CSS, and JavaScript with no runtime dependencies, external assets, or external network requests (typefaces are self-hosted locally in `fonts/`).
 
 ## Deliverables
 
-Create `meta.json`, `README.md`, `prompt.md`, `DESIGN.md`, `tokens.json`, `index.html`, `styles.css`, and `app.js` for the `patchbay` style item. Do not create or hand-edit the preview image; the repository screenshot workflow owns that artifact.
+Create `meta.json`, `README.md`, `prompt.md`, `DESIGN.md`, `CREDITS.md`, `tokens.json`, `index.html`, `styles.css`, `app.js`, and a self-contained `fonts/` directory (with `.woff2` files and OFL license texts) for the `patchbay` style item. Do not create or hand-edit the preview image; the repository screenshot workflow owns that artifact.
 
 `DESIGN.md` must be substantive and original, documenting every token color value, typography roles, spacing, shape, layout, component states, motion, accessibility, and token mapping. `tokens.json` must use DTCG-shaped leaves with `$value`, a color group with `$type: "color"`, and only standard token keys.
 
 ## Visual system
 
 - Palette: rack `#1D2025`, panel `#D5D1C5`, chalk `#F7F3E9`, live `#C64232`, return `#1E776E`, brass `#C59A45`.
-- Display: Arial Narrow / Liberation Sans Narrow / Helvetica Neue / Arial.
-- Body: Segoe UI Variable Text / Segoe UI / Helvetica Neue / Arial.
-- Instrument: SFMono-Regular / Consolas / Liberation Mono.
+- Self-hosted OFL fonts in `fonts/` loaded via `@font-face` with `font-display: block` and relative `./fonts/` URLs (no external font requests), preloading the two variable font files (`archivo-latin-standard-normal.woff2` and `inter-latin-wght-normal.woff2`).
+- Display: Archivo Variable (`'Patchbay Display'`) with `font-stretch: 80%` for condensed silkscreen headings, falling back to `'Arial Narrow', sans-serif`.
+- Body: Inter Variable (`'Patchbay Body'`) covering weights 400–600, falling back to `'Helvetica Neue', Arial, sans-serif`.
+- Instrument: IBM Plex Mono (`'Patchbay Mono'`) in weights 400, 500, and 600 with latin + symbol subsets so arrows and math symbols also render from the bundled font.
 - Use matte panels, `4px` panel radii, circular ports, `1px` and `2px` structure, a 24px routing grid, and no decorative gradients or glass effects.
 - Desktop uses a two-column hero and routing layout; tablet and mobile collapse to a single reading column with no horizontal overflow.
 
@@ -36,7 +37,7 @@ Create `meta.json`, `README.md`, `prompt.md`, `DESIGN.md`, `tokens.json`, `index
 - Animate transform and opacity only; never animate layout properties.
 - Disable travel and smooth scrolling under `prefers-reduced-motion: reduce` while preserving final states and text feedback.
 - Use one `h1`, ordered headings, semantic landmarks, a skip link, and `scroll-margin-top` for anchored sections.
-- Do not perform per-frame layout reads or make network requests.
+- Do not perform per-frame layout reads or make external network requests; all fonts and assets are local to the item folder.
 
 ## Acceptance criteria
 
