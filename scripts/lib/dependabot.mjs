@@ -3,16 +3,16 @@ import path from 'node:path';
 
 import { ITEM_TYPES } from './constants.mjs';
 
-// Dependabot does not support wildcard `directory` values, so every project item's folder
-// must be listed explicitly. `npm run sync` regenerates this file from the item scan and
-// `npm run validate` fails when it drifts.
+// Dependabot supports multiple `directories` and `group-by: dependency-name`, so all
+// project item folders share one npm update block. `npm run sync` regenerates the directory
+// list from the item scan and `npm run validate` fails when it drifts.
 
 const PREAMBLE = `version: 2
 
 updates:
   # Root tooling (playwright-core for screenshots) and GitHub Actions are fixed entries below.
-  # Project items (folders with a package.json under collections/<type>/<slug>/) are appended
-  # by \`npm run sync\`; do not add or edit those blocks by hand.
+  # Project item directories (folders with a package.json under collections/<type>/<slug>/)
+  # are generated into one npm update block by \`npm run sync\`; do not edit it by hand.
 
   - package-ecosystem: npm
     directory: /
@@ -49,26 +49,30 @@ updates:
           - patch
 `;
 
-function projectBlock(item) {
-  const directory = `/collections/${item.type}/${item.slug}`;
+function projectsBlock(projects) {
+  if (projects.length === 0) return '';
+
+  const directories = projects
+    .map((item) => `      - /collections/${item.type}/${item.slug}`)
+    .join('\n');
+
   return `
-  # ${item.type}/${item.slug}: monthly grouped minor/patch updates (staggered from weekly root tooling
-  # so 14+ project directories do not all open PRs and queue on branch protection in one morning).
+  # Project items share one npm entry so Dependabot opens one PR per dependency across all
+  # project folders instead of one PR per item directory.
   - package-ecosystem: npm
-    directory: ${directory}
+    directories:
+${directories}
     schedule:
       interval: monthly
       time: "09:00"
       timezone: Asia/Shanghai
-    open-pull-requests-limit: 2
+    open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(deps)"
     groups:
-      item-minor-patch:
+      item-dependencies:
         applies-to: version-updates
-        update-types:
-          - minor
-          - patch
+        group-by: dependency-name
 `;
 }
 
@@ -83,8 +87,7 @@ function sortItems(items) {
 
 export function renderDependabot(items) {
   const projects = sortItems(items.filter((item) => item.hasPackageJson !== false));
-  const blocks = projects.map(projectBlock).join('');
-  return `${PREAMBLE}${blocks}`;
+  return `${PREAMBLE}${projectsBlock(projects)}`;
 }
 
 export function syncDependabot({ repoRoot, items }) {

@@ -56,7 +56,7 @@ Bring one of two things: a complete brief, or a coarse directive. With a coarse 
 1. Branch: `git switch -c <type>/<slug>` (for example `git switch -c motion/liquid-ripple`).
 2. Folder: `collections/<type>/<slug>/` — never create new type folders at the repository root. Run `npm run add -- <type>/<slug>` for the guided pipeline, or scaffold by hand. If the brief or prompt does not name a `type` or `category`, apply the classification rules in `docs/workflow.md` §1 and ask the requester when still ambiguous — never rely on the CLI defaults.
 3. Required files: `meta.json` (`"$schema": "../../../schema/template.schema.json"`, `type` matching folder, `style`, `category` for non-styles), `README.md`, `prompt.md`, source, and `preview.<ext>`. For `styles` also include an original `DESIGN.md` and `tokens.json`.
-4. Run `npm run sync` to update README showcase counts and `.github/dependabot.yml` (auto-generated per project item folder since Dependabot has no wildcard directory support).
+4. Run `npm run sync` to update README showcase counts and `.github/dependabot.yml` (the project directory list is generated automatically and grouped by dependency name across directories).
 5. Build and capture preview:
 
    ```bash
