@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Lowwater Ferry — Tide Window Picker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to ferry picker</a>
+
+    <main class="stage" id="main-content">
+      <header class="masthead">
+        <div class="brand" translate="no">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false">
+              <path d="M6 25h28l-5 7H11z" fill="currentColor"/>
+              <path d="M12 25V13h16v12M16 13V8h8v5" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M4 35c4-3 8 3 12 0s8 3 12 0 6 2 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>Lowwater Ferry</span>
+        </div>
+        <div class="masthead__meta">
+          <span>North Quay ↔ Alder Island</span>
+          <span>Winter timetable</span>
+          <span>31 December</span>
+        </div>
+      </header>
+
+      <section class="booking" aria-labelledby="booking-title">
+        <div class="booking__intro">
+          <p class="route-label">Crossing desk / Tide windows</p>
+          <h1 id="booking-title">Choose your crossing.</h1>
+          <p class="intro-copy">
+            Six departures share one falling tide. Pick a window to see the water depth,
+            crossing time, and whether the ferry can carry you across.
+          </p>
+
+          <ul class="legend" aria-label="Availability key">
+            <li><span class="legend__dot" data-state="available" aria-hidden="true"></span>Available</li>
+            <li><span class="legend__dot" data-state="limited" aria-hidden="true"></span>Limited</li>
+            <li><span class="legend__dot" data-state="unavailable" aria-hidden="true"></span>Closed</li>
+          </ul>
+
+          <div class="route-note">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <path d="M8 31c5-5 9 5 14 0s9 5 14 0M8 38c5-5 9 5 14 0s9 5 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M24 7v16m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p><strong>Today’s tide is falling.</strong> The 09:40 window is closed; later crossings have deeper water.</p>
+          </div>
+        </div>
+
+        <form class="ticket" id="ferryForm" data-state="available">
+          <div class="ticket__top">
+            <div>
+              <p class="ticket__route">North Quay → Alder Island</p>
+              <h2>Departure window</h2>
+            </div>
+            <span class="ticket__badge" id="ticketBadge" data-state="available">Available</span>
+          </div>
+
+          <fieldset class="window-fieldset">
+            <legend class="visually-hidden">Choose a departure window</legend>
+            <p class="field-help" id="windowHelp">Drag the ferry token, use the arrow keys, or choose a time below.</p>
+
+            <div class="window-selector" id="windowSelector" data-state="available">
+              <div class="tide-chart" aria-hidden="true">
+                <svg viewBox="0 0 1000 250" preserveAspectRatio="none" focusable="false">
+                  <defs>
+                    <linearGradient id="tideFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#315f63" stop-opacity=".24"/>
+                      <stop offset="100%" stop-color="#315f63" stop-opacity=".02"/>
+                    </linearGradient>
+                  </defs>
+                  <g class="chart-grid">
+                    <path d="M0 54h1000M0 108h1000M0 162h1000M0 216h1000"/>
+                  </g>
+                  <path class="tide-area" d="M0 105C105 96 142 148 250 142S392 76 500 88s148 70 250 58 164-42 250-30v134H0Z" fill="url(#tideFill)"/>
+                  <path class="tide-line" d="M0 105C105 96 142 148 250 142S392 76 500 88s148 70 250 58 164-42 250-30" fill="none" stroke="#315f63" stroke-width="4" vector-effect="non-scaling-stroke"/>
+                  <g class="tide-markers">
+                    <g data-marker="0" data-state="available"><path d="M83.33 52v158"/><circle cx="83.33" cy="142" r="7"/></g>
+                    <g data-marker="1" data-state="limited"><path d="M250 52v158"/><circle cx="250" cy="124" r="7"/></g>
+                    <g data-marker="2" data-state="unavailable"><path d="M416.67 52v158"/><circle cx="416.67" cy="92" r="7"/></g>
+                    <g data-marker="3" data-state="available"><path d="M583.33 52v158"/><circle cx="583.33" cy="105" r="7"/></g>
+                    <g data-marker="4" data-state="limited"><path d="M750 52v158"/><circle cx="750" cy="128" r="7"/></g>
+                    <g data-marker="5" data-state="available"><path d="M916.67 52v158"/><circle cx="916.67" cy="142" r="7"/></g>
+                  </g>
+                </svg>
+                <span class="ferry-token">
+                  <svg viewBox="0 0 48 48" focusable="false">
+                    <path d="M8 29h32l-5 8H13z" fill="currentColor"/>
+                    <path d="M14 29V16h20v13M18 16V10h12v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="M6 41c5-3 9 3 14 0s9 3 14 0 6 2 8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+
+              <input
+                class="window-range"
+                id="departureWindow"
+                name="departureWindow"
+                type="range"
+                min="0"
+                max="5"
+                step="1"
+                value="3"
+                autocomplete="off"
+                aria-label="Departure window"
+                aria-describedby="windowHelp windowStatus"
+                aria-valuetext="12:20, Midday link, available, 2.8 metres"
+              >
+            </div>
+
+            <div class="window-options" role="group" aria-label="Departure windows">
+              <button class="window-option" type="button" data-index="0" data-state="available" aria-pressed="false" aria-label="06:40, First bell, available">
+                <span class="window-option__time">06:40</span>
+                <span class="window-option__name">First bell</span>
+              </button>
+              <button class="window-option" type="button" data-index="1" data-state="limited" aria-pressed="false" aria-label="08:10, Morning run, limited">
+                <span class="window-option__time">08:10</span>
+                <span class="window-option__name">Morning run</span>
+              </button>
+              <button class="window-option" type="button" data-index="2" data-state="unavailable" aria-pressed="false" aria-label="09:40, Market bell, closed">
+                <span class="window-option__time">09:40</span>
+                <span class="window-option__name">Market bell</span>
+              </button>
+              <button class="window-option" type="button" data-index="3" data-state="available" aria-pressed="true" aria-label="12:20, Midday link, available">
+                <span class="window-option__time">12:20</span>
+                <span class="window-option__name">Midday link</span>
+              </button>
+              <button class="window-option" type="button" data-index="4" data-state="limited" aria-pressed="false" aria-label="15:50, School crossing, limited">
+                <span class="window-option__time">15:50</span>
+                <span class="window-option__name">School crossing</span>
+              </button>
+              <button class="window-option" type="button" data-index="5" data-state="available" aria-pressed="false" aria-label="18:30, Last light, available">
+                <span class="window-option__time">18:30</span>
+                <span class="window-option__name">Last light</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <section class="selection-summary" aria-labelledby="selection-title">
+            <div class="selection-summary__time">
+              <h3 id="selection-title">Selected crossing</h3>
+              <strong id="selectedTime">12:20</strong>
+              <span id="selectedName">Midday link</span>
+            </div>
+            <dl class="selection-facts">
+              <div>
+                <dt>Water depth</dt>
+                <dd id="selectedDepth">2.8 m</dd>
+              </div>
+              <div>
+                <dt>Crossing</dt>
+                <dd id="selectedDuration">18 min</dd>
+              </div>
+              <div>
+                <dt>Availability</dt>
+                <dd id="selectedAvailability">Available</dd>
+              </div>
+            </dl>
+          </section>
+
+          <p class="window-note" id="selectedNote">Direct to the north quay.</p>
+          <p class="form-error" id="windowError" role="alert" tabindex="-1" hidden></p>
+
+          <div class="ticket__actions">
+            <button class="primary-action" id="confirmButton" type="submit">Hold this crossing</button>
+            <button class="secondary-action" id="resetButton" type="button" hidden>Choose another window</button>
+          </div>
+          <p class="privacy-note">This is a local demonstration. No booking is sent.</p>
+          <p class="status-message" id="windowStatus" role="status" aria-live="polite">12:20 selected. Available.</p>
+
+          <section class="receipt" id="receipt" aria-labelledby="receiptTitle" hidden>
+            <span class="receipt__stamp" aria-hidden="true">Held</span>
+            <div>
+              <h3 id="receiptTitle" tabindex="-1">Crossing held locally</h3>
+              <p>Your place is noted in this demo only. Nothing was sent to the ferry cooperative.</p>
+              <dl class="receipt__facts">
+                <div><dt>Window</dt><dd id="receiptWindow">12:20 · Midday link</dd></div>
+                <div><dt>Reference</dt><dd id="receiptReference">LW-1220-04</dd></div>
+                <div><dt>Depth</dt><dd id="receiptDepth">2.8 m</dd></div>
+              </dl>
+            </div>
+          </section>
+        </form>
+      </section>
+
+      <footer class="stage-footer">
+        <span>Lowwater Ferry Cooperative</span>
+        <span>Fictional service · Static component study</span>
+      </footer>
+
+      <noscript>
+        <p class="noscript-note">JavaScript is required to change the simulated departure window. The default 12:20 crossing details remain visible.</p>
+      </noscript>
+    </main>
+  </body>
+</html>

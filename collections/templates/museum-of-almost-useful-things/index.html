@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4efe4" />
+    <meta
+      name="description"
+      content="A playful five-slide exhibition pitch for the fictional Museum of Almost Useful Things."
+    />
+    <title>Museum of Almost Useful Things — Exhibition Pitch</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3c742'/%3E%3Cpath d='M14 22h36v8a18 18 0 0 1-36 0z' fill='%23fffdf7' stroke='%23171713' stroke-width='4'/%3E%3Cpath d='M50 25h5a7 7 0 0 1 0 14h-5M22 12c-4 4 4 5 0 9M34 12c-4 4 4 5 0 9' fill='none' stroke='%23171713' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#deck">Skip to presentation</a>
+
+    <div class="app">
+      <header class="topbar">
+        <a class="brand" href="#cover" aria-label="Museum of Almost Useful Things, go to cover">
+          <span class="brand__seal" aria-hidden="true">M</span>
+          <span class="brand__text">
+            <strong>Museum of Almost Useful Things</strong>
+            <span>Travelling exhibition · 2027</span>
+          </span>
+        </a>
+
+        <div class="topbar__actions">
+          <button class="button button--small" id="index-button" type="button" aria-haspopup="dialog">
+            Index
+          </button>
+          <button class="button button--small button--accent" id="run-button" type="button">
+            <span class="run-button__long">Run exhibition</span>
+            <span class="run-button__short">Run</span>
+          </button>
+          <div class="nav-group" aria-label="Slide navigation">
+            <button class="icon-button" id="previous-button" type="button" aria-label="Previous slide" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+            </button>
+            <button class="icon-button" id="next-button" type="button" aria-label="Next slide">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="viewer" id="deck" aria-label="Museum exhibition pitch">
+        <div
+          class="stage"
+          id="stage"
+          aria-roledescription="carousel"
+          aria-label="Five exhibition pitch slides"
+        >
+          <section
+            class="slide slide--cover"
+            id="cover"
+            data-title="A museum for inventions that tried their best"
+            aria-roledescription="slide"
+            aria-label="1 of 5: A museum for inventions that tried their best"
+            tabindex="-1"
+          >
+            <div class="cover__copy">
+              <p class="kicker">Exhibition proposal · Season 2027</p>
+              <h1>
+                <span class="title-line">Museum of</span>
+                <span class="title-line ink-block">Almost</span>
+                <span class="title-line ink-block">Useful</span>
+                <span class="title-line outline-word">Things</span>
+              </h1>
+              <p class="cover__lede">
+                A hands-on collection of inventions that were nearly right, boldly odd, and unexpectedly
+                brilliant.
+              </p>
+              <div class="cover__meta" aria-label="Exhibition facts">
+                <span><strong>05</strong> galleries</span>
+                <span><strong>18</strong> objects</span>
+                <span><strong>01</strong> patient inventor</span>
+              </div>
+              <button class="button button--primary" type="button" data-go="1">
+                Start the tour
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+              </button>
+            </div>
+
+            <div class="cover__art-wrap">
+              <span class="sticker sticker--top" aria-hidden="true">Now showing!</span>
+              <svg
+                class="cover__art"
+                viewBox="0 0 520 480"
+                role="img"
+                aria-labelledby="cover-art-title cover-art-desc"
+              >
+                <title id="cover-art-title">Three almost useful inventions</title>
+                <desc id="cover-art-desc">
+                  A winged self-warming teacup, a two-left-hands umbrella, and a plant-watering alarm clock
+                  connected by a dotted inventor’s route.
+                </desc>
+                <defs>
+                  <pattern id="museum-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <circle cx="3" cy="3" r="2.4" fill="#171713" />
+                  </pattern>
+                </defs>
+                <rect x="18" y="18" width="484" height="444" rx="28" fill="#fffdf7" stroke="#171713" stroke-width="4" />
+                <path d="M28 362h464v71a28 28 0 0 1-28 28H56a28 28 0 0 1-28-28z" fill="url(#museum-dots)" opacity=".14" />
+                <line x1="44" y1="362" x2="476" y2="362" stroke="#171713" stroke-width="2" stroke-dasharray="4 9" />
+                <path
+                  d="M104 244C138 302 214 304 262 264s94 42 154 -10"
+                  fill="none"
+                  stroke="#171713"
+                  stroke-width="3.5"
+                  stroke-dasharray="3 12"
+                  stroke-linecap="round"
+                />
+
+                <g transform="translate(98 186) scale(0.74) rotate(-5) translate(-101 -76)" stroke="#171713" stroke-width="5.2" stroke-linejoin="round">
+                  <path d="M29 65h126v35a63 63 0 0 1-126 0z" fill="#fffdf7" />
+                  <path d="M155 76h16a27 27 0 0 1 0 54h-16" fill="none" />
+                  <path d="M29 84h126" fill="none" />
+                  <path d="M52 65C23 42 5 61 20 82c9 12 24 13 36 5" fill="#f3a7b5" />
+                  <path d="M132 65c29-23 47-4 32 17-9 12-24 13-36 5" fill="#f3a7b5" />
+                  <path d="M64 43c-13-13 12-17 0-31M99 43c-13-13 12-17 0-31" fill="none" stroke-linecap="round" />
+                  <circle cx="91" cy="98" r="16" fill="#f3c742" />
+                  <path d="m85 98 4 4 9-10" fill="none" stroke-width="3" />
+                </g>
+
+                <g transform="translate(262 180) scale(0.76) rotate(7) translate(-92 -106)" stroke="#171713" stroke-width="5" stroke-linejoin="round">
+                  <path d="M12 94a80 80 0 0 1 160 0z" fill="#2f6fed" />
+                  <path d="M92 14v153c0 25-34 25-34 0" fill="none" stroke-linecap="round" />
+                  <path d="M92 14c-25 0-40 20-40 44M92 14c25 0 40 20 40 44" fill="none" />
+                  <path d="M58 167c-14 4-22 14-22 25 0 14 14 20 27 13" fill="#f3c742" />
+                  <path d="M126 167c14 4 22 14 22 25 0 14-14 20-27 13" fill="#f3c742" />
+                  <path d="M92 15v-9" stroke-linecap="round" />
+                </g>
+
+                <g transform="translate(418 188) scale(0.78) rotate(4) translate(-104 -114)" stroke="#171713" stroke-width="5.1" stroke-linejoin="round">
+                  <path d="M43 55a62 62 0 1 1 124 0" fill="#f3c742" />
+                  <circle cx="105" cy="105" r="62" fill="#fffdf7" />
+                  <circle cx="105" cy="105" r="49" fill="#9ed6b4" />
+                  <path d="M105 72v34l24 15" fill="none" stroke-linecap="round" />
+                  <path d="M44 47 25 29l3 33 19 9M166 47l19-18-3 33-19 9" fill="#2f6fed" />
+                  <path d="M72 168h66l-9 19H81z" fill="#171713" />
+                  <path d="M105 168v-35" fill="none" />
+                  <path d="M105 143c-30 0-42-19-39-35 25-2 39 13 39 35ZM105 132c28 0 41-18 38-34-24-2-38 12-38 34Z" fill="#4f8f5f" />
+                </g>
+
+                <g font-family="Arial, Helvetica, sans-serif" font-weight="800" fill="#171713" text-anchor="middle">
+                  <text x="104" y="398" font-size="15" letter-spacing="2">FIG. 01</text>
+                  <text x="104" y="424" font-size="13">WINGED CUP</text>
+                  <text x="260" y="398" font-size="15" letter-spacing="2">FIG. 02</text>
+                  <text x="260" y="424" font-size="13">LEFT-HAND UMBRELLA</text>
+                  <text x="416" y="398" font-size="15" letter-spacing="2">FIG. 03</text>
+                  <text x="416" y="424" font-size="13">ALARM CLOCK</text>
+                </g>
+              </svg>
+              <span class="sticker sticker--bottom" aria-hidden="true">99% earnest</span>
+            </div>
+          </section>
+
+          <section
+            class="slide slide--exhibits"
+            id="exhibits"
+            data-title="Three flagship objects"
+            aria-roledescription="slide"
+            aria-label="2 of 5: Three flagship objects"
+            tabindex="-1"
+            hidden
+          >
+            <header class="slide__header">
+              <div>
+                <p class="kicker">Gallery 01 · Flagship objects</p>
+                <h2>Three objects.<br /><span class="marker">Almost useful.</span></h2>
+              </div>
+              <p class="slide__intro">
+                Each invention solves a problem that may not have existed. Select an object to open its field
+                note.
+              </p>
+            </header>
+
+            <div class="exhibit-grid" aria-label="Choose a flagship object">
+              <button class="exhibit-card exhibit-card--cup" type="button" data-exhibit="cup" aria-pressed="true">
+                <span class="exhibit-card__number">Object 01</span>
+                <svg viewBox="0 0 180 130" aria-hidden="true">
+                  <path d="M38 48h104v30a52 52 0 0 1-104 0z" fill="#fffdf7" stroke="#171713" stroke-width="4" />
+                  <path d="M142 58h12a22 22 0 0 1 0 44h-12" fill="none" stroke="#171713" stroke-width="4" />
+                  <path d="M55 48C30 28 14 43 27 62c7 10 18 11 28 5M125 48c25-20 41-5 28 14-7 10-18 11-28 5" fill="#f3a7b5" stroke="#171713" stroke-width="4" />
+                  <path d="M70 30c-10-9 9-13 0-22M103 30c-10-9 9-13 0-22" fill="none" stroke="#171713" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="90" cy="78" r="15" fill="#f3c742" stroke="#171713" stroke-width="3" />
+                </svg>
+                <span class="exhibit-card__name">The self-warming teacup</span>
+                <span class="exhibit-card__desc">Keeps tea warm by remembering how nice it was.</span>
+                <span class="exhibit-card__rating" aria-label="Almost usefulness: four out of five">★★★★☆</span>
+              </button>
+
+              <button class="exhibit-card exhibit-card--umbrella" type="button" data-exhibit="umbrella" aria-pressed="false">
+                <span class="exhibit-card__number">Object 02</span>
+                <svg viewBox="0 0 180 130" aria-hidden="true">
+                  <path d="M18 61a72 72 0 0 1 144 0z" fill="#2f6fed" stroke="#171713" stroke-width="4" />
+                  <path d="M90 12v94c0 21-28 21-28 0" fill="none" stroke="#171713" stroke-width="4" stroke-linecap="round" />
+                  <path d="M90 12c-22 0-36 17-36 39M90 12c22 0 36 17 36 39" fill="none" stroke="#171713" stroke-width="4" />
+                  <path d="M62 106c-11 3-17 11-17 19 0 11 11 16 21 10M118 106c11 3 17 11 17 19 0 11-11 16-21 10" fill="#f3c742" stroke="#171713" stroke-width="4" />
+                </svg>
+                <span class="exhibit-card__name">The two-left-hands umbrella</span>
+                <span class="exhibit-card__desc">Perfect for right-handed people who insist on doing it differently.</span>
+                <span class="exhibit-card__rating" aria-label="Almost usefulness: three out of five">★★★☆☆</span>
+              </button>
+
+              <button class="exhibit-card exhibit-card--clock" type="button" data-exhibit="clock" aria-pressed="false">
+                <span class="exhibit-card__number">Object 03</span>
+                <svg viewBox="0 0 180 130" aria-hidden="true">
+                  <circle cx="90" cy="67" r="49" fill="#fffdf7" stroke="#171713" stroke-width="4" />
+                  <circle cx="90" cy="67" r="38" fill="#9ed6b4" stroke="#171713" stroke-width="3" />
+                  <path d="M90 43v25l19 12" fill="none" stroke="#171713" stroke-width="4" stroke-linecap="round" />
+                  <path d="m47 35-16-15 2 26 15 7M133 35l16-15-2 26-15 7" fill="#2f6fed" stroke="#171713" stroke-width="4" />
+                  <path d="M90 116V92" stroke="#171713" stroke-width="4" />
+                  <path d="M90 101c-20 0-29-13-27-24 17-1 27 9 27 24ZM90 94c19 0 28-12 26-23-16-1-26 8-26 23Z" fill="#4f8f5f" stroke="#171713" stroke-width="3" />
+                </svg>
+                <span class="exhibit-card__name">The plant-watering alarm clock</span>
+                <span class="exhibit-card__desc">Wakes the plant before it wakes you. Usually.</span>
+                <span class="exhibit-card__rating" aria-label="Almost usefulness: five out of five">★★★★★</span>
+              </button>
+            </div>
+
+            <div class="field-note" aria-live="polite" aria-atomic="true">
+              <span class="field-note__label">Field note</span>
+              <strong id="exhibit-name">The self-warming teacup</strong>
+              <p id="exhibit-copy">A ceramic cup with a tiny copper coil and an exaggerated sense of hospitality.</p>
+              <span class="field-note__stat" id="exhibit-stat">Tested 412 cups · 0 complaints</span>
+            </div>
+          </section>
+
+          <section
+            class="slide slide--hall"
+            id="hall"
+            data-title="The Demonstration Hall"
+            aria-roledescription="slide"
+            aria-label="3 of 5: The Demonstration Hall"
+            tabindex="-1"
+            hidden
+          >
+            <header class="slide__header">
+              <div>
+                <p class="kicker">Gallery 02 · Visitor journey</p>
+                <h2>The Demonstration<br /><span class="marker">Hall.</span></h2>
+              </div>
+              <p class="slide__intro">
+                A loose route, not a queue. Choose a room to see what visitors can touch, test, and take home.
+              </p>
+            </header>
+
+            <div class="hall-layout">
+              <div class="floorplan" aria-label="Demonstration Hall floor plan">
+                <svg class="floorplan__route" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M74 292h130V160h156v132h164V70" fill="none" stroke="#171713" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" />
+                </svg>
+                <button class="zone zone--entry" type="button" data-zone="entry" aria-pressed="false">
+                  <span>01</span><strong>Entrance</strong><small>Begin here</small>
+                </button>
+                <button class="zone zone--cup" type="button" data-zone="cup" aria-pressed="true">
+                  <span>02</span><strong>Cup Library</strong><small>Warmth trials</small>
+                </button>
+                <button class="zone zone--umbrella" type="button" data-zone="umbrella" aria-pressed="false">
+                  <span>03</span><strong>Weather Room</strong><small>Indoor rain</small>
+                </button>
+                <button class="zone zone--clock" type="button" data-zone="clock" aria-pressed="false">
+                  <span>04</span><strong>Clock Garden</strong><small>Plant pacing</small>
+                </button>
+                <button class="zone zone--shop" type="button" data-zone="shop" aria-pressed="false">
+                  <span>05</span><strong>Gift Shop</strong><small>Useful-ish gifts</small>
+                </button>
+              </div>
+
+              <aside class="room-card" aria-live="polite" aria-atomic="true">
+                <p class="kicker">Selected room</p>
+                <h3 id="room-name">Cup Library</h3>
+                <p id="room-copy">Twelve visitors at a time compare cup warmth, saucer acoustics, and the social cost of over-engineering tea.</p>
+                <dl class="room-facts">
+                  <div><dt>Time</dt><dd id="room-time">6 minutes</dd></div>
+                  <div><dt>Format</dt><dd id="room-format">Hands-on trial</dd></div>
+                  <div><dt>Capacity</dt><dd id="room-capacity">12 visitors</dd></div>
+                </dl>
+                <span class="room-card__note" id="room-note">No tea is spilled. The mop is decorative.</span>
+              </aside>
+            </div>
+          </section>
+
+          <section
+            class="slide slide--support"
+            id="support"
+            data-title="Adopt an almost useful invention"
+            aria-roledescription="slide"
+            aria-label="4 of 5: Adopt an almost useful invention"
+            tabindex="-1"
+            hidden
+          >
+            <header class="slide__header">
+              <div>
+                <p class="kicker">Gallery 03 · Partnerships</p>
+                <h2>Adopt an almost<br /><span class="marker">useful invention.</span></h2>
+              </div>
+              <p class="slide__intro">
+                Sponsorship keeps the experiments running. School kits put the same gloriously uncertain process
+                into classrooms.
+              </p>
+            </header>
+
+            <div class="support-layout">
+              <div class="sponsor-list" aria-label="Partnership options">
+                <article class="sponsor-card sponsor-card--yellow">
+                  <span class="sponsor-card__index">01</span>
+                  <h3>Kettle Circle</h3>
+                  <p>Underwrite one object, one label, and one very polite malfunction.</p>
+                  <strong>£2,500 / season</strong>
+                </article>
+                <article class="sponsor-card sponsor-card--pink">
+                  <span class="sponsor-card__index">02</span>
+                  <h3>Classroom Cabinet</h3>
+                  <p>A reusable box of safe prototypes, prompt cards, and “try again” stamps.</p>
+                  <strong>£180 / kit</strong>
+                </article>
+                <article class="sponsor-card sponsor-card--mint">
+                  <span class="sponsor-card__index">03</span>
+                  <h3>Night Shift</h3>
+                  <p>Host the opening evening with live demonstrations and suspicious canapés.</p>
+                  <strong>By arrangement</strong>
+                </article>
+              </div>
+
+              <form class="visit-form" id="visit-form">
+                <p class="kicker">Opening-night planner</p>
+                <h3>Build your demo visit</h3>
+                <p class="visit-form__hint">A local planning tool only. Nothing is sent or stored.</p>
+                <label for="party-size">Party size</label>
+                <select id="party-size" name="party-size">
+                  <option value="1">Just me</option>
+                  <option value="2" selected>2 people</option>
+                  <option value="3">3 people</option>
+                  <option value="4">4 people</option>
+                  <option value="6">6 people</option>
+                </select>
+                <fieldset>
+                  <legend>Preferred demo slot</legend>
+                  <label><input type="radio" name="slot" value="18:45" checked /> 18:45</label>
+                  <label><input type="radio" name="slot" value="19:30" /> 19:30</label>
+                  <label><input type="radio" name="slot" value="20:15" /> 20:15</label>
+                </fieldset>
+                <button class="button button--primary" type="submit">Add to my visit</button>
+                <p class="visit-form__output" id="visit-output" role="status" aria-live="polite">
+                  Choose a slot to preview your visit.
+                </p>
+              </form>
+            </div>
+          </section>
+
+          <section
+            class="slide slide--closing"
+            id="opening-night"
+            data-title="Opening night"
+            aria-roledescription="slide"
+            aria-label="5 of 5: Opening night"
+            tabindex="-1"
+            hidden
+          >
+            <div class="closing__copy">
+              <p class="kicker">Opening night · 14 May 2027 · 18:30</p>
+              <h2>Almost useful.<br /><span>Completely memorable.</span></h2>
+              <p>
+                Bring a curious friend. Leave with a slightly better idea of why the best inventions begin as
+                strange little questions.
+              </p>
+              <div class="closing__actions">
+                <button class="button button--paper" type="button" data-run>Run it again</button>
+                <button class="button button--ghost" type="button" data-go="3">Plan a visit</button>
+              </div>
+            </div>
+
+            <aside class="ticket" aria-label="Your demo visit summary">
+              <span class="ticket__stub">Admit one curious person</span>
+              <p class="kicker">Museum of Almost Useful Things</p>
+              <h3>Demo visit</h3>
+              <p class="ticket__line" id="ticket-summary">2 people · 18:45 · Demonstration Hall</p>
+              <div class="ticket__rule"></div>
+              <dl>
+                <div><dt>Date</dt><dd>14.05.27</dd></div>
+                <div><dt>Door</dt><dd>18:30</dd></div>
+                <div><dt>Hall</dt><dd>Gallery 02</dd></div>
+              </dl>
+              <svg class="ticket__barcode" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0h4v40H0zM9 0h2v40H9zM15 0h7v40h-7zM26 0h3v40h-3zM33 0h2v40h-2zM39 0h9v40h-9zM52 0h3v40h-3zM59 0h6v40h-6zM69 0h2v40h-2zM75 0h4v40h-4zM83 0h8v40h-8zM95 0h2v40h-2zM101 0h5v40h-5zM110 0h3v40h-3zM117 0h8v40h-8zM129 0h2v40h-2zM135 0h6v40h-6zM145 0h3v40h-3zM152 0h2v40h-2zM158 0h9v40h-9zM171 0h4v40h-4zM179 0h2v40h-2zM185 0h7v40h-7zM196 0h3v40h-3zM203 0h2v40h-2zM209 0h5v40h-5zM218 0h3v40h-3zM225 0h8v40h-8zM237 0h3v40h-3z" />
+              </svg>
+              <small>This is a fictional exhibition and a local planner, not a real ticket.</small>
+            </aside>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p class="footer__hint"><kbd>←</kbd><kbd>→</kbd> navigate · <kbd>I</kbd> index · <kbd>R</kbd> run</p>
+        <nav class="progress" aria-label="Choose a slide">
+          <button type="button" data-slide-target="0" aria-label="Go to slide 1: Cover" aria-current="step"></button>
+          <button type="button" data-slide-target="1" aria-label="Go to slide 2: Three flagship objects"></button>
+          <button type="button" data-slide-target="2" aria-label="Go to slide 3: The Demonstration Hall"></button>
+          <button type="button" data-slide-target="3" aria-label="Go to slide 4: Adopt an invention"></button>
+          <button type="button" data-slide-target="4" aria-label="Go to slide 5: Opening night"></button>
+        </nav>
+        <p class="footer__counter" id="slide-counter" aria-hidden="true">01 / 05</p>
+      </footer>
+    </div>
+
+    <dialog class="index-dialog" id="index-dialog" aria-labelledby="index-title">
+      <div class="index-dialog__head">
+        <div>
+          <p class="kicker">Five galleries</p>
+          <h2 id="index-title">Exhibition index</h2>
+        </div>
+        <button class="icon-button" id="close-index" type="button" aria-label="Close index" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <ol class="index-list">
+        <li><button type="button" data-slide-target="0"><span>01</span><strong>A museum for near-miss inventions</strong><small>The curatorial cover</small></button></li>
+        <li><button type="button" data-slide-target="1"><span>02</span><strong>Three flagship objects</strong><small>Select an exhibit and read its field note</small></button></li>
+        <li><button type="button" data-slide-target="2"><span>03</span><strong>The Demonstration Hall</strong><small>Explore five visitor rooms</small></button></li>
+        <li><button type="button" data-slide-target="3"><span>04</span><strong>Adopt an invention</strong><small>Partnerships and a local visit planner</small></button></li>
+        <li><button type="button" data-slide-target="4"><span>05</span><strong>Opening night</strong><small>Date, ticket, and replay</small></button></li>
+      </ol>
+    </dialog>
+
+    <p class="sr-only" id="deck-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  </body>
+</html>
