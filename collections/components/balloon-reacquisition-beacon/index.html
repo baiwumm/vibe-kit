@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Aerostat Lab — Reacquisition Beacon</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to reacquisition console</a>
+
+    <main class="station" id="main-content">
+      <header class="station-bar">
+        <div class="brand" translate="no">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false">
+              <path d="M20 5c-7 0-11 5-11 11 0 6 6 11 11 14 5-3 11-8 11-14 0-6-4-11-11-11Z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 30h8M17 34h6M20 5v25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>Aerostat Lab</span>
+        </div>
+        <div class="station-bar__meta">
+          <span>Ground station 03</span>
+          <span class="local-badge"><span aria-hidden="true"></span>Local simulation</span>
+        </div>
+      </header>
+
+      <section class="console" aria-labelledby="console-title">
+        <div class="console-heading">
+          <div>
+            <p class="flight-line">Flight B-17 / Recovery window</p>
+            <h1 id="console-title">Reacquire the signal.</h1>
+          </div>
+          <p class="console-copy">One sweep searches the recovery sector. Watch the carrier move from standby to weak, locked, or lost.</p>
+        </div>
+
+        <div class="console-grid">
+          <section class="scope-panel" aria-labelledby="scope-title">
+            <div class="panel-heading">
+              <h2 id="scope-title">Direction finder</h2>
+              <span class="scope-state" id="scopeState" data-state="idle">Standby</span>
+            </div>
+
+            <div class="scope" id="scope" role="group" aria-label="Balloon B-17 direction finder" data-state="idle" aria-busy="false">
+              <svg class="scope-svg" viewBox="0 0 600 600" role="img" aria-labelledby="scopeSvgTitle scopeSvgDesc" focusable="false">
+                <title id="scopeSvgTitle">Direction finder for balloon B-17</title>
+                <desc id="scopeSvgDesc">Concentric range rings, compass headings, a rotating sweep, and a signal blip show the simulated position of research balloon B-17.</desc>
+                <defs>
+                  <pattern id="blueprintGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+                    <path d="M30 0H0V30" fill="none" stroke="#a8cdd0" stroke-opacity=".08" stroke-width="1"/>
+                  </pattern>
+                  <linearGradient id="sweepGradient" x1="300" y1="300" x2="495" y2="105" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#9bd6c0" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#9bd6c0" stop-opacity=".34"/>
+                  </linearGradient>
+                  <radialGradient id="scopeGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#17495a" stop-opacity=".18"/>
+                    <stop offset="100%" stop-color="#061e2a" stop-opacity=".48"/>
+                  </radialGradient>
+                </defs>
+
+                <rect width="600" height="600" fill="url(#blueprintGrid)"/>
+                <circle cx="300" cy="300" r="252" fill="url(#scopeGlow)" stroke="#a8cdd0" stroke-opacity=".34" stroke-width="1.5"/>
+                <g class="range-rings">
+                  <circle cx="300" cy="300" r="189"/>
+                  <circle cx="300" cy="300" r="126"/>
+                  <circle cx="300" cy="300" r="63"/>
+                </g>
+                <g class="scope-crosshair">
+                  <path d="M300 48v504M48 300h504"/>
+                  <path d="M174 174l252 252M426 174 174 426"/>
+                </g>
+                <g class="compass-ticks">
+                  <path d="M300 48v12M300 540v12M48 300h12M540 300h12"/>
+                  <path d="m123 123 9 9m336 336 9 9m0-354-9 9M132 468l-9 9"/>
+                  <path d="m212 61 4 11m168 456 4 11M61 388l11-4 456-168 11-4M539 212l-11 4-168 168-11 4"/>
+                </g>
+                <g class="compass-labels" aria-hidden="true">
+                  <text x="300" y="32" text-anchor="middle">N</text>
+                  <text x="572" y="305" text-anchor="middle">E</text>
+                  <text x="300" y="580" text-anchor="middle">S</text>
+                  <text x="28" y="305" text-anchor="middle">W</text>
+                </g>
+
+                <g class="sweep" aria-hidden="true">
+                  <path d="M300 300 300 52a248 248 0 0 1 190 58Z" fill="url(#sweepGradient)"/>
+                  <path d="M300 300 300 52" fill="none" stroke="#9bd6c0" stroke-opacity=".72" stroke-width="1.5"/>
+                </g>
+
+                <g class="blip-position" transform="translate(126 373.8)" aria-hidden="true">
+                  <g class="blip">
+                    <circle class="blip-halo" r="25"/>
+                    <circle class="blip-ring" r="13"/>
+                    <circle class="blip-core" r="5"/>
+                    <path d="M-34 0h12M22 0h12M0-34v12M0 22v12"/>
+                  </g>
+                </g>
+
+                <g class="scope-origin" aria-hidden="true">
+                  <circle cx="300" cy="300" r="8"/>
+                  <circle cx="300" cy="300" r="3"/>
+                </g>
+              </svg>
+
+              <div class="scope-coordinates" aria-hidden="true">
+                <span>51° 30′ N</span>
+                <span>000° 07′ W</span>
+              </div>
+              <div class="scope-scale" aria-hidden="true">
+                <span>0</span>
+                <span>25 km</span>
+              </div>
+            </div>
+
+            <div class="scope-caption">
+              <span>Range 25 km</span>
+              <span>Sweep 2.8 s</span>
+              <span>Receiver R-03</span>
+            </div>
+          </section>
+
+          <aside class="telemetry" aria-labelledby="telemetry-title">
+            <div class="telemetry-heading">
+              <p>Vehicle</p>
+              <h2 id="telemetry-title" translate="no">B-17 “Mistral”</h2>
+              <span class="flight-status">In recovery</span>
+            </div>
+
+            <dl class="telemetry-grid">
+              <div><dt>Altitude</dt><dd>18,420 m</dd></div>
+              <div><dt>Heading</dt><dd>247°</dd></div>
+              <div><dt>Drift</dt><dd>6.2 km/h</dd></div>
+              <div><dt>Last contact</dt><dd>14:32:08</dd></div>
+            </dl>
+
+            <section class="signal-block" id="signalBlock" data-state="idle" aria-labelledby="signal-title">
+              <div class="signal-heading">
+                <h3 id="signal-title">Signal acquisition</h3>
+                <span class="signal-strength" id="signalStrength">—</span>
+              </div>
+              <label class="progress-label" for="signalProgress">Acquisition progress</label>
+              <progress class="signal-progress" id="signalProgress" max="100" value="0">0%</progress>
+              <p class="signal-message" id="signalMessage" role="status" aria-live="polite">Ready for a new sweep.</p>
+            </section>
+
+            <button class="acquire-button" id="acquireButton" type="button" aria-describedby="acquireHint signalMessage" aria-disabled="false">Reacquire signal</button>
+            <p class="acquire-hint" id="acquireHint">Press Enter or Space to start one sweep.</p>
+
+            <ol class="state-sequence" aria-label="Acquisition states">
+              <li data-state="idle" class="is-current" aria-current="step"><span aria-hidden="true"></span>Standby</li>
+              <li data-state="scanning"><span aria-hidden="true"></span>Scanning</li>
+              <li data-state="weak"><span aria-hidden="true"></span>Weak signal</li>
+              <li data-state="locked"><span aria-hidden="true"></span>Locked</li>
+              <li data-state="lost"><span aria-hidden="true"></span>Lost</li>
+            </ol>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="station-footer">
+        <span>Aerostat Lab / Flight operations</span>
+        <span>Fictional telemetry · Static component study</span>
+      </footer>
+
+      <noscript>
+        <p class="noscript-note">JavaScript is required to run the simulated signal sweep. The standby radar and flight readout remain visible.</p>
+      </noscript>
+    </main>
+  </body>
+</html>
