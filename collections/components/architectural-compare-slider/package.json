@@ -12,7 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/archivo": "^6.0.1",
     "@fontsource/inter": "^6.0.1",
     "@fontsource/jetbrains-mono": "^6.0.1",
     "lucide-react": "^1.96.0",
