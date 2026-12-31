@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@fontsource-variable/public-sans": "^6.0.1",
-    "@fontsource/space-mono": "^6.0.0",
+    "@fontsource/space-mono": "^6.0.1",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "react": "^19.3.1",
