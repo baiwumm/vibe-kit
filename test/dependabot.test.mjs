@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { isDependabotStale, renderDependabot } from '../scripts/lib/dependabot.mjs';
 import { REPO_ROOT, validateRepository } from '../scripts/lib/repo.mjs';
 
-test('dependabot lists each project item under /collections/<type>/<slug>', () => {
+test('dependabot groups each project item directory by dependency name', () => {
   const yaml = renderDependabot([
     { type: 'templates', slug: 'zeta-site', hasPackageJson: true },
     { type: 'components', slug: 'alpha-card', hasPackageJson: true },
@@ -14,16 +14,25 @@ test('dependabot lists each project item under /collections/<type>/<slug>', () =
     { type: 'styles', slug: 'swiss', hasPackageJson: true },
   ]);
 
-  assert.match(yaml, /directory: \/collections\/components\/alpha-card/);
-  assert.match(yaml, /directory: \/collections\/templates\/zeta-site/);
-  assert.match(yaml, /directory: \/collections\/styles\/swiss/);
+  assert.match(yaml, /directories:\n/);
+  assert.match(yaml, /      - \/collections\/components\/alpha-card/);
+  assert.match(yaml, /      - \/collections\/templates\/zeta-site/);
+  assert.match(yaml, /      - \/collections\/styles\/swiss/);
+  assert.match(yaml, /group-by: dependency-name/);
+  assert.doesNotMatch(yaml, /directory: \/collections\//);
   assert.doesNotMatch(yaml, /static-shader/);
 
   // Sorted by ITEM_TYPES order (templates, components, motion, styles), then slug.
-  const alphaIndex = yaml.indexOf('/collections/components/alpha-card');
-  const swissIndex = yaml.indexOf('/collections/styles/swiss');
-  const zetaIndex = yaml.indexOf('/collections/templates/zeta-site');
+  const alphaIndex = yaml.indexOf('      - /collections/components/alpha-card');
+  const swissIndex = yaml.indexOf('      - /collections/styles/swiss');
+  const zetaIndex = yaml.indexOf('      - /collections/templates/zeta-site');
   assert.ok(zetaIndex < alphaIndex && alphaIndex < swissIndex);
+});
+
+test('dependabot omits the project block when there are no project items', () => {
+  const yaml = renderDependabot([]);
+  assert.doesNotMatch(yaml, /directories:/);
+  assert.doesNotMatch(yaml, /item-dependencies:/);
 });
 
 test('the committed .github/dependabot.yml matches the current repository scan', () => {
