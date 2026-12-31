@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An original tactile loader that weaves a plain cloth swatch one shuttle pass at a time."
+    />
+    <meta name="theme-color" content="#16251f" />
+    <title>Selvedge Weave Loader — Tactile Progress Motion</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the weaving demo</a>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="Selvedge Dye Works">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" focusable="false">
+              <path d="M9 8v28M15 8v28M21 8v28M27 8v28M33 8v28" />
+              <path d="M7 14h30M7 22h30M7 30h30" />
+              <path class="brand__shuttle" d="M14 18q8-6 16 0-8 6-16 0Z" />
+            </svg>
+          </span>
+          <span class="brand__copy">
+            <strong>Selvedge</strong>
+            <small>Dye works / proofing bench</small>
+          </span>
+        </div>
+
+        <div class="topbar__meta" aria-label="Demo metadata">
+          <span>Motion study</span>
+          <span>Plain weave / 18 picks</span>
+        </div>
+
+        <div class="status-chip" id="status-chip" data-state="preparing" aria-hidden="true">
+          <span class="status-chip__dot"></span>
+          <span id="status-text">Preparing the warp</span>
+        </div>
+      </header>
+
+  <main class="workspace" id="main" tabindex="-1">
+        <section class="loom-panel" aria-labelledby="page-title">
+          <header class="panel-heading">
+            <div class="panel-heading__copy">
+              <p class="kicker">Palette proof · swatch 04</p>
+              <h1 id="page-title">Selvedge Weave Loader</h1>
+              <p class="lede">
+                A shuttle crosses the warp, lays one pick of dyed thread, and returns.
+                The swatch is the progress indicator.
+              </p>
+            </div>
+            <div class="sample-stamp" aria-label="Sample identifier">
+              <span>SW</span>
+              <strong>04</strong>
+              <small>Flax / 24 ends</small>
+            </div>
+          </header>
+
+          <div class="loom-stage">
+            <svg
+              class="loom-svg"
+              viewBox="0 0 720 430"
+              role="img"
+              aria-labelledby="loom-title loom-description"
+              focusable="false"
+            >
+              <title id="loom-title">Plain-weave swatch in progress</title>
+              <desc id="loom-description">
+                Twenty-four flax warp threads hold eighteen rows of madder, weld, indigo, and natural thread.
+              </desc>
+              <defs>
+                <linearGradient id="loom-surface" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#21352c" />
+                  <stop offset="0.55" stop-color="#182a23" />
+                  <stop offset="1" stop-color="#102019" />
+                </linearGradient>
+                <linearGradient id="warp-thread" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#9f967d" />
+                  <stop offset="0.45" stop-color="#e1d7bd" />
+                  <stop offset="1" stop-color="#a89e82" />
+                </linearGradient>
+                <pattern
+                  id="warp-cross"
+                  x="48"
+                  y="58"
+                  width="52"
+                  height="34"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect x="0" y="0" width="3" height="10" fill="url(#warp-thread)" />
+                  <rect x="26" y="0" width="3" height="10" fill="url(#warp-thread)" />
+                  <rect x="0" y="17" width="3" height="10" fill="url(#warp-thread)" />
+                  <rect x="26" y="17" width="3" height="10" fill="url(#warp-thread)" />
+                </pattern>
+                <pattern id="bench-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M28 0H0V28" fill="none" stroke="#b7c7b8" stroke-opacity="0.045" />
+                </pattern>
+              </defs>
+
+              <rect x="1" y="1" width="718" height="428" rx="4" fill="url(#loom-surface)" />
+              <rect x="1" y="1" width="718" height="428" rx="4" fill="url(#bench-grid)" />
+              <path
+                d="M24 58V24h34M662 24h34v34M696 372v34h-34M58 406H24v-34"
+                fill="none"
+                stroke="#9eb29f"
+                stroke-opacity="0.34"
+              />
+
+              <g class="warp-threads" aria-hidden="true">
+                <path d="M48 50V370M74 50V370M100 50V370M126 50V370M152 50V370M178 50V370M204 50V370M230 50V370M256 50V370M282 50V370M308 50V370M334 50V370M360 50V370M386 50V370M412 50V370M438 50V370M464 50V370M490 50V370M516 50V370M542 50V370M568 50V370M594 50V370M620 50V370M646 50V370M672 50V370" />
+              </g>
+
+              <g id="weft-rows">
+                <g class="weft-row dye-madder">
+                  <rect class="weft-base" x="48" y="58" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="58" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 60H667" />
+                </g>
+                <g class="weft-row dye-weld">
+                  <rect class="weft-base" x="48" y="75" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="75" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 77H667" />
+                </g>
+                <g class="weft-row dye-indigo">
+                  <rect class="weft-base" x="48" y="92" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="92" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 94H667" />
+                </g>
+                <g class="weft-row dye-flax">
+                  <rect class="weft-base" x="48" y="109" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="109" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 111H667" />
+                </g>
+                <g class="weft-row dye-madder">
+                  <rect class="weft-base" x="48" y="126" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="126" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 128H667" />
+                </g>
+                <g class="weft-row dye-indigo">
+                  <rect class="weft-base" x="48" y="143" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="143" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 145H667" />
+                </g>
+                <g class="weft-row dye-weld">
+                  <rect class="weft-base" x="48" y="160" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="160" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 162H667" />
+                </g>
+                <g class="weft-row dye-flax">
+                  <rect class="weft-base" x="48" y="177" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="177" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 179H667" />
+                </g>
+                <g class="weft-row dye-indigo">
+                  <rect class="weft-base" x="48" y="194" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="194" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 196H667" />
+                </g>
+                <g class="weft-row dye-madder">
+                  <rect class="weft-base" x="48" y="211" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="211" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 213H667" />
+                </g>
+                <g class="weft-row dye-flax">
+                  <rect class="weft-base" x="48" y="228" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="228" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 230H667" />
+                </g>
+                <g class="weft-row dye-weld">
+                  <rect class="weft-base" x="48" y="245" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="245" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 247H667" />
+                </g>
+                <g class="weft-row dye-madder">
+                  <rect class="weft-base" x="48" y="262" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="262" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 264H667" />
+                </g>
+                <g class="weft-row dye-indigo">
+                  <rect class="weft-base" x="48" y="279" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="279" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 281H667" />
+                </g>
+                <g class="weft-row dye-flax">
+                  <rect class="weft-base" x="48" y="296" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="296" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 298H667" />
+                </g>
+                <g class="weft-row dye-weld">
+                  <rect class="weft-base" x="48" y="313" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="313" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 315H667" />
+                </g>
+                <g class="weft-row dye-madder">
+                  <rect class="weft-base" x="48" y="330" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="330" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 332H667" />
+                </g>
+                <g class="weft-row dye-indigo">
+                  <rect class="weft-base" x="48" y="347" width="624" height="10" rx="5" />
+                  <rect class="weft-cross" x="48" y="347" width="624" height="10" />
+                  <path class="weft-highlight" d="M53 349H667" />
+                </g>
+              </g>
+
+              <g class="loom-fringe" aria-hidden="true">
+                <path d="M48 370v20M74 370v16M100 370v22M126 370v18M152 370v24M178 370v16M204 370v20M230 370v24M256 370v18M282 370v22M308 370v16M334 370v24M360 370v18M386 370v20M412 370v24M438 370v16M464 370v22M490 370v18M516 370v24M542 370v16M568 370v20M594 370v24M620 370v18M646 370v22M672 370v16" />
+              </g>
+
+              <g class="shuttle" id="shuttle" transform="translate(48 63)" aria-hidden="true">
+                <path class="shuttle__wood" d="M-29 0Q0-15 29 0Q0 15-29 0Z" />
+                <path class="shuttle__inlay" d="M-13-3H13V3H-13Z" />
+                <circle class="shuttle__pin" cx="19" cy="0" r="2.5" />
+              </g>
+
+              <g class="loom-scale" aria-hidden="true">
+                <path d="M48 400H672M48 396v8M204 396v8M360 396v8M516 396v8M672 396v8" />
+                <text x="48" y="420">0</text>
+                <text x="204" y="420">156</text>
+                <text x="360" y="420">312</text>
+                <text x="516" y="420">468</text>
+                <text x="672" y="420">624 px</text>
+              </g>
+            </svg>
+          </div>
+
+          <footer class="stage-footer">
+            <div class="thread-legend" aria-label="Thread colors">
+              <span><i class="thread-dot thread-dot--madder"></i>Madder</span>
+              <span><i class="thread-dot thread-dot--weld"></i>Weld</span>
+              <span><i class="thread-dot thread-dot--indigo"></i>Indigo</span>
+              <span><i class="thread-dot thread-dot--flax"></i>Flax</span>
+            </div>
+            <span class="stage-footer__note">One pick per pass</span>
+          </footer>
+        </section>
+
+        <aside class="proof-panel" aria-labelledby="proof-heading">
+          <header class="proof-heading">
+            <div>
+              <p class="kicker">Live proof</p>
+              <h2 id="proof-heading">Swatch 04</h2>
+            </div>
+            <span class="proof-heading__code">SW–04</span>
+          </header>
+
+          <section class="progress-block" aria-labelledby="progress-heading">
+            <div class="progress-block__top">
+              <h3 id="progress-heading">Weaving progress</h3>
+              <output id="progress-value" for="weave-progress" aria-label="Weaving progress">0%</output>
+            </div>
+            <progress id="weave-progress" max="100" value="0" aria-label="Swatch completion">0%</progress>
+            <div class="progress-block__meta">
+              <span><strong id="pick-count">00</strong> / 18 picks</span>
+              <span id="phase-label">Setting the warp</span>
+            </div>
+          </section>
+
+          <dl class="sample-facts">
+            <div>
+              <dt>Structure</dt>
+              <dd>Plain weave</dd>
+            </div>
+            <div>
+              <dt>Warp</dt>
+              <dd>Flax · 24 ends</dd>
+            </div>
+            <div>
+              <dt>Weft</dt>
+              <dd>Madder · weld · indigo</dd>
+            </div>
+            <div>
+              <dt>Finish</dt>
+              <dd>Cut edge / 18 picks</dd>
+            </div>
+          </dl>
+
+          <section class="dye-card" aria-labelledby="dye-heading">
+            <div class="dye-card__heading">
+              <h3 id="dye-heading">Dye lot</h3>
+              <span>SDW / 31</span>
+            </div>
+            <div class="dye-card__swatches" aria-hidden="true">
+              <span class="dye-chip dye-chip--madder"></span>
+              <span class="dye-chip dye-chip--weld"></span>
+              <span class="dye-chip dye-chip--indigo"></span>
+              <span class="dye-chip dye-chip--flax"></span>
+            </div>
+            <p>Four threads, one repeat. The order is fixed so the loader reads as a cloth sample rather than a generic spinner.</p>
+          </section>
+
+          <div class="controls" role="group" aria-label="Loader controls">
+            <button class="button button--primary" id="toggle-motion" type="button" aria-controls="weave-progress">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path class="icon-pause" d="M7 5v10M13 5v10" />
+                <path class="icon-play" d="M7 4.5 15 10l-8 5.5Z" />
+              </svg>
+              <span id="toggle-label">Pause</span>
+            </button>
+            <button class="button button--secondary" id="replay" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="M4.2 7.2A6.4 6.4 0 1 1 3.8 12M4.2 7.2V2.8M4.2 7.2H8.6" />
+              </svg>
+              <span>Replay</span>
+            </button>
+          </div>
+
+          <p class="control-hint">The proof stops when the swatch is complete. Replay starts a fresh warp.</p>
+          <p class="sr-only" id="loader-status" role="status" aria-live="polite">Preparing the swatch.</p>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <span>Original motion study · static HTML / CSS / JS</span>
+        <span>Reduced motion shows the finished proof</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "components",
+  "slug": "balloon-reacquisition-beacon",
+  "title": "Aerostat Lab — Reacquisition Beacon",
+  "description": "A blueprint-style feedback component for a fictional research-balloon ground station, with one-button signal acquisition, progress, weak-signal, locked, and lost states.",
+  "i18n": {
+    "zh": {
+      "title": "Aerostat Lab — 信号重捕获信标",
+      "description": "为虚构高空气球地面站设计的蓝图风反馈组件：一键重捕获信号，包含进度、弱信号、锁定与丢失状态。"
+    }
+  },
+  "tags": [
+    "feedback",
+    "progress",
+    "radar",
+    "blueprint",
+    "accessible",
+    "reduced-motion",
+    "local-only",
+    "inline-svg"
+  ],
+  "category": "feedback",
+  "style": "blueprint",
+  "createdAt": "2026-12-31",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "models": [
+    "DeepSeek Harness:Step 5"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}
