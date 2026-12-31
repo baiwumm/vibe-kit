@@ -5,7 +5,9 @@ name: Automerge dependency updates
 # updated via the GitHub update-branch API, the pull_request runs that update leaves
 # held in action_required (GITHUB_TOKEN cannot start workflows) are approved so Verify
 # can run, and PRs whose required Verify check has passed are squash-merged with their
-# remote branch deleted via `gh pr merge`.
+# remote branch deleted via `gh pr merge`. Because GITHUB_TOKEN pushes do not start
+# `push` workflows, each successful merge dispatches "Verify and deploy" on main so the
+# merged update is built, checked, and published to EdgeOne Makers.
 # Never uses native auto-merge (which cannot catch up BEHIND branches and leaves
 # merged Dependabot branches behind), never passes --admin, and never touches
 # human or agent PRs — those merge manually by policy.
@@ -151,6 +153,13 @@ jobs:
               # Direct merge (no --auto, no --admin): branch protection is enforced by GitHub.
               if gh pr merge "$pr" --repo "$REPO_SLUG" --squash --delete-branch; then
                 echo "Merged PR #$pr (squash) and deleted its head branch."
+                # GITHUB_TOKEN pushes do not start `push` workflows, so ask for the
+                # main build and deploy explicitly (workflow_dispatch is exempt).
+                if gh workflow run "Verify and deploy" --repo "$REPO_SLUG" --ref main; then
+                  echo "Dispatched Verify and deploy on main."
+                else
+                  echo "Could not dispatch Verify and deploy; the next push to main will deploy."
+                fi
               else
                 echo "PR #$pr merge was refused (branch protection or main moved); next sweep will retry."
               fi

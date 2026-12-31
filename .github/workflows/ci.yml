@@ -5,6 +5,9 @@ on:
     branches:
       - main
   pull_request:
+  # Dispatched by automerge.yml after a Dependabot merge: pushes made with GITHUB_TOKEN
+  # do not start `push` workflows, so the sweep asks for the main build and deploy.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -70,8 +73,9 @@ jobs:
 
       # Pull requests build changed items once into _site (keeping gallery pages and
       # previews complete for every item), run 1440/768/390 checks, verify committed
-      # previews are not stale, and smoke-test gallery interactions. Pushes to main
-      # build and render-check every demo before the dependent deploy job publishes.
+      # previews are not stale, and smoke-test gallery interactions. Pushes to main and
+      # dispatched runs build and render-check every demo before the dependent deploy
+      # job publishes.
       - name: Verify affected templates
         env:
           TARGETS: ${{ steps.targets.outputs.targets }}
@@ -94,7 +98,7 @@ jobs:
       # The build installs and runs template code, so this job must not hold deploy
       # rights; the artifact is the only thing the deploy job receives from it.
       - name: Upload site artifact
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
         uses: actions/upload-artifact@v7
         with:
           name: site
@@ -103,7 +107,7 @@ jobs:
   deploy-edgeone:
     name: Deploy to EdgeOne Makers
     needs: verify
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
