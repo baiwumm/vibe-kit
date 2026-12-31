@@ -15,7 +15,7 @@ Create these files in the item folder:
 
 The metadata must use `$schema` set to `../../../schema/template.schema.json`, type `motion`, slug `selvedge-weave-loader`, category `loader`, style `tactile`, creation date `2026-12-31`, stack `["html", "css", "javascript", "svg"]`, models `["DeepSeek Harness:Step 5"]`, original source, MIT license, entry `index.html`, and preview `preview.webp`. Include concise kebab-case tags and faithful Chinese title and description copy under `i18n.zh`.
 
-The README must document the concept, controls, accessibility, local run and verification commands, files, asset provenance, limitations, and build history. Its build history must state that the topic was proposed by the agent, selected through the requester’s explicit unattended batch authorization, and still awaits human visual acceptance. This prompt must describe the final implementation and must not contain repository-relative links.
+The README must document the concept, controls, accessibility, local run and verification commands, files, asset provenance, limitations, and build history. Its `Build history` must record that the topic was proposed by the agent and selected by the maintainer (`topic proposed by the agent, selected by the maintainer`, accepted after review on 2026-12-31; 选题由 Agent 提案、维护者选定，brief 构建后按成品校准) and that `prompt.md` was regenerated from the final accepted implementation. This prompt must describe the final implementation and must not contain repository-relative links.
 
 ## Visual structure
 
@@ -48,7 +48,53 @@ When `prefers-reduced-motion` is enabled, bypass the clock and render all 18 row
 - Use semantic HTML, native buttons, visible keyboard focus, and a polite live region for meaningful status changes.
 - Animate transform and opacity only; do not read layout in the animation loop.
 - Avoid horizontal overflow at 1440, 768, and 390 pixels and keep the 320px minimum usable.
-- Do not add a package, dependency, framework, build output, or generated preview by hand.
+- Do not add a package, dependency, framework, or build output; never hand-create or hand-edit the preview image.
+
+## Metadata and provenance
+
+`meta.json` must set `"$schema": "../../../schema/template.schema.json"` and otherwise match these exact fields and values (including `title`, `description`, `tags`, `i18n.zh`, `stack`, and `models`):
+
+```json
+{
+  "type": "motion",
+  "slug": "selvedge-weave-loader",
+  "title": "Selvedge Weave Loader",
+  "description": "A tactile plain-weave loader for a fictional dye studio, where a shuttle builds an 18-pick swatch with pause, replay, and reduced-motion support.",
+  "category": "loader",
+  "style": "tactile",
+  "tags": [
+    "loader",
+    "textile",
+    "weaving",
+    "progress",
+    "tactile"
+  ],
+  "createdAt": "2026-12-31",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "models": [
+    "DeepSeek Harness:Step 5"
+  ],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "i18n": {
+    "zh": {
+      "title": "Selvedge 织纹加载器",
+      "description": "虚构染坊的触感平纹加载器：梭子往返织成 18 行色线样本，支持暂停、继续、重播与减少动态效果。"
+    }
+  }
+}
+```
+
+The initial build model in `meta.models` stays `["DeepSeek Harness:Step 5"]`; later refinements must not append to it. `meta.models` uses canonical `host:model` display names as shown.
 
 ## Acceptance criteria
 
@@ -60,4 +106,8 @@ When `prefers-reduced-motion` is enabled, bypass the clock and render all 18 row
 - Keyboard users can reach and operate every control with a visible focus indicator.
 - The layout remains usable and overflow-free at 1440×900, 768×1024, and 390×844.
 - The page makes no external requests and reports no console errors.
-- `node --check app.js` succeeds and the repository’s scoped build command succeeds.
+- `node --check app.js` succeeds and `npm run build -- --slug motion/selvedge-weave-loader` succeeds.
+- - README `## Build history` must document the initial build (`DeepSeek Harness:Step 5`), the pre-acceptance self-review and cross-platform fixes, and final maintainer review. It must record `topic proposed by the agent, selected by the maintainer` (accepted after review on 2026-12-31; 选题由 Agent 提案、维护者选定，brief 构建后按成品校准) and state that `prompt.md` was regenerated from the final accepted implementation and acceptance criteria.
+- - `meta.json`, `README.md`, and `prompt.md` must tell the same story (identical title, description, tags, style/category, models, and provenance).
+- - `preview.webp` must be committed at 1440×900 (under 1 MB, target), captured by `npm run screenshot -- --slug motion/selvedge-weave-loader` from the built demo and never hand-drawn, hand-cropped, or hand-edited.
+- - `npm run validate` and `npm test` pass, and `npm run build -- --slug motion/selvedge-weave-loader` followed by `npm run screenshot -- --slug motion/selvedge-weave-loader --check --verify-preview` confirms the committed preview matches a fresh render at 1440/768/390 with zero page errors, console errors, failed resources, external requests, or horizontal overflow.
