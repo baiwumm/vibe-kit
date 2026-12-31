@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102a43" />
+    <meta
+      name="description"
+      content="A five-slide isometric field briefing for the fictional Aster Sonde Program, with an interactive ascent and local launch-watch planner."
+    />
+    <title>Stratosonde Field Briefing — Aster Sonde Program</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102a43'/%3E%3Cellipse cx='32' cy='23' rx='17' ry='18' fill='%23f4f7f5'/%3E%3Cpath d='M25 40l3 9h8l3-9M32 9v5' fill='none' stroke='%23ff6b35' stroke-width='3'/%3E%3Crect x='25' y='49' width='14' height='7' fill='%23ff6b35'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#deck">Skip to presentation</a>
+
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="sonde-mark" viewBox="0 0 80 120">
+        <ellipse cx="40" cy="34" rx="30" ry="32" fill="#f4f7f5" stroke="#102a43" stroke-width="3" />
+        <path d="M40 2c-15 8-22 20-22 32s7 24 22 32c15-8 22-20 22-32S55 10 40 2Z" fill="#cdeef2" stroke="#102a43" stroke-width="2" />
+        <path d="M40 2v64M18 34h44" fill="none" stroke="#102a43" stroke-width="2" />
+        <path d="m25 65 5 13m25-13-5 13M40 66v12" fill="none" stroke="#102a43" stroke-width="2" />
+        <rect x="24" y="78" width="32" height="23" rx="2" fill="#ff6b35" stroke="#102a43" stroke-width="3" />
+        <path d="M31 85h18v9H31z" fill="#f4f7f5" stroke="#102a43" stroke-width="2" />
+        <path d="M40 101v10m-8 0h16" fill="none" stroke="#102a43" stroke-width="2" />
+      </symbol>
+      <symbol id="cloud-mark" viewBox="0 0 180 70">
+        <path d="M18 58a18 18 0 0 1 2-36 26 26 0 0 1 49-7 23 23 0 0 1 42 9 17 17 0 0 1 31 14 20 20 0 0 1-20 20H18Z" fill="currentColor" />
+      </symbol>
+      <symbol id="arrow-mark" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+    </svg>
+
+    <div class="app">
+      <header class="topbar">
+        <a class="brand" href="#mission-cover" aria-label="Aster Sonde Program, go to cover">
+          <span class="brand__seal" aria-hidden="true">A</span>
+          <span class="brand__text">
+            <strong>Aster Sonde Program</strong>
+            <span>Field briefing · Mission 07</span>
+          </span>
+        </a>
+
+        <div class="topbar__actions">
+          <button class="button button--small" id="index-button" type="button" aria-haspopup="dialog">Index</button>
+          <button class="button button--small button--accent" id="run-button" type="button">
+            <span class="run-button__long">Launch sonde</span>
+            <span class="run-button__short">Launch</span>
+          </button>
+          <div class="nav-group" aria-label="Slide navigation">
+            <button class="icon-button" id="previous-button" type="button" aria-label="Previous slide" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+            </button>
+            <button class="icon-button" id="next-button" type="button" aria-label="Next slide">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="viewer" id="deck" aria-label="Stratosonde field briefing">
+        <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Five field briefing slides">
+          <section
+            class="slide slide--cover"
+            id="mission-cover"
+            data-title="Mission 07 ready for ascent"
+            aria-roledescription="slide"
+            aria-label="1 of 5: Mission 07 ready for ascent"
+            tabindex="-1"
+          >
+            <div class="cover__copy">
+              <p class="kicker">Aster Sonde Program · Field briefing 07</p>
+              <h1>Stratosonde<br /><span>Field Briefing</span></h1>
+              <p class="cover__lede">
+                One balloon. Three instruments. A quiet journey through 32 kilometres of weather.
+              </p>
+              <dl class="mission-facts" aria-label="Mission facts">
+                <div><dt>Launch</dt><dd>06:40 UTC</dd></div>
+                <div><dt>Ceiling</dt><dd>32 km</dd></div>
+                <div><dt>Recovery</dt><dd>Cell A</dd></div>
+              </dl>
+              <div class="cover__actions">
+                <button class="button button--signal" type="button" data-run>
+                  Launch sonde
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                </button>
+                <button class="button button--ghost" type="button" data-go="1">Meet the instruments</button>
+              </div>
+            </div>
+
+            <div class="cover__scene">
+              <svg viewBox="0 0 520 520" role="img" aria-labelledby="cover-scene-title cover-scene-desc">
+                <title id="cover-scene-title">Sonde above a paper-theatre landscape</title>
+                <desc id="cover-scene-desc">
+                  A pale weather balloon and orange instrument gondola hang above layered cloud banks and an
+                  isometric launch field.
+                </desc>
+                <circle cx="290" cy="218" r="174" fill="#1d3d58" />
+                <circle cx="290" cy="218" r="132" fill="none" stroke="#41657e" stroke-width="2" stroke-dasharray="3 12" />
+                <path d="M32 398 252 310l236 92-224 92z" fill="#9bd8e8" stroke="#071a2b" stroke-width="4" />
+                <path d="m32 398 232 96v22L32 420z" fill="#6faebd" stroke="#071a2b" stroke-width="4" />
+                <path d="m264 494 224-92v22l-224 92z" fill="#4e8795" stroke="#071a2b" stroke-width="4" />
+                <path d="m112 384 140-56 146 57-142 57z" fill="#f4f7f5" stroke="#071a2b" stroke-width="3" />
+                <path d="m174 376 78-31 81 32-80 32z" fill="#ff6b35" stroke="#071a2b" stroke-width="3" />
+                <path d="M190 372v-28l50-20 51 20v28" fill="#f4f7f5" stroke="#071a2b" stroke-width="3" />
+                <path d="m240 324 51 20-50 20-51-20z" fill="#cdeef2" stroke="#071a2b" stroke-width="3" />
+                <use href="#sonde-mark" x="207" y="42" width="166" height="249" />
+                <g color="#f4f7f5">
+                  <use href="#cloud-mark" x="-28" y="274" width="210" height="82" />
+                  <use href="#cloud-mark" x="320" y="300" width="220" height="86" />
+                </g>
+                <g color="#6faebd" opacity=".9">
+                  <use href="#cloud-mark" x="20" y="332" width="180" height="70" />
+                  <use href="#cloud-mark" x="338" y="348" width="190" height="74" />
+                </g>
+                <g fill="#f4f7f5" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700">
+                  <text x="38" y="54">ALT / 32 KM</text>
+                  <text x="38" y="76" fill="#9bd8e8">SIMULATED FLIGHT</text>
+                  <text x="390" y="476">CELL A</text>
+                </g>
+                <path d="M464 86v300m-10-300h20m-20 75h14m-14 75h20m-20 75h14m-14 75h20" fill="none" stroke="#9bd8e8" stroke-width="2" />
+              </svg>
+              <span class="scene-tag" aria-hidden="true">Paper theatre / 30°</span>
+            </div>
+          </section>
+
+          <section
+            class="slide slide--instruments"
+            id="instrument-stack"
+            data-title="What rides inside the gondola"
+            aria-roledescription="slide"
+            aria-label="2 of 5: What rides inside the gondola"
+            tabindex="-1"
+            hidden
+          >
+            <header class="slide__header">
+              <div>
+                <p class="kicker">Systems · Instrument stack</p>
+                <h2>What rides<br /><span class="marker">inside.</span></h2>
+              </div>
+              <p class="slide__intro">
+                Three small sensors, one shared radio. Select a module to see what it measures and why it
+                matters.
+              </p>
+            </header>
+
+            <div class="instrument-layout">
+              <div class="cutaway">
+                <svg viewBox="0 0 560 430" role="img" aria-labelledby="cutaway-title cutaway-desc">
+                  <title id="cutaway-title">Isometric sonde cutaway</title>
+                  <desc id="cutaway-desc">
+                    A weather balloon above a cutaway gondola containing pressure, temperature, and humidity
+                    modules.
+                  </desc>
+                  <path d="M36 350 278 250l246 102-242 100z" fill="#dceff1" stroke="#102a43" stroke-width="3" />
+                  <path d="m36 350 246 102v18L36 368z" fill="#b8d9de" stroke="#102a43" stroke-width="3" />
+                  <path d="m282 452 242-100v18L282 470z" fill="#8fbec7" stroke="#102a43" stroke-width="3" />
+                  <ellipse cx="280" cy="125" rx="112" ry="118" fill="#f4f7f5" stroke="#102a43" stroke-width="4" />
+                  <path d="M280 7c-55 30-84 70-84 118s29 88 84 118c55-30 84-70 84-118S335 37 280 7Z" fill="#cdeef2" stroke="#102a43" stroke-width="3" />
+                  <path d="M280 7v236M196 125h168" fill="none" stroke="#102a43" stroke-width="3" />
+                  <path d="m222 239 18 45m98-45-18 45M280 243v41" fill="none" stroke="#102a43" stroke-width="3" />
+                  <path d="m154 292 126-52 126 52-126 52z" fill="#ff6b35" stroke="#102a43" stroke-width="4" />
+                  <path d="m154 292 126 52v72l-126-52z" fill="#d95327" stroke="#102a43" stroke-width="4" />
+                  <path d="m280 344 126-52v72l-126 52z" fill="#b8401c" stroke="#102a43" stroke-width="4" />
+                  <g class="instrument-module is-selected" data-module="pressure">
+                    <path d="m190 300 54-22 54 22-54 22z" fill="#f4f7f5" stroke="#102a43" stroke-width="3" />
+                    <circle cx="244" cy="299" r="11" fill="#9bd8e8" stroke="#102a43" stroke-width="2" />
+                    <path d="m244 299 5-6" stroke="#102a43" stroke-width="2" />
+                  </g>
+                  <g class="instrument-module" data-module="temperature">
+                    <path d="m250 324 54-22 54 22-54 22z" fill="#f3c742" stroke="#102a43" stroke-width="3" />
+                    <path d="M304 322v13" stroke="#102a43" stroke-width="3" />
+                    <circle cx="304" cy="337" r="4" fill="#102a43" />
+                  </g>
+                  <g class="instrument-module" data-module="humidity">
+                    <path d="m190 348 54-22 54 22-54 22z" fill="#9ed6b4" stroke="#102a43" stroke-width="3" />
+                    <path d="M244 347c-7 8-10 12-10 16a10 10 0 0 0 20 0c0-4-3-8-10-16Z" fill="#f4f7f5" stroke="#102a43" stroke-width="2" />
+                  </g>
+                  <g fill="#102a43" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700">
+                    <text x="42" y="54">GONDOLA / CUTAWAY</text>
+                    <text x="42" y="74" fill="#486b80">THREE MODULES · ONE RADIO</text>
+                    <text x="392" y="392">REV. 07</text>
+                  </g>
+                  <path d="M112 116h54m-54 0 18-12m-18 12 18 12" fill="none" stroke="#102a43" stroke-width="2" />
+                </svg>
+                <span class="cutaway__tag" aria-hidden="true">Not to scale · probably</span>
+              </div>
+
+              <div class="instrument-panel">
+                <div class="instrument-buttons" aria-label="Choose an instrument">
+                  <button type="button" data-instrument="pressure" aria-pressed="true">
+                    <span>01</span><strong>Pressure</strong><small>How thin is the air?</small>
+                  </button>
+                  <button type="button" data-instrument="temperature" aria-pressed="false">
+                    <span>02</span><strong>Temperature</strong><small>How cold gets cold?</small>
+                  </button>
+                  <button type="button" data-instrument="humidity" aria-pressed="false">
+                    <span>03</span><strong>Humidity</strong><small>Where is the hidden water?</small>
+                  </button>
+                </div>
+
+                <div class="instrument-detail" aria-live="polite" aria-atomic="true">
+                  <p class="kicker">Selected module</p>
+                  <h3 id="instrument-name">Pressure sensor</h3>
+                  <p id="instrument-copy">A tiny sealed diaphragm flexes as the atmosphere thins, turning air pressure into a radio reading.</p>
+                  <strong class="instrument-detail__reading" id="instrument-reading">8.7 hPa at ceiling</strong>
+                  <span class="instrument-detail__purpose" id="instrument-purpose">Reveals the shape of the ascent and helps calibrate the other two sensors.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="slide slide--ascent"
+            id="ascent-profile"
+            data-title="One ascent, three skies"
+            aria-roledescription="slide"
+            aria-label="3 of 5: One ascent, three skies"
+            tabindex="-1"
+            hidden
+          >
+            <header class="slide__header">
+              <div>
+                <p class="kicker">Flight plan · Altitude profile</p>
+                <h2>One ascent.<br /><span class="marker">Three skies.</span></h2>
+              </div>
+              <p class="slide__intro">
+                Drag the altitude control or choose a band. The sonde rises through the paper clouds and the
+                telemetry follows.
+              </p>
+            </header>
+
+            <div class="ascent-layout">
+              <div class="altitude-stage" id="altitude-stage" style="--altitude-ratio: 0.1875">
+                <div class="altitude-stage__grid" aria-hidden="true"></div>
+                <div class="altitude-stage__label altitude-stage__label--top">32 km</div>
+                <div class="altitude-stage__label altitude-stage__label--mid">16 km</div>
+                <div class="altitude-stage__label altitude-stage__label--bottom">0 km</div>
+                <div class="cloud-layer cloud-layer--upper" aria-hidden="true"><svg viewBox="0 0 180 70"><use href="#cloud-mark" /></svg></div>
+                <div class="cloud-layer cloud-layer--middle" aria-hidden="true"><svg viewBox="0 0 180 70"><use href="#cloud-mark" /></svg></div>
+                <div class="cloud-layer cloud-layer--lower" aria-hidden="true"><svg viewBox="0 0 180 70"><use href="#cloud-mark" /></svg></div>
+                <div class="sonde-marker" aria-hidden="true">
+                  <svg viewBox="0 0 80 120"><use href="#sonde-mark" /></svg>
+                  <span id="marker-altitude">6 km</span>
+                </div>
+                <div class="altitude-stage__ground" aria-hidden="true"></div>
+              </div>
+
+              <div class="altitude-panel">
+                <div class="altitude-panel__head">
+                  <div>
+                    <p class="kicker">Current band</p>
+                    <h3 id="band-name">Boundary layer</h3>
+                  </div>
+                  <output id="altitude-output" for="altitude-control">6 km</output>
+                </div>
+                <p id="band-copy">Warm, busy air. The balloon lifts slowly through the weather we know from the ground.</p>
+                <dl class="telemetry">
+                  <div><dt>Temperature</dt><dd id="telemetry-temperature">−12.4°C</dd></div>
+                  <div><dt>Pressure</dt><dd id="telemetry-pressure">472 hPa</dd></div>
+                  <div><dt>Humidity</dt><dd id="telemetry-humidity">62% RH</dd></div>
+                </dl>
+
+                <label class="altitude-control" for="altitude-control">
+                  <span>Set altitude</span>
+                  <input id="altitude-control" type="range" min="0" max="32" step="1" value="6" />
+                </label>
+
+                <div class="band-buttons" aria-label="Jump to an atmospheric band">
+                  <button type="button" data-altitude="6" aria-pressed="true"><span>0–12 km</span>Boundary layer</button>
+                  <button type="button" data-altitude="18" aria-pressed="false"><span>12–24 km</span>Middle sky</button>
+                  <button type="button" data-altitude="28" aria-pressed="false"><span>24–32 km</span>Upper sky</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="slide slide--findings"
+            id="findings"
+            data-title="What the sky told us"
+            aria-roledescription="slide"
+            aria-label="4 of 5: What the sky told us"
+            tabindex="-1"
+            hidden
+          >
+            <header class="slide__header">
+              <div>
+                <p class="kicker">Science · Early findings</p>
+                <h2>What the sky<br /><span class="marker">told us.</span></h2>
+              </div>
+              <p class="slide__intro">
+                Three patterns from a simulated flight. Choose a trace to read the story behind the line.
+              </p>
+            </header>
+
+            <div class="findings-layout">
+              <div class="finding-buttons" aria-label="Choose a finding">
+                <button type="button" data-finding="temperature" aria-pressed="true">
+                  <span>01</span><strong>Temperature</strong><small>A faster-than-expected drop</small>
+                </button>
+                <button type="button" data-finding="pressure" aria-pressed="false">
+                  <span>02</span><strong>Pressure</strong><small>The atmosphere falls away</small>
+                </button>
+                <button type="button" data-finding="humidity" aria-pressed="false">
+                  <span>03</span><strong>Humidity</strong><small>A hidden pocket of moisture</small>
+                </button>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-card__head">
+                  <div>
+                    <p class="kicker" id="trace-label">Trace 01 / 03</p>
+                    <h3 id="finding-title">The air got colder, faster.</h3>
+                  </div>
+                  <strong id="finding-stat">−56.4°C at 32 km</strong>
+                </div>
+                <svg class="chart" viewBox="0 0 560 250" role="img" aria-labelledby="chart-title chart-desc">
+                  <title id="chart-title">Temperature by altitude</title>
+                  <desc id="chart-desc">A descending line shows temperature falling as altitude increases.</desc>
+                  <g class="chart__grid" stroke="#102a43" stroke-opacity=".16" stroke-width="1">
+                    <path d="M44 28h488M44 82h488M44 136h488M44 190h488" />
+                  </g>
+                  <g class="chart__labels" fill="#486b80" font-family="Consolas, 'Courier New', monospace" font-size="11">
+                    <text x="8" y="32" id="chart-label-top">−10°</text>
+                    <text x="8" y="86" id="chart-label-mid">−30°</text>
+                    <text x="8" y="140" id="chart-label-low">−50°</text>
+                    <text x="8" y="194" id="chart-label-bottom">−70°</text>
+                    <text x="44" y="222">0 km</text>
+                    <text x="264" y="222">16 km</text>
+                    <text x="508" y="222">32 km</text>
+                  </g>
+                  <path class="chart__area" id="finding-area" d="M44 50C130 70 206 116 292 154s154 60 240 32v32H44Z" />
+                  <path class="chart__line" id="finding-line" d="M44 50C130 70 206 116 292 154s154 60 240 32" />
+                  <g id="chart-points" fill="#ff6b35" stroke="#102a43" stroke-width="2">
+                    <circle cx="44" cy="50" r="5" />
+                    <circle cx="292" cy="154" r="5" />
+                    <circle cx="532" cy="186" r="5" />
+                  </g>
+                </svg>
+                <p id="finding-copy">The boundary layer was warmer than the forecast. Above 12 km, the temperature trace steepened quickly.</p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="slide slide--next"
+            id="next-launch"
+            data-title="Next launch and local watch planner"
+            aria-roledescription="slide"
+            aria-label="5 of 5: Next launch and local watch planner"
+            tabindex="-1"
+            hidden
+          >
+            <div class="next__copy">
+              <p class="kicker">Next launch · Mission 08</p>
+              <h2>Meet us where<br /><span>the sky begins.</span></h2>
+              <p class="next__lede">
+                A pre-dawn launch, a school-roof watch party, or a quiet online follow-along. Choose your view.
+              </p>
+              <dl class="next-facts">
+                <div><dt>Date</dt><dd>04 Feb 2027</dd></div>
+                <div><dt>Window</dt><dd>06:40 UTC</dd></div>
+                <div><dt>Site</dt><dd>Hilltop A</dd></div>
+              </dl>
+              <div class="next__actions">
+                <button class="button button--signal" type="button" data-run>Replay ascent</button>
+                <button class="button button--ghost" type="button" data-go="1">Back to instruments</button>
+              </div>
+            </div>
+
+            <form class="watch-form" id="watch-form">
+              <p class="kicker">Launch-watch planner</p>
+              <h3>Build your watch plan</h3>
+              <p class="watch-form__hint">Local only. Nothing is sent, tracked, or stored.</p>
+              <label for="watch-site">Where will you watch?</label>
+              <select id="watch-site" name="watch-site">
+                <option value="Hilltop A">Hilltop A · in person</option>
+                <option value="School roof">School roof · group watch</option>
+                <option value="Online">Online · quiet follow-along</option>
+              </select>
+              <fieldset>
+                <legend>Bring along</legend>
+                <label><input type="checkbox" name="kit" value="camera" /> Camera</label>
+                <label><input type="checkbox" name="kit" value="thermos" checked /> Thermos</label>
+                <label><input type="checkbox" name="kit" value="field-notes" /> Field notes</label>
+              </fieldset>
+              <button class="button button--ink" type="submit">Make my plan</button>
+              <p class="watch-form__output" id="watch-output" role="status" aria-live="polite">
+                Choose a viewing spot to preview your morning.
+              </p>
+            </form>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p class="footer__hint"><kbd>←</kbd><kbd>→</kbd> navigate · <kbd>I</kbd> index · <kbd>R</kbd> launch</p>
+        <nav class="progress" aria-label="Choose a slide">
+          <button type="button" data-slide-target="0" aria-label="Go to slide 1: Mission cover" aria-current="step"></button>
+          <button type="button" data-slide-target="1" aria-label="Go to slide 2: Instrument stack"></button>
+          <button type="button" data-slide-target="2" aria-label="Go to slide 3: Ascent profile"></button>
+          <button type="button" data-slide-target="3" aria-label="Go to slide 4: Findings"></button>
+          <button type="button" data-slide-target="4" aria-label="Go to slide 5: Next launch"></button>
+        </nav>
+        <p class="footer__counter" id="slide-counter" aria-hidden="true">01 / 05</p>
+      </footer>
+    </div>
+
+    <dialog class="index-dialog" id="index-dialog" aria-labelledby="index-title">
+      <div class="index-dialog__head">
+        <div>
+          <p class="kicker">Mission 07</p>
+          <h2 id="index-title">Briefing index</h2>
+        </div>
+        <button class="icon-button" id="close-index" type="button" aria-label="Close index" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <ol class="index-list">
+        <li><button type="button" data-slide-target="0"><span>01</span><strong>Mission 07 ready for ascent</strong><small>Launch window, ceiling, recovery</small></button></li>
+        <li><button type="button" data-slide-target="1"><span>02</span><strong>What rides inside</strong><small>Pressure, temperature, humidity</small></button></li>
+        <li><button type="button" data-slide-target="2"><span>03</span><strong>One ascent, three skies</strong><small>Interactive altitude profile</small></button></li>
+        <li><button type="button" data-slide-target="3"><span>04</span><strong>What the sky told us</strong><small>Three early findings</small></button></li>
+        <li><button type="button" data-slide-target="4"><span>05</span><strong>Next launch</strong><small>Mission 08 and a local watch planner</small></button></li>
+      </ol>
+    </dialog>
+
+    <p class="sr-only" id="deck-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  </body>
+</html>
