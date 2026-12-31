@@ -22,6 +22,7 @@ export default {
     'wabi-sabi': '侘寂',
     'warm-paper': '暖纸',
     loom: '织构',
+    patchbay: '跳线台',
   },
   messages: {
     seo: {
