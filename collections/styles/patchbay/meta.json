@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../schema/template.schema.json",
+  "type": "styles",
+  "slug": "patchbay",
+  "title": "Patchbay — Signal Routing Design System",
+  "description": "An original static design-system specimen for modular signal routing, with patch-cable topology, instrument typography, accessible controls, and exportable tokens.",
+  "i18n": {
+    "zh": {
+      "title": "跳线台 — 信号路由设计系统",
+      "description": "原创静态设计系统样板：以跳线拓扑、仪表字体、可访问控件和可导出令牌呈现模块化信号路由。"
+    }
+  },
+  "style": "patchbay",
+  "tags": ["patchbay", "signal-routing", "console", "typography", "design-system", "tokens"],
+  "createdAt": "2026-12-31",
+  "stack": ["html", "css", "javascript", "design-tokens"],
+  "models": ["DeepSeek Harness:Step 5"],
+  "source": {
+    "type": "original"
+  },
+  "license": "MIT",
+  "entry": "index.html",
+  "preview": "preview.webp"
+}
